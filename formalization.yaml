@@ -39,12 +39,12 @@ sources:
     authors:
       - "Yan Cao"
       - "Guantao Chen"
-    id: "https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf"
+    id: "https://doi.org/10.1016/j.jctb.2020.04.004"
     type: paper
-    location: "Preprint (2018), Lemmas 1(a), 2, and 3, pp. 3-4"
+    location: "Journal of Combinatorial Theory, Series B 147 (2021), 299-338, doi:10.1016/j.jctb.2020.04.004"
     relationship: background
     author_endorsement: not-contacted
-    note: "Reference cited in the written proof for the multifan elementary property, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound; in this Lean 4 package all three lemmas are proved from first principles with zero external hypotheses."
+    note: "Published journal edition (Crossref metadata checked; published JCTB 2021 PDF unread). Actually consulted source: 2018 author preprint (https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf, selected pages pp. 1-7 and 28-30 read verbatim; Lemmas 1(a), 2, and 3 on pp. 3-4) cited in the written proof for the multifan elementary property, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound; in this Lean 4 package all three lemmas are proved from first principles with zero external hypotheses."
   - title: "On problems related to graph colouring"
     authors:
       - "Laura Gellert"
