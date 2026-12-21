@@ -20,6 +20,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25484433",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis",
       "relation": "isSupplementTo",
       "scheme": "url"

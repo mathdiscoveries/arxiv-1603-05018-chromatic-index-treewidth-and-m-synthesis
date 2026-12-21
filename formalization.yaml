@@ -18,12 +18,12 @@ sources:
   - title: "Integral Edge Coloring with a Sublinear Excess Over Treewidth"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
+    id: "https://doi.org/10.5281/zenodo.25484433"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25484433"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing two main theorems — the integer cubic Class 1 threshold (C1) and the explicit two-sided threshold bracket (C4) — together with two equivalent fractional-power conversions (C2-C3) and four supporting lemmas (multifan elementary property A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4) across 8 compared declarations; supporting averaging and treewidth lemmas are proved and axiom-checked in Averaging.lean and Treewidth.lean outside Comparator selection. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination formalizing two main theorems — the integer cubic Class 1 threshold (C1) and the explicit two-sided threshold bracket (C4) — together with two equivalent fractional-power conversions (C2-C3) and four supporting lemmas (multifan elementary property A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4) across 8 compared declarations; supporting averaging and treewidth lemmas are proved and axiom-checked in Averaging.lean and Treewidth.lean outside Comparator selection. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis."
   - title: "Chromatic index, treewidth and maximum degree"
     authors:
       - "Henning Bruhn"
