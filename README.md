@@ -28,7 +28,7 @@ Two equivalent-form conversions (`comparator-roles.json` role `aux`):
 
 Four supporting lemmas (`comparator-roles.json` role `aux`):
 
-- `TreewidthEdgeColoring.multifan_missing_pairwise_disjoint` (**A1**): self-contained proof of the multifan elementary property (missing color sets of `x`, `y`, and all reached neighbors `z` are pairwise disjoint).
+- `TreewidthEdgeColoring.multifan_missing_pairwise_disjoint` (**A1**): self-contained proof of the direct-reach multifan disjointness corollary (missing color sets of `x`, `y`, and all neighbors `z` reached directly via `c(xz) ∈ M(y)` are pairwise disjoint); the full arbitrary-fan elementary property is established in the supporting library (`TreewidthEdgeColoring/CriticalLemmas.lean`) by `full_multifan_pairwise_disjoint` (arbitrary-fan pairwise disjointness) and `multifan_disjoint_x` (disjointness from the center's missing colors `M(x)`).
 - `TreewidthEdgeColoring.vizing_adjacency_lemma` (**A2**): self-contained proof of Vizing's Adjacency Lemma (`x` has at least `D - d(y) + 1` neighbors other than `y` of degree `D`).
 - `TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one` (**A3**): self-contained proof of the 4-vertex Kierstead path overlap bound `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1` (including `d(x) = d(z) = D`).
 - `TreewidthEdgeColoring.cubic_threshold_strict` (**A4**): pure-algebraic proof of the strict cubic threshold inequality (Lemma 8 of the companion manuscript) for all real `h > 3` and `b ∈ [0, 1]`.
@@ -54,7 +54,7 @@ Four supporting lemmas (`comparator-roles.json` role `aux`):
 - `TreewidthEdgeColoring/Defs.lean`: core definitions and elementary degree, coloring, minimal-subgraph, and missing-color lemmas.
 - `TreewidthEdgeColoring/CubicThreshold.lean`: algebraic proof of `cubic_threshold_strict`, `degree_condition_iff_rpow`, `sufficient_excess_explicit`, and `averaging_cubic_contradiction`.
 - `TreewidthEdgeColoring/Kempe.lean`: two-color Kempe subgraphs, component parity and unique degree-1 partners, and involutive component switching.
-- `TreewidthEdgeColoring/CriticalLemmas.lean`: self-contained proofs of full multifan disjointness, `multifan_missing_pairwise_disjoint`, `vizing_adjacency_lemma`, and `kierstead_four_vertex_overlap_le_one`.
+- `TreewidthEdgeColoring/CriticalLemmas.lean`: self-contained proofs of the full multifan elementary property (`full_multifan_pairwise_disjoint` for arbitrary-fan pairwise disjointness and `multifan_disjoint_x` for disjointness from the center's missing colors `M(x)`), the compared direct-reach corollary `multifan_missing_pairwise_disjoint` (A1), `vizing_adjacency_lemma` (A2), and `kierstead_four_vertex_overlap_le_one` (A3).
 - `TreewidthEdgeColoring/Averaging.lean`: mark budget identity `(1)`, Kempe-exchange involution balance identity `(2)`, pointwise minus-mark bound `(3)`, and averaging inequality `(4)`.
 - `TreewidthEdgeColoring/Treewidth.lean`: rooted tree decomposition ancestry, `bagTop`, later-neighbor and boundary properties, `D < 2k`, prefix center selection `(5)`, and reached-neighbor bag intersection bound `(6)`.
 - `TreewidthEdgeColoring/Main.lean`: assembly of `chromaticIndex_eq_maxDegree_of_treewidth_le` and `chromaticIndex_eq_maxDegree_of_rpow`.

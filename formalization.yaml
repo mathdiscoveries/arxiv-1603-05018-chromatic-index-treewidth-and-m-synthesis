@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25484433"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing two main theorems — the integer cubic Class 1 threshold (C1) and the explicit two-sided threshold bracket (C4) — together with two equivalent fractional-power conversions (C2-C3) and four supporting lemmas (multifan elementary property A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4) across 8 compared declarations; supporting averaging and treewidth lemmas are proved and axiom-checked in Averaging.lean and Treewidth.lean outside Comparator selection. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis."
+    note: "Companion research destination formalizing two main theorems — the integer cubic Class 1 threshold (C1) and the explicit two-sided threshold bracket (C4) — together with two equivalent fractional-power conversions (C2-C3) and four supporting lemmas (direct-reach multifan disjointness corollary A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4) across 8 compared declarations; the full arbitrary-fan multifan elementary property (full_multifan_pairwise_disjoint for pairwise disjointness and multifan_disjoint_x for disjointness from M(x)) together with supporting averaging and treewidth lemmas are proved and axiom-checked in CriticalLemmas.lean, Averaging.lean, and Treewidth.lean outside Comparator selection. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis."
   - title: "Chromatic index, treewidth and maximum degree"
     authors:
       - "Henning Bruhn"
@@ -225,7 +225,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "All 8 compared declarations (2 main theorems C1 and C4, 2 equivalent fractional-power conversions C2-C3, and 4 supporting critical-graph and algebraic lemmas A1-A4) are proved unconditionally in pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, zero external hypotheses, and standard axioms only in Solution.lean and the TreewidthEdgeColoring library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). Supporting Kempe-averaging and treewidth-prefix lemmas are proved unconditionally in Averaging.lean and Treewidth.lean (axiom-checked in Verify.lean) outside the 8-declaration Comparator selection."
+  scope: "All 8 compared declarations (2 main theorems C1 and C4, 2 equivalent fractional-power conversions C2-C3, and 4 supporting critical-graph and algebraic lemmas A1-A4) are proved unconditionally in pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, zero external hypotheses, and standard axioms only in Solution.lean and the TreewidthEdgeColoring library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). The full arbitrary-fan multifan elementary property (full_multifan_pairwise_disjoint for arbitrary-fan pairwise disjointness and multifan_disjoint_x for disjointness from M(x)) and supporting Kempe-averaging and treewidth-prefix lemmas are proved unconditionally in CriticalLemmas.lean, Averaging.lean, and Treewidth.lean (axiom-checked in Verify.lean) outside the 8-declaration Comparator selection."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -235,14 +235,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM and local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build on Solution.lean and TreewidthEdgeColoring, plus Verify.lean axiom checks; Challenge.lean retains Palomar Comparator sorry placeholders, and independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -265,7 +265,7 @@ alignment:
     - name: "sufficient_excess_explicit"
       informal: "C4 (Main Theorem, explicit two-sided threshold): For all D, k : Nat, D >= k + 3(k/2)^(2/3) + 3(k/2)^(1/3) + 7 implies 4(D - k)^3 >= 27 D^2, and 4(D - k)^3 >= 27 D^2 implies D >= k + 3(k/2)^(2/3)."
     - name: "multifan_missing_pairwise_disjoint"
-      informal: "A1 (Multifan elementary property): For minimal non-D-edge-colorable H with Delta(H) <= D, any edge xy in E(H), and any proper D-edge-coloring c of H - xy, the missing color sets of x, y, and all reached neighbors z (c(xz) in M(y)) are pairwise disjoint."
+      informal: "A1 (Direct-reach multifan disjointness corollary): For minimal non-D-edge-colorable H with Delta(H) <= D, any edge xy in E(H), and any proper D-edge-coloring c of H - xy, the missing color sets of x, y, and all directly reached neighbors z (c(xz) in M(y)) are pairwise disjoint (derived from the full arbitrary-fan elementary property in CriticalLemmas.lean: full_multifan_pairwise_disjoint for arbitrary-fan pairwise disjointness and multifan_disjoint_x for disjointness from the center's missing colors M(x))."
     - name: "vizing_adjacency_lemma"
       informal: "A2 (Vizing's Adjacency Lemma): For minimal non-D-edge-colorable H with Delta(H) <= D and edge xy in E(H), x has at least D - d(y) + 1 neighbors other than y of degree D."
     - name: "kierstead_four_vertex_overlap_le_one"

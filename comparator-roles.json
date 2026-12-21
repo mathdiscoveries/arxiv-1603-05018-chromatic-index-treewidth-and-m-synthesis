@@ -3,7 +3,7 @@
   "comparator": "comparator.json",
   "roles_doc": {
     "core": "two substantive main theorems: the sublinear-excess cubic Class 1 threshold (C1) and its explicit two-sided threshold bracket (C4)",
-    "aux": "two equivalent fractional-power conversions (C2, C3) and four self-contained supporting lemmas (multifan disjointness A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4)"
+    "aux": "two equivalent fractional-power conversions (C2, C3) and four self-contained supporting lemmas (direct-reach multifan disjointness corollary A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4)"
   },
   "roles": {
     "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "core",

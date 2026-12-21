@@ -18,8 +18,10 @@ simple graphs of treewidth at most `k`.
    and unique degree-1 partner `kempePartner`, and involutive component switching `swapComp`.
 4. **`CriticalLemmas.lean`**: Completely self-contained proofs of all three classical
    critical-graph lemmas (cited from Cao and Chen 2018 in the written proof):
-   - full multifan disjointness (`full_multifan_pairwise_disjoint`) and
-     `multifan_missing_pairwise_disjoint` (Lemma 1(a)),
+   - the full multifan elementary property (`full_multifan_pairwise_disjoint` for arbitrary-fan
+     pairwise disjointness and `multifan_disjoint_x` for disjointness from the center's missing
+     colors `M(x)`) and its compared direct-reach corollary `multifan_missing_pairwise_disjoint`
+     (A1, restricting to neighbors `z` reached directly via `c(xz) ∈ M(y)`),
    - Vizing's Adjacency Lemma (`vizing_adjacency_lemma`, Lemma 2),
    - 4-vertex Kierstead path overlap bound (`kierstead_four_vertex_overlap_le_one`, Lemma 3),
      including the case `d(x) = d(z) = D`.

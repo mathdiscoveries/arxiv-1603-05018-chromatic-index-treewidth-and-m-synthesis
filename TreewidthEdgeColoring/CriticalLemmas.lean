@@ -14,7 +14,11 @@ import Mathlib.Tactic.Push
 
 Proves all three classical critical-graph lemmas from scratch for any minimal non-`D`-edge-colorable
 graph `H` with `maxDegree H ≤ D`:
-1. `multifan_missing_pairwise_disjoint`: full multifan elementary property (Cao & Chen Lemma 1(a)).
+1. `multifan_missing_pairwise_disjoint`: direct-reach multifan disjointness corollary of the full
+   multifan elementary property (restricting to neighbors `z` reached directly by a color missing
+   at `y`; the full arbitrary-fan elementary property is established in the supporting library by
+   `full_multifan_pairwise_disjoint` for arbitrary-fan pairwise disjointness and
+   `multifan_disjoint_x` for disjointness from the center's missing colors `M(x)`).
 2. `vizing_adjacency_lemma`: Vizing's Adjacency Lemma (Cao & Chen Lemma 2).
 3. `kierstead_four_vertex_overlap_le_one`: 4-vertex Kierstead path overlap bound `|M(t) ∩ U| ≤ 1`
    (Cao & Chen Lemma 3), including the case `d(x) = d(z) = D`.
@@ -715,8 +719,10 @@ lemma IsMultifan.take {H : SimpleGraph V} {D : ℕ} {c : PartialColoring H D} {x
     · rwa [List.getElem_take]
     · rwa [List.getElem_take]
 
-/-- Full multifan disjointness: for any multifan `F` around `x` starting from `y`, the missing
-    sets of all vertices in `F` are pairwise disjoint (and disjoint from `M(x)`). -/
+/-- Arbitrary-fan pairwise disjointness: for any multifan `F` around `x` starting from `y`, the
+    missing sets of all distinct vertices in `F` are pairwise disjoint (disjointness from the
+    center's missing colors `M(x)` is supplied separately by `multifan_disjoint_x`; together the
+    two declarations establish the full multifan elementary property). -/
 theorem full_multifan_pairwise_disjoint {H : SimpleGraph V} [DecidableRel H.Adj] {D : ℕ}
     (hmax : maxDegree H ≤ D) (hnc : ¬ IsEdgeColorable H D)
     {x y : V} (hxy : H.Adj x y) :
@@ -895,10 +901,13 @@ theorem full_multifan_pairwise_disjoint {H : SimpleGraph V} [DecidableRel H.Adj]
 
 end MultifanAndVizing
 
-/-- **Compared Auxiliary Theorem (Multifan Lemma 1(a)):**
+/-- **Compared Auxiliary Theorem (A1, direct-reach multifan disjointness corollary):**
     In any minimal non-`D`-edge-colorable graph `H` with `maxDegree H ≤ D`, for any edge `xy`
     and any proper `D`-edge-coloring `c` of `H - xy`, the missing color sets of `x`, `y`, and
-    all reached neighbors `z` (`c(xz) ∈ M(y)`) are pairwise disjoint. -/
+    all directly reached neighbors `z` (`c(xz) ∈ M(y)`) are pairwise disjoint.
+    Derived from the full arbitrary-fan elementary property established in the supporting library
+    by `full_multifan_pairwise_disjoint` (arbitrary-fan pairwise disjointness) and
+    `multifan_disjoint_x` (disjointness from the center's missing colors `M(x)`). -/
 theorem multifan_missing_pairwise_disjoint
     {V : Type*} [Fintype V] [DecidableEq V]
     {H : SimpleGraph V} [DecidableRel H.Adj] {D : ℕ}

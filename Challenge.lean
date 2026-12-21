@@ -38,8 +38,11 @@ let `D = Δ(G)` be its maximum degree (taken as `0` for an empty graph). This sp
   `D - k ≥ 3 * (D / 2)^{2/3} → χ'(G) = D`.
 - Supporting Lemmas (`multifan_missing_pairwise_disjoint`, `vizing_adjacency_lemma`,
   `kierstead_four_vertex_overlap_le_one`, `cubic_threshold_strict`): self-contained pure-kernel
-  proofs of the multifan elementary property, Vizing's Adjacency Lemma, the 4-vertex Kierstead
-  path overlap bound, and the strict cubic threshold inequality.
+  proofs of the direct-reach multifan disjointness corollary (derived from the full arbitrary-fan
+  elementary property proved in `CriticalLemmas.lean` via `full_multifan_pairwise_disjoint` for
+  arbitrary-fan pairwise disjointness and `multifan_disjoint_x` for disjointness from `M(x)`),
+  Vizing's Adjacency Lemma, the 4-vertex Kierstead path overlap bound, and the strict cubic
+  threshold inequality.
 -/
 
 /-- Maximum vertex degree of a finite simple graph, taken as `0` when the vertex set is empty. -/
@@ -141,8 +144,12 @@ theorem sufficient_excess_explicit (D k : ℕ) :
       (k : ℝ) + 3 * ((k : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (D : ℝ)) := by
   sorry
 
-/-- Auxiliary (Multifan Lemma 1(a)): missing color sets of `x`, `y`, and all reached neighbors
-    `z` (`c(xz) ∈ M(y)`) are pairwise disjoint. -/
+/-- Auxiliary (A1, direct-reach multifan disjointness corollary): missing color sets of `x`, `y`,
+    and all directly reached neighbors `z` (`c(xz) ∈ M(y)`) are pairwise disjoint (the full
+    arbitrary-fan elementary property is established outside Comparator selection in
+    `CriticalLemmas.lean` by `full_multifan_pairwise_disjoint` for arbitrary-fan pairwise
+    disjointness and `multifan_disjoint_x` for disjointness from the center's missing colors
+    `M(x)`). -/
 theorem multifan_missing_pairwise_disjoint
     {V : Type*} [Fintype V] [DecidableEq V]
     {H : SimpleGraph V} [DecidableRel H.Adj] {D : ℕ}

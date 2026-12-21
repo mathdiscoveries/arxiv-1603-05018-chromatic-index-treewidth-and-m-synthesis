@@ -11,36 +11,258 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
+      "source_lines": 201,
+      "reader_sha256": "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
+      "reader_lines": 201,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3fe12741e961c307651013702ec76778e8962eb84dcba95eaaedb5719e7ea0c1",
+      "dossier_code_sha256": "41198290aa645d1612f0ecc491a1f935f98f604000ead527756c11414e08e0fd",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "README.md",
-      "source_sha256": "eb5240c5d09f7170ce64f6f36c5ed3b6b0e40f89d926846e3b690302df9bfc26",
+      "source_sha256": "885b7139e8095647feb5cf533cf426c6e20d2324c10aa7bc562dd863a15a1063",
       "source_lines": 99,
-      "reader_sha256": "2d275fe691b26d0eda3b0c5c50ee9b9c8ee848e4ca4c15a0624b67bc64a96012",
+      "reader_sha256": "8001dd1bb9a237b3cfaea39242ab3449616d3fa58628f9862098daf288c96324",
       "reader_lines": 101,
       "summary": "reader checksum note added"
     },
     {
+      "path": "TreewidthEdgeColoring/CriticalLemmas.lean",
+      "source_sha256": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
+      "source_lines": 1779,
+      "reader_sha256": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
+      "reader_lines": 1779,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+      "dossier_code_sha256": "542f8ad70b3756ab0b59d62d8cd8389fad312911fd82e2742732d31775609de6",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          633,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          864,
+          false,
+          "decl_doc"
+        ],
+        [
+          1029,
+          false,
+          "decl_doc"
+        ],
+        [
+          1085,
+          false,
+          "decl_doc"
+        ],
+        [
+          1148,
+          false,
+          "decl_doc"
+        ],
+        [
+          1294,
+          false,
+          "decl_doc"
+        ],
+        [
+          1439,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "TreewidthEdgeColoring/fidelity-packet-record.json",
-      "source_sha256": "a1077c1128e5889e0b0d7165a4e029d2112495ee5d6932965dc68ff061543adf",
+      "source_sha256": "ef789af2af5b1c77870aacfa29e834e627da7ab3da60fae21bd59a1678a0a3ab",
       "source_lines": 97,
-      "reader_sha256": "fe47451db70ec76e372035ba9b817cd3a07c914508a5e577855362ddf342cf3f",
+      "reader_sha256": "6be33f7f02489da6c1c7ca863857107c6165f96da764063ec9f64348575fd4bf",
       "reader_lines": 92,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "TreewidthEdgeColoring/fidelity.json",
-      "source_sha256": "f5bb813cd6c7cfa9150ada596b9e9cdaf663d4a2418b1a73bf24d599e0275345",
+      "source_sha256": "1cfeded9beb20e256d2a50011dceac8523956a6ba652e735395d8fba2bce0c96",
       "source_lines": 188,
-      "reader_sha256": "bf4bfe9e9d920416d1d4f72f759340f98a1f2819e1aa9053a5ec7f7b061c961f",
+      "reader_sha256": "e820befdd0220025cd8bd44245e740e2f4ca23cc312c28d659c7dea576bad4fb",
       "reader_lines": 160,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "TreewidthEdgeColoring/receipt.json",
-      "source_sha256": "efc62bd79ead2636f45a648d5baaa1c2e55ae9564fe490caf31152f90852157d",
+      "source_sha256": "02dee854c25a7d277876e68bc42c152c973dadaa758b4d81a679c7eca8dba286",
       "source_lines": 1930,
-      "reader_sha256": "b9b1a2fe54a01e4260271e5b2cc3d381053c682919881d6a402a8c297dbf90c3",
+      "reader_sha256": "2c6b4375d9630c1d87202e74d59a978c2134887d778573ed9fba2d7681b7a5e3",
       "reader_lines": 1735,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "da24f53b91223701cf1de89adb55b910c173aa6a65a726fd0cfc226ced7c3a52",
+      "source_lines": 274,
+      "reader_sha256": "28e2482184afd65f6cb91a97bbc879bf838b108f3cfa600409f82f402664d119",
+      "reader_lines": 274,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

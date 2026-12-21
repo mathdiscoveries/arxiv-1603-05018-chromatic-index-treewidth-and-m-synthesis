@@ -6,8 +6,11 @@ All 8 compared declarations in `Challenge.lean` / `Solution.lean` (`comparator.j
 comprising two main theorems (the cubic Class 1 threshold `4(D - k)³ ≥ 27 D² → χ'(G) = D`
 and the explicit two-sided `k + 3(k/2)^{2/3} + 3(k/2)^{1/3} + 7` threshold bracket), two
 equivalent real fractional-power conversions (`D - k ≥ 3(D / 2)^{2/3}`), and four supporting
-lemmas (the multifan elementary property, Vizing's Adjacency Lemma, the 4-vertex Kierstead
-path overlap bound, and the strict cubic threshold inequality) — are proved unconditionally in
+lemmas (the direct-reach multifan disjointness corollary A1 — derived from the full arbitrary-fan
+elementary property proved in `CriticalLemmas.lean` via `full_multifan_pairwise_disjoint` for
+arbitrary-fan pairwise disjointness and `multifan_disjoint_x` for disjointness from `M(x)` —
+Vizing's Adjacency Lemma A2, the 4-vertex Kierstead path overlap bound A3, and the strict cubic
+threshold inequality A4) — are proved unconditionally in
 pure-kernel Lean 4 (`v4.35.0`) with:
 
 - `0` `sorry` placeholders in `Solution.lean` and the `TreewidthEdgeColoring` library

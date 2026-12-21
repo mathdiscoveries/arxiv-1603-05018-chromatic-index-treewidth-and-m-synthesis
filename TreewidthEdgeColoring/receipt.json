@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 64,
+      "line": 67,
       "kind": "junk_value_api",
       "declaration": "TreewidthEdgeColoring.chromaticIndex",
       "api": "sInf",
@@ -22,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 131,
+      "line": 134,
       "kind": "division_operator",
       "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
       "snippet": "(hdeg : 3 * ((maxDegree G : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (maxDegree G : ℝ) - (k : ℝ)) :",
@@ -37,7 +37,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 131,
+      "line": 134,
       "kind": "nat_truncating_sub",
       "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
       "snippet": "(hdeg : 3 * ((maxDegree G : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (maxDegree G : ℝ) - (k : ℝ)) :",
@@ -48,7 +48,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 116,
+      "line": 119,
       "kind": "nat_truncating_sub",
       "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
       "snippet": "(hdeg : 27 * (maxDegree G : ℤ) ^ 2 ≤ 4 * ((maxDegree G : ℤ) - (k : ℤ)) ^ 3) :",
@@ -59,7 +59,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 123,
+      "line": 126,
       "kind": "division_operator",
       "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
       "snippet": "3 * ((D : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (D : ℝ) - (k : ℝ)",
@@ -74,7 +74,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 122,
+      "line": 125,
       "kind": "nat_truncating_sub",
       "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
       "snippet": "27 * (D : ℤ) ^ 2 ≤ 4 * ((D : ℤ) - (k : ℤ)) ^ 3 ↔",
@@ -111,7 +111,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 138,
+      "line": 141,
       "kind": "division_operator",
       "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
       "snippet": "((k : ℝ) + 3 * ((k : ℝ) / 2) ^ ((2 : ℝ) / 3) + 3 * ((k : ℝ) / 2) ^ ((1 : ℝ) / 3) + 7 ≤ (D : ℝ) →",
@@ -126,7 +126,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 142,
       "kind": "nat_truncating_sub",
       "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
       "snippet": "27 * (D : ℤ) ^ 2 ≤ 4 * ((D : ℤ) - (k : ℤ)) ^ 3) ∧",
@@ -137,7 +137,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 168,
+      "line": 175,
       "kind": "nat_truncating_sub",
       "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
       "snippet": "D - H.degree y + 1 ≤",
@@ -171,11 +171,11 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "TreewidthEdgeColoring/Sanity.lean",
   "source_files": 10,
-  "sources_sha256": "51fa60e477b1679bc34dd562cdb66c1030405ac63d7e61dadc89bc3646cb2485",
+  "sources_sha256": "6d59d1f63ecba1c35cef9419bc2e36251ed554af6344a16b72fc0a289d78c558",
   "per_file_sha256": {
     "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
     "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
-    "TreewidthEdgeColoring/CriticalLemmas.lean": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
     "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
     "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
     "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
@@ -188,7 +188,7 @@
     "TreewidthEdgeColoring/Verify.lean": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974",
     "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
     "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
-    "TreewidthEdgeColoring/CriticalLemmas.lean": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
     "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
     "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
     "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
