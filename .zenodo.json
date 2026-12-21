@@ -1,0 +1,113 @@
+{
+  "title": "Integral Edge Coloring with a Sublinear Excess Over Treewidth (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization with 8 compared declarations (2 main theorems C1 and C4, 2 equivalent fractional-power conversions C2-C3, and 4 supporting lemmas A1-A4) proving that for every integer k >= 0 and every finite simple undirected graph G of treewidth at most k with maximum degree D = Delta(G) (zero for an empty graph), 4(D - k)^3 >= 27 D^2 (equivalently D - k >= 3(D/2)^(2/3)) implies chromatic index chi'(G) = D, with explicit sufficient bound D >= k + 3(k/2)^(2/3) + 3(k/2)^(1/3) + 7 and necessary bound D >= k + 3(k/2)^(2/3) for the cubic test (while Bruhn, Gellert, and Lang's k + sqrt(k) conjecture remains open; in the companion manuscript, the least integer D passing the cubic test ties 2k - 1 at k = 29, 30 and is strictly smaller for k >= 31). All three classical critical-graph lemmas used in the Kempe-exchange averaging proof (multifan disjointness, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound) are proved from first principles with zero external hypotheses. Zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only across the 104 explicitly listed public theorems and lemmas in Verify.lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "graph theory",
+    "edge coloring",
+    "chromatic index",
+    "treewidth",
+    "Vizing adjacency lemma"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1603.05018",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.18725/oparu-4547",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1311.2969",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1504.02122",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.37236/6042",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.37236/1474",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jagm.1996.0061",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01885700",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/jgt.20548",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/S030500410006610X",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00373-018-1986-5",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0012-365X(74)90042-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jctb.2001.2047",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s003730070009",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://zbmath.org/0171.44902",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1110.4077",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

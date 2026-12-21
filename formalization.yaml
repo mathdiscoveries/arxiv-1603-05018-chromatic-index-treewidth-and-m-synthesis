@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Integral Edge Coloring with a Sublinear Excess Over Treewidth"
+  description: "For every integer k >= 0 and every finite simple undirected graph G of treewidth at most k with maximum degree D = Delta(G) (zero for an empty graph), we prove unconditionally in pure-kernel Lean 4 that 4(D - k)^3 >= 27 D^2 — equivalently D - k >= 3(D / 2)^(2/3) — implies chromatic index chi'(G) = D. This improves the integral Class 1 degree threshold of Bruhn, Gellert, and Lang (arXiv:1603.05018v3) from 2k - 1 (linear excess k - 1) to the sublinear-excess threshold k + 3(k/2)^(2/3) + O(k^(1/3)) (strictly better starting at k = 31, D = 60 vs. 61; the conjectured k + sqrt(k) threshold remains open). The proof averages Kempe-path switches over proper D-edge-colorings of a critical graph minus one edge along a rooted tree-decomposition prefix; all three classical critical-graph lemmas used (multifan disjointness, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound) are proved from first principles with zero external hypotheses. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C05"]
+
+sources:
+  - title: "Integral Edge Coloring with a Sublinear Excess Over Treewidth"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research destination formalizing two main theorems — the integer cubic Class 1 threshold (C1) and the explicit two-sided threshold bracket (C4) — together with two equivalent fractional-power conversions (C2-C3) and four supporting lemmas (multifan elementary property A1, Vizing's Adjacency Lemma A2, 4-vertex Kierstead path overlap bound A3, and strict cubic threshold inequality A4) across 8 compared declarations; supporting averaging and treewidth lemmas are proved and axiom-checked in Averaging.lean and Treewidth.lean outside Comparator selection. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Chromatic index, treewidth and maximum degree"
+    authors:
+      - "Henning Bruhn"
+      - "Laura Gellert"
+      - "Richard Lang"
+    id: "https://arxiv.org/abs/1603.05018"
+    type: paper
+    location: "arXiv:1603.05018v3; Electronic Journal of Combinatorics 25(2), #P2.23 (2018), doi:10.37236/6042"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Originating source posing Conjecture 2 (Delta >= k + sqrt(k) implies chi'(G) = Delta), proving the fractional relaxation, and proving the integral bound Delta >= 2k - 1 for k >= 4. Not a dependency of the self-contained Lean proofs."
+  - title: "On the average degree of edge chromatic critical graphs"
+    authors:
+      - "Yan Cao"
+      - "Guantao Chen"
+    id: "https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf"
+    type: paper
+    location: "Preprint (2018), Lemmas 1(a), 2, and 3, pp. 3-4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reference cited in the written proof for the multifan elementary property, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound; in this Lean 4 package all three lemmas are proved from first principles with zero external hypotheses."
+  - title: "On problems related to graph colouring"
+    authors:
+      - "Laura Gellert"
+    id: "https://doi.org/10.18725/oparu-4547"
+    type: other
+    location: "PhD thesis, Universitaet Ulm (2017), doi:10.18725/oparu-4547"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (DataCite metadata checked; dissertation full text unread): presents the Delta >= k + sqrt(k) conjecture and fractional edge-coloring proof for bounded-treewidth graphs. Not a dependency of the Lean proofs."
+  - title: "List edge-colouring and total colouring in graphs of low treewidth"
+    authors:
+      - "Henning Bruhn"
+      - "Richard Lang"
+      - "Maya Stein"
+    id: "https://arxiv.org/abs/1311.2969"
+    type: paper
+    location: "arXiv:1311.2969v1 (2013/2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv:1311.2969v1 full text checked): proves list chromatic index equals Delta under a quadratic threshold Delta >= (k+3)^2/2 and total coloring for k >= 3, Delta >= 3k - 3; Lemma 3 (attributed there to Meeks and Scott) is a rooted tree-decomposition structural precursor to Treewidth.lean. Not a dependency of the Lean proofs."
+  - title: "On the list chromatic index of graphs of tree-width 3 and maximum degree at least 7"
+    authors:
+      - "Richard Lang"
+    id: "https://arxiv.org/abs/1504.02122"
+    type: paper
+    location: "arXiv:1504.02122 (2015)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv full text checked): establishes list edge-coloring for fixed treewidth k = 3 and Delta >= 7. Not a dependency of the Lean proofs."
+  - title: "List edge-colorings of series-parallel graphs"
+    authors:
+      - "Martin Juvan"
+      - "Bojan Mohar"
+      - "Robin Thomas"
+    id: "https://doi.org/10.37236/1474"
+    type: paper
+    location: "Electronic Journal of Combinatorics 6 (1999), #R42, doi:10.37236/1474"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (full text read): proves list edge-colorability for series-parallel graphs (treewidth <= 2) with Delta >= 3. Not a dependency of the Lean proofs."
+  - title: "Edge-coloring partial k-trees"
+    authors:
+      - "Xiao Zhou"
+      - "Shin-ichi Nakano"
+      - "Takao Nishizeki"
+    id: "https://doi.org/10.1006/jagm.1996.0061"
+    type: paper
+    location: "Journal of Algorithms 21(3) (1996), 598-617, doi:10.1006/jagm.1996.0061"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): linear-time edge-coloring and Delta >= 2k threshold for partial k-trees. Not a dependency of the Lean proofs."
+  - title: "The chromatic class of a multigraph"
+    authors:
+      - "V. G. Vizing"
+    id: "https://doi.org/10.1007/bf01885700"
+    type: paper
+    location: "Cybernetics 1(3) (1965), 32-41, doi:10.1007/bf01885700"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): foundational edge-coloring theorem (chi'(G) in {Delta, Delta + 1} for finite simple graphs; chi'(G) <= Delta + mu for loopless multigraphs of maximum edge multiplicity mu). Not a dependency of the Lean proofs."
+  - title: "Kritische Graphen mit gegebener chromatischer Klassen (Critical graphs with given chromatic class)"
+    authors:
+      - "V. G. Vizing"
+    id: "https://zbmath.org/0171.44902"
+    type: paper
+    location: "Diskret. Analiz, Novosibirsk 5 (1965), 9-17 (Russian), Zbl 0171.44902"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (zbMATH metadata and secondary attribution via Bruhn-Gellert-Lang 2018 and Cao-Chen 2018): primary attribution for edge-critical graphs and Vizing's adjacency lemma (proved self-containedly in CriticalLemmas.lean). Not a dependency of the Lean proofs."
+  - title: "The parameterised complexity of list problems on graphs of bounded treewidth"
+    authors:
+      - "Kitty Meeks"
+      - "Alexander Scott"
+    id: "https://arxiv.org/abs/1110.4077"
+    type: paper
+    location: "arXiv:1110.4077 (2011)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv metadata and secondary attribution via Bruhn-Lang-Stein 2016 Lemma 3): original attribution for the rooted deepest-top-bag tree-decomposition substructure, a structural precursor to Treewidth.lean. Not a dependency of the Lean proofs."
+  - title: "Finding Delta(Sigma) for a surface Sigma of characteristic chi(Sigma) = -5"
+    authors:
+      - "Rong Luo"
+      - "Yue Zhao"
+    id: "https://doi.org/10.1002/jgt.20548"
+    type: paper
+    location: "Journal of Graph Theory 68(2) (2011), 148-168, doi:10.1002/jgt.20548"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): historical attribution (alongside Kostochka and Stiebitz via Stiebitz-Scheide-Toft-Favrholdt 2012 and Cao-Luo-Miao-Zhao arXiv:2301.02140v1 Lemma 5.3) for the 4-vertex Kierstead path elementary/overlap property; A3 (kierstead_four_vertex_overlap_le_one) proves the unrestricted |M(t) cap U| <= 1 overlap bound self-containedly without a low-degree interior hypothesis. Not a dependency of the Lean proofs."
+  - title: "Graph Edge Coloring: Vizing's Theorem and Goldberg's Conjecture"
+    authors:
+      - "Michael Stiebitz"
+      - "Diego Scheide"
+      - "Bjarne Toft"
+      - "Lene M. Favrholdt"
+    id: "ISBN:978-1-118-09137-1"
+    type: book
+    location: "(2012)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "John Wiley & Sons, Hoboken, NJ (2012), Wiley Series in Discrete Mathematics and Optimization, ISBN 978-1-118-09137-1 (secondary attribution via Cao-Chen-Jing-Shan arXiv:2004.00734v1 Section 3.1 / Lemma 3.1(a) citing Theorem 2.1, and Cao-Luo-Miao-Zhao arXiv:2301.02140v1 Lemmas 5.1(a) and 5.3; monograph text unread): primary source for the full multifan elementary property (proved self-containedly in CriticalLemmas.lean via full_multifan_pairwise_disjoint and multifan_disjoint_x, used for A1 and A2) and Kostochka-Stiebitz's 4-vertex Kierstead path elementary result (distinguished from the unrestricted |M(t) cap U| <= 1 overlap bound in A3). Not a dependency of the Lean proofs."
+  - title: "Proof of the Core Conjecture of Hilton and Zhao"
+    authors:
+      - "Yan Cao"
+      - "Guantao Chen"
+      - "Guangming Jing"
+      - "Songling Shan"
+    id: "https://arxiv.org/abs/2004.00734"
+    type: paper
+    location: "arXiv:2004.00734v1 (2020)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (Section 3.1, Lemma 3.1(a), and bibliography of arXiv:2004.00734v1 read verbatim): open-access secondary verification route locating the full multifan elementary property in Stiebitz-Scheide-Toft-Favrholdt (2012), Theorem 2.1. Not a dependency of the Lean proofs."
+  - title: "The average degree of edge chromatic critical graphs with maximum degree seven"
+    authors:
+      - "Yan Cao"
+      - "Rong Luo"
+      - "Zhengke Miao"
+      - "Yue Zhao"
+    id: "https://arxiv.org/abs/2301.02140"
+    type: paper
+    location: "arXiv:2301.02140v1 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (Section 5, Lemmas 5.1-5.3, and bibliography of arXiv:2301.02140v1 read verbatim): open-access secondary verification route crediting Stiebitz-Scheide-Toft-Favrholdt (2012) for the full multifan elementary property (Lemma 5.1(a)) and jointly crediting Kostochka-Stiebitz (via Stiebitz et al. 2012) and Luo-Zhao (2011) for the 4-vertex Kierstead path elementary/overlap property (Lemma 5.3). Not a dependency of the Lean proofs."
+  - title: "Star multigraphs with three vertices of maximum degree"
+    authors:
+      - "A. G. Chetwynd"
+      - "A. J. W. Hilton"
+    id: "https://doi.org/10.1017/S030500410006610X"
+    type: paper
+    location: "Math. Proc. Cambridge Philos. Soc. 100(2) (1986), 303-317, doi:10.1017/S030500410006610X"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): context on overfull Class 2 graphs. Not a dependency of the Lean proofs."
+  - title: "Graph edge coloring: a survey"
+    authors:
+      - "Yan Cao"
+      - "Guantao Chen"
+      - "Guangming Jing"
+      - "Michael Stiebitz"
+      - "Bjarne Toft"
+    id: "https://doi.org/10.1007/s00373-018-1986-5"
+    type: paper
+    location: "Graphs and Combinatorics 35(1) (2019), 33-66, doi:10.1007/s00373-018-1986-5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/snippet verified): modern survey recording the Delta >= 2k - 1 treewidth bound and open status of Delta >= k + sqrt(k). Not a dependency of the Lean proofs."
+  - title: "On simple characterizations of k-trees"
+    authors:
+      - "Donald J. Rose"
+    id: "https://doi.org/10.1016/0012-365X(74)90042-9"
+    type: paper
+    location: "Discrete Mathematics 7(3-4) (1974), 317-322, doi:10.1016/0012-365X(74)90042-9"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): classical k-tree edge bound. Not a dependency of the Lean proofs."
+  - title: "Planar graphs of maximum degree seven are class I"
+    authors:
+      - "Daniel P. Sanders"
+      - "Yue Zhao"
+    id: "https://doi.org/10.1006/jctb.2001.2047"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 83(2) (2001), 201-212, doi:10.1006/jctb.2001.2047"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): critical-graph adjacency result cited in Bruhn-Gellert-Lang's Delta >= 2k - 1 proof. Not a dependency of the Lean proofs."
+  - title: "Every planar graph with maximum degree 7 is of class 1"
+    authors:
+      - "Limin Zhang"
+    id: "https://doi.org/10.1007/s003730070009"
+    type: paper
+    location: "Graphs and Combinatorics 16(4) (2000), 467-495, doi:10.1007/s003730070009"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata/secondary citation): critical-graph path adjacency result cited in Bruhn-Gellert-Lang's Delta >= 2k - 1 proof. Not a dependency of the Lean proofs."
+
+related_formalizations: []
+
+status:
+  scope: "All 8 compared declarations (2 main theorems C1 and C4, 2 equivalent fractional-power conversions C2-C3, and 4 supporting critical-graph and algebraic lemmas A1-A4) are proved unconditionally in pure-kernel Lean 4 (v4.35.0 with targeted Mathlib imports; zero sorry, zero native_decide, zero external hypotheses, and standard axioms only in Solution.lean and the TreewidthEdgeColoring library; Challenge.lean intentionally holds Palomar Comparator sorry placeholders). Supporting Kempe-averaging and treewidth-prefix lemmas are proved unconditionally in Averaging.lean and Treewidth.lean (axiom-checked in Verify.lean) outside the 8-declaration Comparator selection."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM and local machine"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build on Solution.lean and TreewidthEdgeColoring, plus Verify.lean axiom checks; Challenge.lean retains Palomar Comparator sorry placeholders, and independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via TreewidthEdgeColoring/Verify.lean across 104 explicitly listed public theorems and lemmas (all 8 compared theorems plus 96 supporting library lemmas; public definitions have no direct axiom query; Solution.lean re-exports TreewidthEdgeColoring, and TreewidthEdgeColoring/Sanity.lean is built separately with affirmative and negative definition tests and exact kernel-bound hypothesis-satisfiability witnesses; zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped all 8 formal Lean theorem statements against their informal statements, witness checks, and domain conventions. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "TreewidthEdgeColoring"
+  theorems:
+    - name: "chromaticIndex_eq_maxDegree_of_treewidth_le"
+      informal: "C1 (Main Theorem, integer cubic form): For every integer k >= 0 and finite simple graph G of treewidth at most k with D = Delta(G) (0 on empty graphs), 4(D - k)^3 >= 27 D^2 implies chi'(G) = D."
+    - name: "degree_condition_iff_rpow"
+      informal: "C2 (Threshold equivalence): For all natural numbers D, k, 4(D - k)^3 >= 27 D^2 iff D - k >= 3(D / 2)^(2/3)."
+    - name: "chromaticIndex_eq_maxDegree_of_rpow"
+      informal: "C3 (Corollary, real power form): For every integer k >= 0 and finite simple graph G of treewidth at most k, Delta(G) - k >= 3(Delta(G) / 2)^(2/3) implies chi'(G) = Delta(G)."
+    - name: "sufficient_excess_explicit"
+      informal: "C4 (Main Theorem, explicit two-sided threshold): For all D, k : Nat, D >= k + 3(k/2)^(2/3) + 3(k/2)^(1/3) + 7 implies 4(D - k)^3 >= 27 D^2, and 4(D - k)^3 >= 27 D^2 implies D >= k + 3(k/2)^(2/3)."
+    - name: "multifan_missing_pairwise_disjoint"
+      informal: "A1 (Multifan elementary property): For minimal non-D-edge-colorable H with Delta(H) <= D, any edge xy in E(H), and any proper D-edge-coloring c of H - xy, the missing color sets of x, y, and all reached neighbors z (c(xz) in M(y)) are pairwise disjoint."
+    - name: "vizing_adjacency_lemma"
+      informal: "A2 (Vizing's Adjacency Lemma): For minimal non-D-edge-colorable H with Delta(H) <= D and edge xy in E(H), x has at least D - d(y) + 1 neighbors other than y of degree D."
+    - name: "kierstead_four_vertex_overlap_le_one"
+      informal: "A3 (4-vertex Kierstead path overlap bound): For minimal non-D-edge-colorable H with Delta(H) <= D, pairwise distinct vertices y, x, z, t with edge xy in E(H), and any proper D-edge-coloring c of H - xy satisfying c(xz) in M(y) and c(zt) in M(x) union M(y), we have |M(t) cap (M(x) union M(y))| <= 1."
+    - name: "cubic_threshold_strict"
+      informal: "A4 (Cubic threshold inequality): For every real h > 3 and b in [0, 1], (2h^3 - 2h^2 + h)(2h^3 - 2h^2 - 1) < (h^2 + b - 1)(2h^2 - b + 1 - h)(2h^2 - b - 2h)."

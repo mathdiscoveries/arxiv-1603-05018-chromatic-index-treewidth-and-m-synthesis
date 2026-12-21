@@ -1,0 +1,301 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.HasTreewidthLe",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (k : ℕ) =>\n  ∃ (m : ℕ) (_ : 0 < m) (td : TreewidthEdgeColoring.TreeDecomposition G (Fin m)), ∀ (i : Fin m), (td.bag i).card ≤ k + 1"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.IsEdgeColorable",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (r : ℕ) =>\n  ∃ (c : ↑G.edgeSet → Fin r), TreewidthEdgeColoring.IsProperEdgeColoring G r c",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (r : ℕ) =>\n  ∃ (c : (↑G.edgeSet : Type u_1) → Fin r), TreewidthEdgeColoring.IsProperEdgeColoring G r c"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.IsMinimalNonColorable",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (H : SimpleGraph V) (D : ℕ) =>\n  ¬TreewidthEdgeColoring.IsEdgeColorable H D ∧ ∀ H' < H, TreewidthEdgeColoring.IsEdgeColorable H' D"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.IsProperEdgeColoring",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → (r : ℕ) → (↑G.edgeSet → Fin r) → Prop",
+      "type_typed": "{V : Type u_1} → (G : SimpleGraph V) → (r : ℕ) → ((↑G.edgeSet : Type u_1) → Fin r) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (r : ℕ) (c : ↑G.edgeSet → Fin r) =>\n  ∀ (u v w : V) (huv : G.Adj u v) (huw : G.Adj u w), v ≠ w → c ⟨s(u, v), huv⟩ ≠ c ⟨s(u, w), huw⟩",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (r : ℕ) (c : (↑G.edgeSet : Type u_1) → Fin r) =>\n  ∀ (u v w : V) (huv : G.Adj u v) (huw : G.Adj u w), v ≠ w → c ⟨s(u, v), huv⟩ ≠ c ⟨s(u, w), huw⟩"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "val",
+              "type": "Sym2 V → Option (Fin D)"
+            },
+            {
+              "binder": "explicit",
+              "name": "only_edges",
+              "type": "∀ {u v : V}, val s(u, v) ≠ none → H.Adj u v"
+            },
+            {
+              "binder": "explicit",
+              "name": "proper",
+              "type": "∀ {u v w : V} {α : Fin D}, val s(u, v) = some α → val s(u, w) = some α → v = w"
+            }
+          ],
+          "name": "TreewidthEdgeColoring.PartialColoring.mk",
+          "type": "{V : Type u_1} →\n  {H : SimpleGraph V} →\n    {D : ℕ} →\n      (val : Sym2 V → Option (Fin D)) →\n        (∀ {u v : V}, val s(u, v) ≠ none → H.Adj u v) →\n          (∀ {u v w : V} {α : Fin D}, val s(u, v) = some α → val s(u, w) = some α → v = w) →\n            TreewidthEdgeColoring.PartialColoring H D"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "val",
+          "projection": "TreewidthEdgeColoring.PartialColoring.val",
+          "type": "Sym2 V → Option (Fin D)"
+        },
+        {
+          "binder": "explicit",
+          "name": "only_edges",
+          "projection": "TreewidthEdgeColoring.PartialColoring.only_edges",
+          "type": "∀ {u v : V}, val s(u, v) ≠ none → H.Adj u v"
+        },
+        {
+          "binder": "explicit",
+          "name": "proper",
+          "projection": "TreewidthEdgeColoring.PartialColoring.proper",
+          "type": "∀ {u v w : V} {α : Fin D}, val s(u, v) = some α → val s(u, w) = some α → v = w"
+        }
+      ],
+      "kind": "structure",
+      "name": "TreewidthEdgeColoring.PartialColoring",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+      "type": "{V : Type u_1} → {H : SimpleGraph V} → {D : ℕ} → TreewidthEdgeColoring.PartialColoring H D → Sym2 V → Prop",
+      "value": "fun {V : Type u_1} {H : SimpleGraph V} {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) (e : Sym2 V) =>\n  ∀ e' ∈ H.edgeSet, e' ≠ e → c.val e' ≠ none"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.PartialColoring.missing",
+      "type": "{V : Type u_1} → {H : SimpleGraph V} → {D : ℕ} → TreewidthEdgeColoring.PartialColoring H D → V → Finset (Fin D)",
+      "value": "fun {V : Type u_1} {H : SimpleGraph V} {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) (v : V) =>\n  {α : Fin D | ∀ (u : V), c.val s(v, u) ≠ some α}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "T",
+              "type": "SimpleGraph I"
+            },
+            {
+              "binder": "explicit",
+              "name": "isTree",
+              "type": "T.IsTree"
+            },
+            {
+              "binder": "explicit",
+              "name": "bag",
+              "type": "I → Finset V"
+            },
+            {
+              "binder": "explicit",
+              "name": "cover",
+              "type": "∀ (v : V), ∃ (i : I), v ∈ bag i"
+            },
+            {
+              "binder": "explicit",
+              "name": "edge_mem",
+              "type": "∀ {u v : V}, G.Adj u v → ∃ (i : I), u ∈ bag i ∧ v ∈ bag i"
+            },
+            {
+              "binder": "explicit",
+              "name": "connected",
+              "type": "∀ (v : V) (i j : I), v ∈ bag i → v ∈ bag j → ∃ (p : T.Walk i j), ∀ u ∈ p.support, v ∈ bag u"
+            }
+          ],
+          "name": "TreewidthEdgeColoring.TreeDecomposition.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {I : Type u_2} →\n      (T : SimpleGraph I) →\n        T.IsTree →\n          (bag : I → Finset V) →\n            (∀ (v : V), ∃ (i : I), v ∈ bag i) →\n              (∀ {u v : V}, G.Adj u v → ∃ (i : I), u ∈ bag i ∧ v ∈ bag i) →\n                (∀ (v : V) (i j : I), v ∈ bag i → v ∈ bag j → ∃ (p : T.Walk i j), ∀ u ∈ p.support, v ∈ bag u) →\n                  TreewidthEdgeColoring.TreeDecomposition G I"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "T",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.T",
+          "type": "SimpleGraph I"
+        },
+        {
+          "binder": "explicit",
+          "name": "isTree",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.isTree",
+          "type": "T.IsTree"
+        },
+        {
+          "binder": "explicit",
+          "name": "bag",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.bag",
+          "type": "I → Finset V"
+        },
+        {
+          "binder": "explicit",
+          "name": "cover",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.cover",
+          "type": "∀ (v : V), ∃ (i : I), v ∈ bag i"
+        },
+        {
+          "binder": "explicit",
+          "name": "edge_mem",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.edge_mem",
+          "type": "∀ {u v : V}, G.Adj u v → ∃ (i : I), u ∈ bag i ∧ v ∈ bag i"
+        },
+        {
+          "binder": "explicit",
+          "name": "connected",
+          "projection": "TreewidthEdgeColoring.TreeDecomposition.connected",
+          "type": "∀ (v : V) (i j : I), v ∈ bag i → v ∈ bag j → ∃ (p : T.Walk i j), ∀ u ∈ p.support, v ∈ bag u"
+        }
+      ],
+      "kind": "structure",
+      "name": "TreewidthEdgeColoring.TreeDecomposition",
+      "type": "{V : Type u_1} → SimpleGraph V → Type u_2 → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.chromaticIndex",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) => sInf {r : ℕ | TreewidthEdgeColoring.IsEdgeColorable G r}"
+    },
+    {
+      "kind": "def",
+      "name": "TreewidthEdgeColoring.maxDegree",
+      "type": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] => Finset.univ.sup fun (v : V) => G.degree v"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "details": [
+        "SimpleGraph.maxDegree"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G",
+      "statement_sha256": "50b4ebfd7617c68e37de8ce6f7cdd31edb84dcf0884f2629a9667f28a6d78667",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 3 * ((↑(TreewidthEdgeColoring.maxDegree G) : ℝ) / 2) ^ (2 / 3) ≤ (↑(TreewidthEdgeColoring.maxDegree G) : ℝ) - (↑k : ℝ) → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3 → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G",
+      "statement_sha256": "4c8478de4c59c1878cc789b07e4d83113618b2f742b71f309a285496f47c2f49",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 27 * (↑(TreewidthEdgeColoring.maxDegree G) : ℤ) ^ 2 ≤ 4 * ((↑(TreewidthEdgeColoring.maxDegree G) : ℤ) - (↑k : ℤ)) ^ 3 → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G"
+    },
+    {
+      "name": "TreewidthEdgeColoring.cubic_threshold_strict",
+      "statement": "∀ (h b : ℝ), 3 < h → 0 ≤ b → b ≤ 1 → (2 * h ^ 3 - 2 * h ^ 2 + h) * (2 * h ^ 3 - 2 * h ^ 2 - 1) < (h ^ 2 + b - 1) * (2 * h ^ 2 - b + 1 - h) * (2 * h ^ 2 - b - 2 * h)",
+      "statement_sha256": "c6da7fd063fe8be2b25cb0774e2db68b9fea325ca23a49b937d732f3d313d195"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "statement": "∀ (D k : ℕ), 27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 ↔ 3 * (↑D / 2) ^ (2 / 3) ≤ ↑D - ↑k",
+      "statement_sha256": "d21faa544296681060728fdda55878539c2a97961c419eb60cced21d38e8c1bd",
+      "statement_typed": "∀ (D k : ℕ), 27 * (↑D : ℤ) ^ 2 ≤ 4 * ((↑D : ℤ) - (↑k : ℤ)) ^ 3 ↔ 3 * ((↑D : ℝ) / 2) ^ (2 / 3) ≤ (↑D : ℝ) - (↑k : ℝ)"
+    },
+    {
+      "name": "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {y x z t : V}, y ≠ x → y ≠ z → y ≠ t → x ≠ z → x ≠ t → z ≠ t → H.Adj x y → ∀ (c : TreewidthEdgeColoring.PartialColoring H D), c.isTotalOn s(x, y) → c.val s(x, y) = none → ∀ {γ τ : Fin D}, c.val s(x, z) = some γ → γ ∈ c.missing y → c.val s(z, t) = some τ → τ ∈ c.missing x ∪ c.missing y → (c.missing t ∩ (c.missing x ∪ c.missing y)).card ≤ 1",
+      "statement_sha256": "91db3a5915aa0f83c83918559a7556c5ab89da5ffaf25a6b53a3b5a15cbe26a7"
+    },
+    {
+      "name": "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {x y : V}, H.Adj x y → ∀ (c : TreewidthEdgeColoring.PartialColoring H D), c.isTotalOn s(x, y) → c.val s(x, y) = none → Disjoint (c.missing x) (c.missing y) ∧ (∀ (z : V) (γ : Fin D), c.val s(x, z) = some γ → γ ∈ c.missing y → Disjoint (c.missing x) (c.missing z) ∧ Disjoint (c.missing y) (c.missing z)) ∧ ∀ (z₁ z₂ : V) (γ₁ γ₂ : Fin D), z₁ ≠ z₂ → c.val s(x, z₁) = some γ₁ → γ₁ ∈ c.missing y → c.val s(x, z₂) = some γ₂ → γ₂ ∈ c.missing y → Disjoint (c.missing z₁) (c.missing z₂)",
+      "statement_sha256": "d2b41c694203c9541a4c5924fe7add63d255b263d5aff32117cc1d771520c045"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "statement": "∀ (D k : ℕ), (↑k + 3 * (↑k / 2) ^ (2 / 3) + 3 * (↑k / 2) ^ (1 / 3) + 7 ≤ ↑D → 27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3) ∧ (27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 → ↑k + 3 * (↑k / 2) ^ (2 / 3) ≤ ↑D)",
+      "statement_sha256": "4c1a51a40430e94eb837e3ac6825e86a9146651ce1108a25e455937ffbb87f90",
+      "statement_typed": "∀ (D k : ℕ), ((↑k : ℝ) + 3 * ((↑k : ℝ) / 2) ^ (2 / 3) + 3 * ((↑k : ℝ) / 2) ^ (1 / 3) + 7 ≤ (↑D : ℝ) → 27 * (↑D : ℤ) ^ 2 ≤ 4 * ((↑D : ℤ) - (↑k : ℤ)) ^ 3) ∧ (27 * (↑D : ℤ) ^ 2 ≤ 4 * ((↑D : ℤ) - (↑k : ℤ)) ^ 3 → (↑k : ℝ) + 3 * ((↑k : ℝ) / 2) ^ (2 / 3) ≤ (↑D : ℝ))"
+    },
+    {
+      "name": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {x y : V}, H.Adj x y → D - H.degree y + 1 ≤ {z ∈ H.neighborFinset x | z ≠ y ∧ H.degree z = D}.card",
+      "statement_sha256": "35761f12cdefd25df04bc8435854efa663bb1e727bc01fa47a0ddb4c0708f5e9"
+    }
+  ]
+}

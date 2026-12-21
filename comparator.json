@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
+    "TreewidthEdgeColoring.degree_condition_iff_rpow",
+    "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+    "TreewidthEdgeColoring.sufficient_excess_explicit",
+    "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint",
+    "TreewidthEdgeColoring.vizing_adjacency_lemma",
+    "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one",
+    "TreewidthEdgeColoring.cubic_threshold_strict"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

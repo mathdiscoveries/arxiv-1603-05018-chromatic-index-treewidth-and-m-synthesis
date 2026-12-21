@@ -1,0 +1,92 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "3fe12741e961c307651013702ec76778e8962eb84dcba95eaaedb5719e7ea0c1",
+    "lake-manifest.json": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
+    "lakefile.toml": "a94e5a90528e3b87af3450b930e1864c68b4c2e6df6729b8bd0f71206372eae2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "2d3f30ba2ec440e5e5c71c65614b31372536422ac45cd42942cea0fb8c6743a1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "TreewidthEdgeColoring.chromaticIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.maxDegree",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.maxDegree",
+        "details": [
+          "SimpleGraph.maxDegree"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k), True",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3), True",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "∃ (h : ℝ) (b : ℝ) (_ : 3 < h) (_ : 0 ≤ b) (_ : b ≤ 1), True",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "∃ (D : ℕ) (k : ℕ), True",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (y : V) (x : V) (z : V) (t : V) (_ : y ≠ x) (_ : y ≠ z) (_ : y ≠ t) (_ : x ≠ z) (_ : x ≠ t) (_ : z ≠ t) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none) (γ : Fin D) (τ : Fin D) (_ : c.val s(x, z) = some γ) (_ : γ ∈ c.missing y) (_ : c.val s(z, t) = some τ) (_ : τ ∈ c.missing x ∪ c.missing y), True",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none), True",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "∃ (D : ℕ) (k : ℕ), True",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "50b4ebfd7617c68e37de8ce6f7cdd31edb84dcf0884f2629a9667f28a6d78667",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "4c8478de4c59c1878cc789b07e4d83113618b2f742b71f309a285496f47c2f49",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "c6da7fd063fe8be2b25cb0774e2db68b9fea325ca23a49b937d732f3d313d195",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "d21faa544296681060728fdda55878539c2a97961c419eb60cced21d38e8c1bd",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "91db3a5915aa0f83c83918559a7556c5ab89da5ffaf25a6b53a3b5a15cbe26a7",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "d2b41c694203c9541a4c5924fe7add63d255b263d5aff32117cc1d771520c045",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "4c1a51a40430e94eb837e3ac6825e86a9146651ce1108a25e455937ffbb87f90",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "35761f12cdefd25df04bc8435854efa663bb1e727bc01fa47a0ddb4c0708f5e9"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "TreewidthEdgeColoring"
+}

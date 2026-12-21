@@ -1,0 +1,1735 @@
+{
+  "status": "PASS",
+  "verify_file": "TreewidthEdgeColoring/Verify.lean",
+  "print_axioms_statements": 104,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 64,
+      "kind": "junk_value_api",
+      "declaration": "TreewidthEdgeColoring.chromaticIndex",
+      "api": "sInf",
+      "snippet": "sInf {r : ℕ | IsEdgeColorable G r}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "division_operator",
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "snippet": "(hdeg : 3 * ((maxDegree G : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (maxDegree G : ℝ) - (k : ℝ)) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "nat_truncating_sub",
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "snippet": "(hdeg : 3 * ((maxDegree G : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (maxDegree G : ℝ) - (k : ℝ)) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 116,
+      "kind": "nat_truncating_sub",
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
+      "snippet": "(hdeg : 27 * (maxDegree G : ℤ) ^ 2 ≤ 4 * ((maxDegree G : ℤ) - (k : ℤ)) ^ 3) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "division_operator",
+      "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "snippet": "3 * ((D : ℝ) / 2) ^ ((2 : ℝ) / 3) ≤ (D : ℝ) - (k : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 122,
+      "kind": "nat_truncating_sub",
+      "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "snippet": "27 * (D : ℤ) ^ 2 ≤ 4 * ((D : ℤ) - (k : ℤ)) ^ 3 ↔",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "details": [
+        "Finset.sup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "shadows_library_name",
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "details": [
+        "SimpleGraph.maxDegree"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 138,
+      "kind": "division_operator",
+      "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "snippet": "((k : ℝ) + 3 * ((k : ℝ) / 2) ^ ((2 : ℝ) / 3) + 3 * ((k : ℝ) / 2) ^ ((1 : ℝ) / 3) + 7 ≤ (D : ℝ) →",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "nat_truncating_sub",
+      "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "snippet": "27 * (D : ℤ) ^ 2 ≤ 4 * ((D : ℤ) - (k : ℤ)) ^ 3) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 168,
+      "kind": "nat_truncating_sub",
+      "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+      "snippet": "D - H.degree y + 1 ≤",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "TreewidthEdgeColoring",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "TreewidthEdgeColoring/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "51fa60e477b1679bc34dd562cdb66c1030405ac63d7e61dadc89bc3646cb2485",
+  "per_file_sha256": {
+    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
+    "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
+    "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
+    "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
+    "TreewidthEdgeColoring/Main.lean": "18dc2f5dba64fca57381b815d502cf4a1d51e01fe470b448bb71670a5c4f16ed",
+    "TreewidthEdgeColoring/Sanity.lean": "6963a98bd402cf7ffbda25d7e74b5b03004f1334cbe859a0fce4e7bdf0b0ff50",
+    "TreewidthEdgeColoring/Treewidth.lean": "9d0beaf26b6ad57ab4cb8273fb4040b6d7ce2fb987264344144f6ad9759aae11",
+    "TreewidthEdgeColoring/Verify.lean": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974"
+  },
+  "inputs_sha256": {
+    "TreewidthEdgeColoring/Verify.lean": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974",
+    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
+    "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
+    "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
+    "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
+    "TreewidthEdgeColoring/Main.lean": "18dc2f5dba64fca57381b815d502cf4a1d51e01fe470b448bb71670a5c4f16ed",
+    "TreewidthEdgeColoring/Treewidth.lean": "9d0beaf26b6ad57ab4cb8273fb4040b6d7ce2fb987264344144f6ad9759aae11",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f"
+  },
+  "per_file_code_signatures": {
+    "TreewidthEdgeColoring.lean": {
+      "code_sha256": "5a095ed9a17857b1464a2eae01a2512ab1b2d833830e6546425642a85ddea98d",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Averaging.lean": {
+      "code_sha256": "b7d3402097deddce61e73537ab433d0ff553ea3e010a303961e1cafddcbb04fd",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/CriticalLemmas.lean": {
+      "code_sha256": "542f8ad70b3756ab0b59d62d8cd8389fad312911fd82e2742732d31775609de6",
+      "code_lines": 1653,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          633,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          864,
+          false,
+          "decl_doc"
+        ],
+        [
+          1029,
+          false,
+          "decl_doc"
+        ],
+        [
+          1085,
+          false,
+          "decl_doc"
+        ],
+        [
+          1148,
+          false,
+          "decl_doc"
+        ],
+        [
+          1294,
+          false,
+          "decl_doc"
+        ],
+        [
+          1439,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/CubicThreshold.lean": {
+      "code_sha256": "469e1c6a10cef78af592e1b72b1dd056f90603e73df81d1694edcddf24295e46",
+      "code_lines": 297,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Defs.lean": {
+      "code_sha256": "38f761eed2bc1e473a3f723f5d2f29f42db93ea596d0c0c49b08489e8fec249a",
+      "code_lines": 396,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Kempe.lean": {
+      "code_sha256": "d75daafec40bbea37d0a1b592d4ca7f2d37b6448760dfdca665623d8270e688e",
+      "code_lines": 568,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Main.lean": {
+      "code_sha256": "ec7fc0647ddca0ddf9075c92e83600feb15670434d0d28d5b6eaa56670de824f",
+      "code_lines": 101,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Sanity.lean": {
+      "code_sha256": "9fb6ce69a842901c80be2cef423405525ca7c45cfb718b24c502feac37637b6f",
+      "code_lines": 475,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "mod_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Treewidth.lean": {
+      "code_sha256": "58ba544713144cab357462b2e336ff2c304022642cff973bc9f105c44b0ddcf3",
+      "code_lines": 746,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Verify.lean": {
+      "code_sha256": "a5c743ff9fd7bd9429ef09c29c76e1960e084a0c6791a6fc039cc5d084ad78cb",
+      "code_lines": 210,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
+    "lakefile.toml": "a94e5a90528e3b87af3450b930e1864c68b4c2e6df6729b8bd0f71206372eae2"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "TreewidthEdgeColoring.Sanity.partialColoring_triangle2_total_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.maxDegree_empty_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_neg",
+      "TreewidthEdgeColoring.Sanity.empty_graph_treewidth_chromaticIndex_aff",
+      "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle1_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_triangle3_aff",
+      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle2_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_neg",
+      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle3_aff",
+      "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_bag_le2_neg",
+      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle2_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_neg",
+      "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle2_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle3_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_empty_neg",
+      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_const_neg",
+      "TreewidthEdgeColoring.Sanity.star10_treewidth_chromaticIndex_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 14,
+    "negative_tests": 10,
+    "errors": []
+  },
+  "declarations_verified": 104,
+  "axioms_stdout_sha256": "cf915d220558a87ac91a1d3fedf97908f9b0e1f610d3c13ca4bad1c08f15cf34",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : Nat),   TreewidthEdgeColoring.HasTreewidthLe G k →     Int.instLEInt.le (instHMul.hMul 27 (instHPow.hPow (TreewidthEdgeColoring.maxDegree G).cast 2))         (instHMul.hMul 4 (instHPow.hPow (instHSub.hSub (TreewidthEdgeColoring.maxDegree G).cast k.cast) 3)) →       Eq (TreewidthEdgeColoring.chromaticIndex G) (TreewidthEdgeColoring.maxDegree G)",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "∀ (D k : Nat),   Iff     (Int.instLEInt.le (instHMul.hMul 27 (instHPow.hPow D.cast 2))       (instHMul.hMul 4 (instHPow.hPow (instHSub.hSub D.cast k.cast) 3)))     (Real.instLE.le (instHMul.hMul 3 (instHPow.hPow (instHDiv.hDiv D.cast 2) (2 / 3))) (instHSub.hSub D.cast k.cast))",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : Nat),   TreewidthEdgeColoring.HasTreewidthLe G k →     Real.instLE.le (instHMul.hMul 3 (instHPow.hPow (instHDiv.hDiv (TreewidthEdgeColoring.maxDegree G).cast 2) (2 / 3)))         (instHSub.hSub (TreewidthEdgeColoring.maxDegree G).cast k.cast) →       Eq (TreewidthEdgeColoring.chromaticIndex G) (TreewidthEdgeColoring.maxDegree G)",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "∀ (D k : Nat),   And     (Real.instLE.le         (instHAdd.hAdd           (instHAdd.hAdd (instHAdd.hAdd k.cast (instHMul.hMul 3 (instHPow.hPow (instHDiv.hDiv k.cast 2) (2 / 3))))             (instHMul.hMul 3 (instHPow.hPow (instHDiv.hDiv k.cast 2) (1 / 3))))           7)         D.cast →       Int.instLEInt.le (instHMul.hMul 27 (instHPow.hPow D.cast 2))         (instHMul.hMul 4 (instHPow.hPow (instHSub.hSub D.cast k.cast) 3)))     (Int.instLEInt.le (instHMul.hMul 27 (instHPow.hPow D.cast 2))         (instHMul.hMul 4 (instHPow.hPow (instHSub.hSub D.cast k.cast) 3)) →       Real.instLE.le (instHAdd.hAdd k.cast (instHMul.hMul 3 (instHPow.hPow (instHDiv.hDiv k.cast 2) (2 / 3)))) D.cast)",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y : V},         H.Adj x y →           ∀ (c : TreewidthEdgeColoring.PartialColoring H D),             c.isTotalOn (Sym2.mk x y) →               Eq (c.val (Sym2.mk x y)) Option.none →                 And (Disjoint (c.missing x) (c.missing y))                   (And                     (∀ (z : V) (γ : Fin D),                       Eq (c.val (Sym2.mk x z)) (Option.some γ) →                         SetLike.instMembership.mem (c.missing y) γ →                           And (Disjoint (c.missing x) (c.missing z)) (Disjoint (c.missing y) (c.missing z)))                     (∀ (z₁ z₂ : V) (γ₁ γ₂ : Fin D),                       Ne z₁ z₂ →                         Eq (c.val (Sym2.mk x z₁)) (Option.some γ₁) →                           SetLike.instMembership.mem (c.missing y) γ₁ →                             Eq (c.val (Sym2.mk x z₂)) (Option.some γ₂) →                               SetLike.instMembership.mem (c.missing y) γ₂ → Disjoint (c.missing z₁) (c.missing z₂)))",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj]   {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y : V},         H.Adj x y →           instLENat.le (instHAdd.hAdd (instHSub.hSub D (H.degree y)) 1)             (Finset.filter (fun z => And (Ne z y) (Eq (H.degree z) D)) (H.neighborFinset x)).card",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {y x z t : V},         Ne y x →           Ne y z →             Ne y t →               Ne x z →                 Ne x t →                   Ne z t →                     H.Adj x y →                       ∀ (c : TreewidthEdgeColoring.PartialColoring H D),                         c.isTotalOn (Sym2.mk x y) →                           Eq (c.val (Sym2.mk x y)) Option.none →                             ∀ {γ τ : Fin D},                               Eq (c.val (Sym2.mk x z)) (Option.some γ) →                                 SetLike.instMembership.mem (c.missing y) γ →                                   Eq (c.val (Sym2.mk z t)) (Option.some τ) →                                     SetLike.instMembership.mem (Finset.instUnion.union (c.missing x) (c.missing y)) τ →                                       instLENat.le                                         (Finset.instInter.inter (c.missing t)                                             (Finset.instUnion.union (c.missing x) (c.missing y))).card                                         1",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "∀ (h b : Real),   Real.instLT.lt 3 h →     Real.instLE.le 0 b →       Real.instLE.le b 1 →         Real.instLT.lt           (instHMul.hMul             (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 2 (instHPow.hPow h 3)) (instHMul.hMul 2 (instHPow.hPow h 2)))               h)             (instHSub.hSub (instHSub.hSub (instHMul.hMul 2 (instHPow.hPow h 3)) (instHMul.hMul 2 (instHPow.hPow h 2)))               1))           (instHMul.hMul             (instHMul.hMul (instHSub.hSub (instHAdd.hAdd (instHPow.hPow h 2) b) 1)               (instHSub.hSub (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 2 (instHPow.hPow h 2)) b) 1) h))             (instHSub.hSub (instHSub.hSub (instHMul.hMul 2 (instHPow.hPow h 2)) b) (instHMul.hMul 2 h)))",
+      "TreewidthEdgeColoring.IsMinimalNonColorable.exists_partialColoring": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   TreewidthEdgeColoring.IsMinimalNonColorable H D →     ∀ {x y : V}, H.Adj x y → Exists fun c => And (c.isTotalOn (Sym2.mk x y)) (Eq (c.val (Sym2.mk x y)) Option.none)",
+      "TreewidthEdgeColoring.PartialColoring.card_missing_of_other": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat}   (c : TreewidthEdgeColoring.PartialColoring H D) {x y t : V},   c.isTotalOn (Sym2.mk x y) → Ne t x → Ne t y → Eq (instHAdd.hAdd (c.missing t).card (H.degree t)) D",
+      "TreewidthEdgeColoring.PartialColoring.card_missing_of_uncolored": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat}   (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},   H.Adj x y →     c.isTotalOn (Sym2.mk x y) →       Eq (c.val (Sym2.mk x y)) Option.none → Eq (instHAdd.hAdd (c.missing x).card (H.degree x)) (instHAdd.hAdd D 1)",
+      "TreewidthEdgeColoring.PartialColoring.disjoint_missing_endpoints": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},       H.Adj x y → c.isTotalOn (Sym2.mk x y) → Disjoint (c.missing x) (c.missing y)",
+      "TreewidthEdgeColoring.PartialColoring.mem_missing_iff": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (v : V) (α : Fin D),   Iff (SetLike.instMembership.mem (c.missing v) α) (∀ (u : V), Ne (c.val (Sym2.mk v u)) (Option.some α))",
+      "TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) {u v : V} {α : Fin D},   Eq (c.val (Sym2.mk u v)) (Option.some α) → Not (SetLike.instMembership.mem (c.missing u) α)",
+      "TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val_right": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) {u v : V} {α : Fin D},   Eq (c.val (Sym2.mk u v)) (Option.some α) → Not (SetLike.instMembership.mem (c.missing v) α)",
+      "TreewidthEdgeColoring.PartialColoring.of_isEdgeColorable_deleteEdge": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat} {x y : V},   TreewidthEdgeColoring.IsEdgeColorable (H.deleteEdges (Set.instSingletonSet.singleton (Sym2.mk x y))) D →     Exists fun c => And (c.isTotalOn (Sym2.mk x y)) (Eq (c.val (Sym2.mk x y)) Option.none)",
+      "TreewidthEdgeColoring.PartialColoring.val_eq_none_of_not_colorable": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {e : Sym2 V}, c.isTotalOn e → Eq (c.val e) Option.none",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_isEdgeColorable": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],   TreewidthEdgeColoring.IsEdgeColorable G (TreewidthEdgeColoring.maxDegree G) →     Eq (TreewidthEdgeColoring.chromaticIndex G) (TreewidthEdgeColoring.maxDegree G)",
+      "TreewidthEdgeColoring.degree_le_maxDegree": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (v : V),   instLENat.le (G.degree v) (TreewidthEdgeColoring.maxDegree G)",
+      "TreewidthEdgeColoring.exists_minimalNonColorable_le": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable G D) →     Exists fun H => And (SimpleGraph.instLE.le H G) (TreewidthEdgeColoring.IsMinimalNonColorable H D)",
+      "TreewidthEdgeColoring.exists_vertex_degree_eq_maxDegree": "∀ {V : Type u_1} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   Exists fun v => Eq (G.degree v) (TreewidthEdgeColoring.maxDegree G)",
+      "TreewidthEdgeColoring.hasTreewidthLe_mono": "∀ {V : Type u_1} {G H : SimpleGraph V} {k : Nat},   SimpleGraph.instLE.le H G → TreewidthEdgeColoring.HasTreewidthLe G k → TreewidthEdgeColoring.HasTreewidthLe H k",
+      "TreewidthEdgeColoring.isEdgeColorable_card_edgeSet": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V), Exists fun r => TreewidthEdgeColoring.IsEdgeColorable G r",
+      "TreewidthEdgeColoring.isEdgeColorable_of_edgeless": "∀ {V : Type u_1} {G : SimpleGraph V} {r : Nat},   (∀ (u v : V), Not (G.Adj u v)) → TreewidthEdgeColoring.IsEdgeColorable G r",
+      "TreewidthEdgeColoring.isEdgeColorable_of_le": "∀ {V : Type u_1} {G H : SimpleGraph V} {r : Nat},   SimpleGraph.instLE.le H G → TreewidthEdgeColoring.IsEdgeColorable G r → TreewidthEdgeColoring.IsEdgeColorable H r",
+      "TreewidthEdgeColoring.maxDegree_le_iff": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] {D : Nat},   Iff (instLENat.le (TreewidthEdgeColoring.maxDegree G) D) (∀ (v : V), instLENat.le (G.degree v) D)",
+      "TreewidthEdgeColoring.maxDegree_le_of_isEdgeColorable": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] {r : Nat},   TreewidthEdgeColoring.IsEdgeColorable G r → instLENat.le (TreewidthEdgeColoring.maxDegree G) r",
+      "TreewidthEdgeColoring.averaging_cubic_contradiction": "∀ {D k u c_size : Nat},   instLTNat.lt k D →     instLTNat.lt D (instHMul.hMul 2 k) →       Int.instLEInt.le (instHMul.hMul 27 (instHPow.hPow D.cast 2))           (instHMul.hMul 4 (instHPow.hPow (instHSub.hSub D.cast k.cast) 3)) →         instLENat.le             (instHAdd.hAdd (instHSub.hSub (instHSub.hSub D k) (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub D k) 2) 3))               2)             u →           Eq (instHAdd.hAdd u c_size) D →             (∀ (J : Real),                 Real.instLE.le 0 J →                   Real.instLE.le (instHMul.hMul 2 J) D.cast →                     Real.instLE.le J                         (instHSub.hSub                           (instHAdd.hAdd                             (instHSub.hSub (instHSub.hSub D k)                                 (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub D k) 2) 3)).cast                             1)                           (instHDiv.hDiv c_size.cast                             (instHSub.hSub (instHSub.hSub D k)                                 (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub D k) 2) 3)).cast)) →                       Real.instLE.le                         (instHMul.hMul                           (instHMul.hMul (instHSub.hSub (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub D k) 2) 3) 1).cast                             J)                           (instHSub.hSub                             (instHMul.hMul u.cast                               (instHSub.hSub (instHSub.hSub D k)                                   (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub D k) 2) 3)).cast)                             (instHMul.hMul 2 D.cast)))                         (instHMul.hMul (instHMul.hMul (instHSub.hSub D.cast J) u.cast) c_size.cast)) →               False",
+      "TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_ne": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   (root v : V) {γ : Fin D},   Ne γ α →     Ne γ β →       Iff (SetLike.instMembership.mem ((c.swapComp α β root).missing v) γ) (SetLike.instMembership.mem (c.missing v) γ)",
+      "TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_reachable": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   {root v : V},   (TreewidthEdgeColoring.kempeGraph c α β).Reachable root v →     ∀ (γ : Fin D),       Iff (SetLike.instMembership.mem ((c.swapComp α β root).missing v) γ)         (SetLike.instMembership.mem (c.missing v) (EquivLike.toFunLike.coe (Equiv.swap α β) γ))",
+      "TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_both_present": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   (root v : V),   Not (SetLike.instMembership.mem (c.missing v) α) →     Not (SetLike.instMembership.mem (c.missing v) β) → Eq ((c.swapComp α β root).missing v) (c.missing v)",
+      "TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_not_reachable": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   (root v : V),   Not ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root v) → Eq ((c.swapComp α β root).missing v) (c.missing v)",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_involutive": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V),   Eq ((c.swapComp α β root).swapComp α β root) c",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_isTotalOn": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V)   {e : Sym2 V}, c.isTotalOn e → (c.swapComp α β root).isTotalOn e",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_kempeGraph_eq": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V),   Eq (TreewidthEdgeColoring.kempeGraph (c.swapComp α β root) α β) (TreewidthEdgeColoring.kempeGraph c α β)",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_val_eq": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   (root u v : V) [inst : Decidable ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)],   Eq ((c.swapComp α β root).val (Sym2.mk u v))     (ite ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)       (TreewidthEdgeColoring.swapOpt α β (c.val (Sym2.mk u v))) (c.val (Sym2.mk u v)))",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_val_none": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V)   {u v : V}, Eq (c.val (Sym2.mk u v)) Option.none → Eq ((c.swapComp α β root).val (Sym2.mk u v)) Option.none",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_val_of_ne": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V)   {u v : V} {γ : Fin D},   Eq (c.val (Sym2.mk u v)) (Option.some γ) →     Ne γ α → Ne γ β → Eq ((c.swapComp α β root).val (Sym2.mk u v)) (Option.some γ)",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_val_of_not_reachable": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   {root u : V} (v : V),   Not ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u) →     Eq ((c.swapComp α β root).val (Sym2.mk u v)) (c.val (Sym2.mk u v))",
+      "TreewidthEdgeColoring.PartialColoring.swapComp_val_of_reachable": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   {root u : V} (v : V),   (TreewidthEdgeColoring.kempeGraph c α β).Reachable root u →     Eq ((c.swapComp α β root).val (Sym2.mk u v)) (TreewidthEdgeColoring.swapOpt α β (c.val (Sym2.mk u v)))",
+      "TreewidthEdgeColoring.at_most_two_deg_one_in_component": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],   (∀ (v : V), instLENat.le (K.degree v) 2) →     ∀ {u v w : V},       Eq (K.degree u) 1 →         Eq (K.degree v) 1 → Eq (K.degree w) 1 → K.Reachable u v → K.Reachable u w → Or (Eq u v) (Or (Eq u w) (Eq v w))",
+      "TreewidthEdgeColoring.even_sum_degrees_component": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj] (u : V),   Even ((Finset.filter (fun x => K.Reachable u x) Finset.univ).sum fun x => K.degree x)",
+      "TreewidthEdgeColoring.existsUnique_deg_one_partner": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],   (∀ (v : V), instLENat.le (K.degree v) 2) →     ∀ {u : V}, Eq (K.degree u) 1 → ExistsUnique fun v => And (Ne v u) (And (K.Reachable u v) (Eq (K.degree v) 1))",
+      "TreewidthEdgeColoring.kempeGraph_degree_eq": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} [inst : Fintype V] [DecidableEq V]   (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D},   Ne α β →     ∀ [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (v : V),       Eq ((TreewidthEdgeColoring.kempeGraph c α β).degree v)         (instHAdd.hAdd (ite (SetLike.instMembership.mem (c.missing v) α) 0 1)           (ite (SetLike.instMembership.mem (c.missing v) β) 0 1))",
+      "TreewidthEdgeColoring.kempeGraph_degree_eq_one_of_xor": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} [inst : Fintype V] [DecidableEq V]   (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D},   Ne α β →     ∀ [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (u : V),       Or (And (SetLike.instMembership.mem (c.missing u) α) (Not (SetLike.instMembership.mem (c.missing u) β)))           (And (Not (SetLike.instMembership.mem (c.missing u) α)) (SetLike.instMembership.mem (c.missing u) β)) →         Eq ((TreewidthEdgeColoring.kempeGraph c α β).degree u) 1",
+      "TreewidthEdgeColoring.kempeGraph_degree_le_two": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} [inst : Fintype V] [DecidableEq V]   (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D}   [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (v : V),   instLENat.le ((TreewidthEdgeColoring.kempeGraph c α β).degree v) 2",
+      "TreewidthEdgeColoring.kempePartner_spec": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} [inst : Fintype V] [inst_1 : DecidableEq V]   (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D} (hαβ : Ne α β) (u : V)   (hu :     Or (And (SetLike.instMembership.mem (c.missing u) α) (Not (SetLike.instMembership.mem (c.missing u) β)))       (And (Not (SetLike.instMembership.mem (c.missing u) α)) (SetLike.instMembership.mem (c.missing u) β))),   have v := TreewidthEdgeColoring.kempePartner c hαβ u hu;   And (Ne v u)     (And ((TreewidthEdgeColoring.kempeGraph c α β).Reachable u v)       (And         (Or (And (SetLike.instMembership.mem (c.missing v) α) (Not (SetLike.instMembership.mem (c.missing v) β)))           (And (Not (SetLike.instMembership.mem (c.missing v) α)) (SetLike.instMembership.mem (c.missing v) β)))         (∀ (w : V),           Ne w u →             (TreewidthEdgeColoring.kempeGraph c α β).Reachable u w →               Or (And (SetLike.instMembership.mem (c.missing w) α) (Not (SetLike.instMembership.mem (c.missing w) β)))                   (And (Not (SetLike.instMembership.mem (c.missing w) α))                     (SetLike.instMembership.mem (c.missing w) β)) →                 Eq w v)))",
+      "TreewidthEdgeColoring.support_closed_of_path_deg_one": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],   (∀ (v : V), instLENat.le (K.degree v) 2) →     ∀ {u v : V},       Eq (K.degree u) 1 →         Eq (K.degree v) 1 →           Ne u v →             ∀ (p : K.Walk u v),               p.IsPath →                 ∀ (x : V),                   List.instMembership.mem p.support x → ∀ (y : V), K.Adj x y → List.instMembership.mem p.support y",
+      "TreewidthEdgeColoring.swapCompVal_eq": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D)   (root u v : V) [inst : Decidable ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)],   Eq (TreewidthEdgeColoring.swapCompVal c α β root (Sym2.mk u v))     (ite ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)       (TreewidthEdgeColoring.swapOpt α β (c.val (Sym2.mk u v))) (c.val (Sym2.mk u v)))",
+      "TreewidthEdgeColoring.swapCompVal_only_edges": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V)   {u v : V}, Ne (TreewidthEdgeColoring.swapCompVal c α β root (Sym2.mk u v)) Option.none → H.Adj u v",
+      "TreewidthEdgeColoring.swapCompVal_proper": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V)   {u v w : V} {γ : Fin D},   Eq (TreewidthEdgeColoring.swapCompVal c α β root (Sym2.mk u v)) (Option.some γ) →     Eq (TreewidthEdgeColoring.swapCompVal c α β root (Sym2.mk u w)) (Option.some γ) → Eq v w",
+      "TreewidthEdgeColoring.swapOpt_eq_none_iff": "∀ {D : Nat} [inst : DecidableEq (Fin D)] (α β : Fin D) (x : Option (Fin D)),   Iff (Eq (TreewidthEdgeColoring.swapOpt α β x) Option.none) (Eq x Option.none)",
+      "TreewidthEdgeColoring.swapOpt_eq_some_iff": "∀ {D : Nat} [inst : DecidableEq (Fin D)] (α β γ : Fin D) (x : Option (Fin D)),   Iff (Eq (TreewidthEdgeColoring.swapOpt α β x) (Option.some γ))     (Eq x (Option.some (EquivLike.toFunLike.coe (Equiv.swap α β) γ)))",
+      "TreewidthEdgeColoring.swapOpt_involutive": "∀ {D : Nat} [inst : DecidableEq (Fin D)] (α β : Fin D) (x : Option (Fin D)),   Eq (TreewidthEdgeColoring.swapOpt α β (TreewidthEdgeColoring.swapOpt α β x)) x",
+      "TreewidthEdgeColoring.swapOpt_of_ne": "∀ {D : Nat} [inst : DecidableEq (Fin D)] {α β γ : Fin D},   Ne γ α → Ne γ β → Eq (TreewidthEdgeColoring.swapOpt α β (Option.some γ)) (Option.some γ)",
+      "TreewidthEdgeColoring.IsMultifan.take": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} {c : TreewidthEdgeColoring.PartialColoring H D} {x y : V} {F : List V},   TreewidthEdgeColoring.IsMultifan c x y F →     ∀ {n : Nat}, instLTNat.lt 0 n → TreewidthEdgeColoring.IsMultifan c x y (List.take n F)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_isTotalOn": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   c.isTotalOn (Sym2.mk x y) → (c.shiftEdge hxy hnone hxz hγy).isTotalOn (Sym2.mk x z)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_other": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z w : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   Ne w x → Ne w y → Ne w z → Eq ((c.shiftEdge hxy hnone hxz hγy).missing w) (c.missing w)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_x": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   Eq ((c.shiftEdge hxy hnone hxz hγy).missing x) (c.missing x)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_y": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   Eq ((c.shiftEdge hxy hnone hxz hγy).missing y) ((c.missing y).erase γ)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_z": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   Eq ((c.shiftEdge hxy hnone hxz hγy).missing z) (Finset.instInsert.insert γ (c.missing z))",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_val_other": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ) {e : Sym2 V},   Ne e (Sym2.mk x y) → Ne e (Sym2.mk x z) → Eq ((c.shiftEdge hxy hnone hxz hγy).val e) (c.val e)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge_val_uncolored": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D} (hxy : H.Adj x y) (hnone : Eq (c.val (Sym2.mk x y)) Option.none)   (hxz : Eq (c.val (Sym2.mk x z)) (Option.some γ)) (hγy : SetLike.instMembership.mem (c.missing y) γ),   Eq ((c.shiftEdge hxy hnone hxz hγy).val (Sym2.mk x z)) Option.none",
+      "TreewidthEdgeColoring.chain_disjoint_x": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (x : V) (rest : List V) (v₀ : V) (c : TreewidthEdgeColoring.PartialColoring H D),       (List.cons v₀ rest).Nodup →         (∀ (w : V), List.instMembership.mem (List.cons v₀ rest) w → H.Adj x w) →           c.isTotalOn (Sym2.mk x v₀) →             Eq (c.val (Sym2.mk x v₀)) Option.none →               (∀ (i : Nat) (hi : instLTNat.lt (instHAdd.hAdd i 1) (List.cons v₀ rest).length),                   Exists fun γ =>                     And                       (Eq                         (c.val                           (Sym2.mk x (List.instGetElemNatLtLength.getElem (List.cons v₀ rest) (instHAdd.hAdd i 1) hi)))                         (Option.some γ))                       (SetLike.instMembership.mem                         (c.missing (List.instGetElemNatLtLength.getElem (List.cons v₀ rest) i ⋯)) γ)) →                 Disjoint (c.missing x) (c.missing ((List.cons v₀ rest).getLast ⋯))",
+      "TreewidthEdgeColoring.doubleShiftVal_only_edges": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z t : V},   H.Adj x y →     ∀ {γ α' : Fin D},       Eq (c.val (Sym2.mk z t)) (Option.some α') →         ∀ {u v : V}, Ne (TreewidthEdgeColoring.doubleShiftVal c x y z t γ (Sym2.mk u v)) Option.none → H.Adj u v",
+      "TreewidthEdgeColoring.doubleShiftVal_proper": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {y x z t : V},   Ne y t →     Ne x t →       Ne z t →         H.Adj x y →           Eq (c.val (Sym2.mk x y)) Option.none →             ∀ {γ : Fin D},               Eq (c.val (Sym2.mk x z)) (Option.some γ) →                 SetLike.instMembership.mem (c.missing y) γ →                   SetLike.instMembership.mem (c.missing t) γ →                     ∀ {u v w : V} {δ : Fin D},                       Eq (TreewidthEdgeColoring.doubleShiftVal c x y z t γ (Sym2.mk u v)) (Option.some δ) →                         Eq (TreewidthEdgeColoring.doubleShiftVal c x y z t γ (Sym2.mk u w)) (Option.some δ) → Eq v w",
+      "TreewidthEdgeColoring.full_multifan_pairwise_disjoint": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     Not (TreewidthEdgeColoring.IsEdgeColorable H D) →       ∀ {x y : V},         H.Adj x y →           ∀ (n : Nat) (F : List V) (c : TreewidthEdgeColoring.PartialColoring H D),             Eq F.length n →               c.isTotalOn (Sym2.mk x y) →                 Eq (c.val (Sym2.mk x y)) Option.none →                   TreewidthEdgeColoring.IsMultifan c x y F →                     List.Pairwise (fun u v => Disjoint (c.missing u) (c.missing v)) F",
+      "TreewidthEdgeColoring.kempe_reachable_endpoints": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},       H.Adj x y →         c.isTotalOn (Sym2.mk x y) →           ∀ {α β : Fin D},             SetLike.instMembership.mem (c.missing x) α →               SetLike.instMembership.mem (c.missing y) β → (TreewidthEdgeColoring.kempeGraph c α β).Reachable x y",
+      "TreewidthEdgeColoring.kierstead_K0": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},       Ne y x →         Ne y z →           Ne y t →             Ne x z →               Ne x t →                 Ne z t →                   H.Adj x z →                     c.isTotalOn (Sym2.mk x z) →                       Eq (c.val (Sym2.mk x z)) Option.none →                         ∀ {γ τ α β : Fin D},                           Ne α β →                             Eq (c.val (Sym2.mk x y)) (Option.some γ) →                               Eq (c.val (Sym2.mk z t)) (Option.some γ) →                                 SetLike.instMembership.mem (c.missing x) τ →                                   SetLike.instMembership.mem (c.missing z) α →                                     SetLike.instMembership.mem (c.missing y) α →                                       SetLike.instMembership.mem (c.missing y) β →                                         SetLike.instMembership.mem (c.missing t) α →                                           SetLike.instMembership.mem (c.missing t) β →                                             Not (SetLike.instMembership.mem (c.missing x) β) →                                               Not (SetLike.instMembership.mem (c.missing z) β) → False",
+      "TreewidthEdgeColoring.kierstead_K0b": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},       Ne y x →         Ne y z →           Ne y t →             Ne x z →               Ne x t →                 Ne z t →                   H.Adj x z →                     c.isTotalOn (Sym2.mk x z) →                       Eq (c.val (Sym2.mk x z)) Option.none →                         ∀ {γ τ α : Fin D},                           Eq (c.val (Sym2.mk x y)) (Option.some γ) →                             Eq (c.val (Sym2.mk z t)) (Option.some γ) →                               SetLike.instMembership.mem (c.missing x) τ →                                 SetLike.instMembership.mem (c.missing z) α →                                   SetLike.instMembership.mem (c.missing y) α →                                     SetLike.instMembership.mem (c.missing t) α →                                       SetLike.instMembership.mem (c.missing t) τ → False",
+      "TreewidthEdgeColoring.kierstead_K1": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},         Ne y x →           Ne y z →             Ne y t →               Ne x z →                 Ne x t →                   Ne z t →                     H.Adj x y →                       c.isTotalOn (Sym2.mk x y) →                         Eq (c.val (Sym2.mk x y)) Option.none →                           ∀ {γ α' β : Fin D},                             Eq (c.val (Sym2.mk x z)) (Option.some γ) →                               SetLike.instMembership.mem (c.missing y) γ →                                 Eq (c.val (Sym2.mk z t)) (Option.some α') →                                   SetLike.instMembership.mem (c.missing y) α' →                                     SetLike.instMembership.mem (c.missing t) γ →                                       SetLike.instMembership.mem (c.missing t) β →                                         SetLike.instMembership.mem (c.missing y) β → Ne β γ → False",
+      "TreewidthEdgeColoring.kierstead_K2": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},         Ne y x →           Ne y z →             Ne y t →               Ne x z →                 Ne x t →                   Ne z t →                     H.Adj x y →                       c.isTotalOn (Sym2.mk x y) →                         Eq (c.val (Sym2.mk x y)) Option.none →                           ∀ {γ α' τ β : Fin D},                             Eq (c.val (Sym2.mk x z)) (Option.some γ) →                               SetLike.instMembership.mem (c.missing y) γ →                                 Eq (c.val (Sym2.mk z t)) (Option.some α') →                                   SetLike.instMembership.mem (c.missing y) α' →                                     SetLike.instMembership.mem (c.missing t) τ →                                       SetLike.instMembership.mem (c.missing x) τ →                                         SetLike.instMembership.mem (c.missing t) β →                                           SetLike.instMembership.mem (c.missing y) β → False",
+      "TreewidthEdgeColoring.kierstead_shift_disjoint_of_mem_mx": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},         Ne y x →           Ne y z →             Ne y t →               Ne x z →                 Ne x t →                   Ne z t →                     H.Adj x y →                       c.isTotalOn (Sym2.mk x y) →                         Eq (c.val (Sym2.mk x y)) Option.none →                           ∀ {γ τ : Fin D},                             Eq (c.val (Sym2.mk x z)) (Option.some γ) →                               SetLike.instMembership.mem (c.missing y) γ →                                 Eq (c.val (Sym2.mk z t)) (Option.some τ) →                                   SetLike.instMembership.mem (c.missing x) τ →                                     And (Disjoint (c.missing x) (c.missing t))                                       (Not (SetLike.instMembership.mem (c.missing t) γ))",
+      "TreewidthEdgeColoring.multifan_disjoint_x": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ {c : TreewidthEdgeColoring.PartialColoring H D} {x y : V},       c.isTotalOn (Sym2.mk x y) →         Eq (c.val (Sym2.mk x y)) Option.none →           ∀ {F : List V},             TreewidthEdgeColoring.IsMultifan c x y F →               ∀ (k : Nat) (hk : instLTNat.lt k F.length),                 Disjoint (c.missing x) (c.missing (List.instGetElemNatLtLength.getElem F k hk))",
+      "TreewidthEdgeColoring.recolor_three_edges_contradiction": "∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : Nat},   Not (TreewidthEdgeColoring.IsEdgeColorable H D) →     ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},       Ne y x →         Ne y z →           Ne y t →             Ne x z →               Ne x t →                 Ne z t →                   H.Adj x z →                     c.isTotalOn (Sym2.mk x z) →                       Eq (c.val (Sym2.mk x z)) Option.none →                         ∀ {γ τ α : Fin D},                           Eq (c.val (Sym2.mk x y)) (Option.some γ) →                             Eq (c.val (Sym2.mk z t)) (Option.some γ) →                               SetLike.instMembership.mem (c.missing x) τ →                                 SetLike.instMembership.mem (c.missing y) τ →                                   SetLike.instMembership.mem (c.missing z) α →                                     SetLike.instMembership.mem (c.missing t) α → False",
+      "TreewidthEdgeColoring.shiftEdgeVal_only_edges": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D},   H.Adj x y → ∀ {u v : V}, Ne (TreewidthEdgeColoring.shiftEdgeVal c x y z γ (Sym2.mk u v)) Option.none → H.Adj u v",
+      "TreewidthEdgeColoring.shiftEdgeVal_proper": "∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : Nat} (c : TreewidthEdgeColoring.PartialColoring H D)   {x y z : V} {γ : Fin D},   H.Adj x y →     Eq (c.val (Sym2.mk x y)) Option.none →       Eq (c.val (Sym2.mk x z)) (Option.some γ) →         SetLike.instMembership.mem (c.missing y) γ →           ∀ {u v w : V} {δ : Fin D},             Eq (TreewidthEdgeColoring.shiftEdgeVal c x y z γ (Sym2.mk u v)) (Option.some δ) →               Eq (TreewidthEdgeColoring.shiftEdgeVal c x y z γ (Sym2.mk u w)) (Option.some δ) → Eq v w",
+      "TreewidthEdgeColoring.ColSpace.isTotalOn": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} {x y : V} (c : TreewidthEdgeColoring.ColSpace H D x y),   c.toPartial.isTotalOn (Sym2.mk x y)",
+      "TreewidthEdgeColoring.ColSpace.toPartial_injective": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} {x y : V}, Function.Injective TreewidthEdgeColoring.ColSpace.toPartial",
+      "TreewidthEdgeColoring.ColSpace.val_none": "∀ {V : Type u_1} {H : SimpleGraph V} {D : Nat} {x y : V} (c : TreewidthEdgeColoring.ColSpace H D x y),   Eq (c.toPartial.val (Sym2.mk x y)) Option.none",
+      "TreewidthEdgeColoring.averaging_inequality": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y : V},         H.Adj x y →           ∀ (W : Finset V),             Not (SetLike.instMembership.mem W x) →               Not (SetLike.instMembership.mem W y) →                 ∀ {s : Nat},                   (∀ (t : V), SetLike.instMembership.mem W t → instLENat.le s (instHSub.hSub D (H.degree t))) →                     ∀ {J : Real},                       Real.instLE.le 0 J →                         Real.instLE.le (instHMul.hMul 2 J) D.cast →                           (∀ (t : V),                               SetLike.instMembership.mem W t →                                 ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),                                   Real.instLE.le J (TreewidthEdgeColoring.reachedNeighbors c t).card.cast) →                             have u :=                               instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd D 1) (H.degree x))                                 (instHSub.hSub (instHAdd.hAdd D 1) (H.degree y));                             have c_size := instHSub.hSub D u;                             Real.instLE.le                               (instHMul.hMul (instHMul.hMul W.card.cast J)                                 (instHSub.hSub (instHMul.hMul u.cast s.cast) (instHMul.hMul 2 D.cast)))                               (instHMul.hMul (instHMul.hMul (instHSub.hSub D.cast J) u.cast) c_size.cast)",
+      "TreewidthEdgeColoring.card_colC": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y : V},         H.Adj x y →           ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),             Eq (TreewidthEdgeColoring.colC c).card               (instHSub.hSub D                 (instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd D 1) (H.degree x))                   (instHSub.hSub (instHAdd.hAdd D 1) (H.degree y))))",
+      "TreewidthEdgeColoring.card_colU": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y : V},         H.Adj x y →           ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),             Eq (TreewidthEdgeColoring.colU c).card               (instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd D 1) (H.degree x))                 (instHSub.hSub (instHAdd.hAdd D 1) (H.degree y)))",
+      "TreewidthEdgeColoring.kempe_balance_identity": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y t : V},         H.Adj x y →           Ne t x →             Ne t y →               ∀ [inst_3 : Fintype (TreewidthEdgeColoring.ColSpace H D x y)],                 have u :=                   instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd D 1) (H.degree x))                     (instHSub.hSub (instHAdd.hAdd D 1) (H.degree y));                 have a_t := instHSub.hSub D (H.degree t);                 Eq (instHMul.hMul D.cast (Finset.univ.sum fun c => (TreewidthEdgeColoring.overlapT c t).cast))                   (instHAdd.hAdd                     (instHSub.hSub                       (instHMul.hMul (instHMul.hMul u.cast a_t.cast)                         (Fintype.card (TreewidthEdgeColoring.ColSpace H D x y)).cast)                       (Finset.univ.sum fun c => (TreewidthEdgeColoring.plusMarkSet c t).card.cast))                     (Finset.univ.sum fun c => (TreewidthEdgeColoring.minusMarkSet c t).card.cast))",
+      "TreewidthEdgeColoring.mark_budget_identity": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} [DecidableRel H.Adj] {D : Nat},   TreewidthEdgeColoring.IsMinimalNonColorable H D →     ∀ {x y : V},       H.Adj x y →         ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),           Eq             ((Finset.filter (fun t => And (Ne t x) (Ne t y)) Finset.univ).sum fun t =>               instHAdd.hAdd (TreewidthEdgeColoring.plusMarkSet c t).card (TreewidthEdgeColoring.minusMarkSet c t).card)             (instHMul.hMul (TreewidthEdgeColoring.colU c).card (TreewidthEdgeColoring.colC c).card)",
+      "TreewidthEdgeColoring.pointwise_minus_mark_bound": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : Nat},   instLENat.le (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       ∀ {x y t : V},         H.Adj x y →           Ne t x →             Ne t y →               ∀ (c : TreewidthEdgeColoring.ColSpace H D x y) {J : Real},                 Real.instLE.le 0 J →                   Real.instLE.le J (TreewidthEdgeColoring.reachedNeighbors c t).card.cast →                     Real.instLE.le (instHMul.hMul J (instHSub.hSub (TreewidthEdgeColoring.overlapT c t).cast 2))                       (TreewidthEdgeColoring.minusMarkSet c t).card.cast",
+      "TreewidthEdgeColoring.bagTopSet_nonempty": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (v : V), (TreewidthEdgeColoring.bagTopSet td v).Nonempty",
+      "TreewidthEdgeColoring.bagTop_depth_min": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {v : V} {i : I},   SetLike.instMembership.mem (td.bag i) v →     instLENat.le (TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r v))       (TreewidthEdgeColoring.treeDepth ⋯ r i)",
+      "TreewidthEdgeColoring.bagTop_isTreeAnc": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I] [DecidableEq I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {v : V} {u : I},   SetLike.instMembership.mem (td.bag u) v → TreewidthEdgeColoring.IsTreeAnc ⋯ r (TreewidthEdgeColoring.bagTop td r v) u",
+      "TreewidthEdgeColoring.depth_le_of_isTreeAnc": "∀ {I : Type u_2} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree) {r a b : I},   TreewidthEdgeColoring.IsTreeAnc hT r a b →     instLENat.le (TreewidthEdgeColoring.treeDepth hT r a) (TreewidthEdgeColoring.treeDepth hT r b)",
+      "TreewidthEdgeColoring.eq_of_isTreeAnc_of_depth_eq": "∀ {I : Type u_2} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree) {r a b : I},   TreewidthEdgeColoring.IsTreeAnc hT r a b →     Eq (TreewidthEdgeColoring.treeDepth hT r a) (TreewidthEdgeColoring.treeDepth hT r b) → Eq a b",
+      "TreewidthEdgeColoring.exists_depth_order": "∀ {V : Type u_1} {H : SimpleGraph V} [inst : Fintype V] [DecidableEq V] {I : Type u_2} [inst_2 : Fintype I]   [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I),   Exists fun ord =>     ∀ (i j : Fin (Fintype.card V)),       instLEFin.le i j →         instLENat.le           (TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r (EquivLike.toFunLike.coe ord j)))           (TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r (EquivLike.toFunLike.coe ord i)))",
+      "TreewidthEdgeColoring.exists_treewidth_edge_and_set": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D k m : Nat},   Eq (TreewidthEdgeColoring.maxDegree H) D →     TreewidthEdgeColoring.IsMinimalNonColorable H D →       TreewidthEdgeColoring.HasTreewidthLe H k →         instLTNat.lt k D →           instLENat.le 2 m →             instLTNat.lt m (instHSub.hSub D k) →               Exists fun x =>                 Exists fun y =>                   Exists fun x_1 =>                     Exists fun W =>                       And (Not (SetLike.instMembership.mem W x))                         (And (Not (SetLike.instMembership.mem W y))                           (And (Eq W.card (instHSub.hSub m 1))                             (have s := instHSub.hSub (instHSub.hSub D k) m;                             have u :=                               instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd D 1) (H.degree x))                                 (instHSub.hSub (instHAdd.hAdd D 1) (H.degree y));                             have c_size := instHSub.hSub D u;                             And (instLENat.le (instHAdd.hAdd s 2) u)                               (And                                 (∀ (t : V),                                   SetLike.instMembership.mem W t → instLENat.le s (instHSub.hSub D (H.degree t)))                                 (∀ (t : V),                                   SetLike.instMembership.mem W t →                                     ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),                                       Real.instLE.le                                         (instHSub.hSub (instHAdd.hAdd s.cast 1) (instHDiv.hDiv c_size.cast s.cast))                                         (TreewidthEdgeColoring.reachedNeighbors c t).card.cast)))))",
+      "TreewidthEdgeColoring.isTreeAnc_iff_depth_le_of_common_desc": "∀ {I : Type u_2} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree) {r a b z : I},   TreewidthEdgeColoring.IsTreeAnc hT r a z →     TreewidthEdgeColoring.IsTreeAnc hT r b z →       Iff (TreewidthEdgeColoring.IsTreeAnc hT r a b)         (instLENat.le (TreewidthEdgeColoring.treeDepth hT r a) (TreewidthEdgeColoring.treeDepth hT r b))",
+      "TreewidthEdgeColoring.isTreeAnc_refl": "∀ {I : Type u_2} {T : SimpleGraph I} (hT : T.IsTree) (r a : I), TreewidthEdgeColoring.IsTreeAnc hT r a a",
+      "TreewidthEdgeColoring.isTreeAnc_root": "∀ {I : Type u_2} {T : SimpleGraph I} (hT : T.IsTree) (r b : I), TreewidthEdgeColoring.IsTreeAnc hT r r b",
+      "TreewidthEdgeColoring.isTreeAnc_trans": "∀ {I : Type u_2} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree) {r a b c : I},   TreewidthEdgeColoring.IsTreeAnc hT r a b →     TreewidthEdgeColoring.IsTreeAnc hT r b c → TreewidthEdgeColoring.IsTreeAnc hT r a c",
+      "TreewidthEdgeColoring.maxDegree_lt_two_mul_treewidth": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D k : Nat},   Eq (TreewidthEdgeColoring.maxDegree H) D →     instLTNat.lt 0 D →       TreewidthEdgeColoring.IsMinimalNonColorable H D →         TreewidthEdgeColoring.HasTreewidthLe H k → instLTNat.lt D (instHMul.hMul 2 k)",
+      "TreewidthEdgeColoring.mem_bagTopSet_iff": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (v : V) (i : I),   Iff (SetLike.instMembership.mem (TreewidthEdgeColoring.bagTopSet td v) i) (SetLike.instMembership.mem (td.bag i) v)",
+      "TreewidthEdgeColoring.mem_bagTop_of_adj_of_depth_le": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I] [DecidableEq I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {u w : V},   H.Adj u w →     instLENat.le (TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r w))         (TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r u)) →       SetLike.instMembership.mem (td.bag (TreewidthEdgeColoring.bagTop td r u)) w",
+      "TreewidthEdgeColoring.mem_bag_bagTop": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]   (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) (v : V),   SetLike.instMembership.mem (td.bag (TreewidthEdgeColoring.bagTop td r v)) v",
+      "TreewidthEdgeColoring.mem_bag_of_isTreeAnc_between": "∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I)   (r : I) {a b c : I} {v : V},   TreewidthEdgeColoring.IsTreeAnc ⋯ r a b →     TreewidthEdgeColoring.IsTreeAnc ⋯ r b c →       SetLike.instMembership.mem (td.bag a) v →         SetLike.instMembership.mem (td.bag c) v → SetLike.instMembership.mem (td.bag b) v",
+      "TreewidthEdgeColoring.takeUntil_treePath_eq": "∀ {I : Type u_2} [inst : DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree) {r a b : I}   (hab : TreewidthEdgeColoring.IsTreeAnc hT r a b),   Eq ((TreewidthEdgeColoring.treePath hT r b).val.takeUntil a hab) (TreewidthEdgeColoring.treePath hT r a).val",
+      "TreewidthEdgeColoring.treePath_unique": "∀ {I : Type u_2} {T : SimpleGraph I} (hT : T.IsTree) {r i : I} (p : T.Path r i),   Eq p (TreewidthEdgeColoring.treePath hT r i)"
+    },
+    "verify_axiom_queries_count": 104,
+    "trusted_definition_surface": [
+      "TreewidthEdgeColoring.ColSpace (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.ColSpace.toPartial (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.ColSpace.toPartial._proof_1 (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.ColSpace.toPartial._proof_2 (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.HasTreewidthLe (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.IsEdgeColorable (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.IsEdgeMinusColoring (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.IsMinimalNonColorable (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.IsMultifan (TreewidthEdgeColoring.CriticalLemmas)",
+      "TreewidthEdgeColoring.IsProperEdgeColoring (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.IsTreeAnc (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.PartialColoring (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.PartialColoring.isTotalOn (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.PartialColoring.missing (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.PartialColoring.mk (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.PartialColoring.shiftEdge (TreewidthEdgeColoring.CriticalLemmas)",
+      "TreewidthEdgeColoring.PartialColoring.swapComp (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.PartialColoring.val (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.TreeDecomposition (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.TreeDecomposition.T (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.TreeDecomposition.bag (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.TreeDecomposition.isTree (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.bagTop (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.bagTop._proof_1 (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.bagTopSet (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.chain_disjoint_x._proof_2 (TreewidthEdgeColoring.CriticalLemmas)",
+      "TreewidthEdgeColoring.chromaticIndex (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.colC (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.colU (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.doubleShiftVal (TreewidthEdgeColoring.CriticalLemmas)",
+      "TreewidthEdgeColoring.kempeGraph (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.kempeGraph._proof_1 (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.kempeGraph._proof_2 (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.kempePartner (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.kempePartner._proof_1 (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.markRoot (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.maxDegree (TreewidthEdgeColoring.Defs)",
+      "TreewidthEdgeColoring.minusMarkSet (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.overlapT (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.plusMarkSet (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.reachedNeighbors (TreewidthEdgeColoring.Averaging)",
+      "TreewidthEdgeColoring.shiftEdgeVal (TreewidthEdgeColoring.CriticalLemmas)",
+      "TreewidthEdgeColoring.swapCompVal (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.swapOpt (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.swapOpt.match_1 (TreewidthEdgeColoring.Kempe)",
+      "TreewidthEdgeColoring.treeDepth (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.treePath (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.treePath._proof_1 (TreewidthEdgeColoring.Treewidth)",
+      "TreewidthEdgeColoring.treePath._proof_2 (TreewidthEdgeColoring.Treewidth)"
+    ],
+    "custom_definition_count": 49,
+    "spec_comparator_checked": 22,
+    "spec_comparator_theorems_checked": 8,
+    "spec_comparator_definitions_checked": 14,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3 → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "∀ (D k : ℕ), 27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 ↔ 3 * (↑D / 2) ^ (2 / 3) ≤ ↑D - ↑k",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ), TreewidthEdgeColoring.HasTreewidthLe G k → 3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k → TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "∀ (D k : ℕ), (↑k + 3 * (↑k / 2) ^ (2 / 3) + 3 * (↑k / 2) ^ (1 / 3) + 7 ≤ ↑D → 27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3) ∧ (27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 → ↑k + 3 * (↑k / 2) ^ (2 / 3) ≤ ↑D)",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {x y : V}, H.Adj x y → ∀ (c : TreewidthEdgeColoring.PartialColoring H D), c.isTotalOn s(x, y) → c.val s(x, y) = none → Disjoint (c.missing x) (c.missing y) ∧ (∀ (z : V) (γ : Fin D), c.val s(x, z) = some γ → γ ∈ c.missing y → Disjoint (c.missing x) (c.missing z) ∧ Disjoint (c.missing y) (c.missing z)) ∧ ∀ (z₁ z₂ : V) (γ₁ γ₂ : Fin D), z₁ ≠ z₂ → c.val s(x, z₁) = some γ₁ → γ₁ ∈ c.missing y → c.val s(x, z₂) = some γ₂ → γ₂ ∈ c.missing y → Disjoint (c.missing z₁) (c.missing z₂)",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {x y : V}, H.Adj x y → D - H.degree y + 1 ≤ {z ∈ H.neighborFinset x | z ≠ y ∧ H.degree z = D}.card",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree H ≤ D → TreewidthEdgeColoring.IsMinimalNonColorable H D → ∀ {y x z t : V}, y ≠ x → y ≠ z → y ≠ t → x ≠ z → x ≠ t → z ≠ t → H.Adj x y → ∀ (c : TreewidthEdgeColoring.PartialColoring H D), c.isTotalOn s(x, y) → c.val s(x, y) = none → ∀ {γ τ : Fin D}, c.val s(x, z) = some γ → γ ∈ c.missing y → c.val s(z, t) = some τ → τ ∈ c.missing x ∪ c.missing y → (c.missing t ∩ (c.missing x ∪ c.missing y)).card ≤ 1",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "∀ (h b : ℝ), 3 < h → 0 ≤ b → b ≤ 1 → (2 * h ^ 3 - 2 * h ^ 2 + h) * (2 * h ^ 3 - 2 * h ^ 2 - 1) < (h ^ 2 + b - 1) * (2 * h ^ 2 - b + 1 - h) * (2 * h ^ 2 - b - 2 * h)"
+    },
+    "statement_sha256": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "4c8478de4c59c1878cc789b07e4d83113618b2f742b71f309a285496f47c2f49",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "d21faa544296681060728fdda55878539c2a97961c419eb60cced21d38e8c1bd",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "50b4ebfd7617c68e37de8ce6f7cdd31edb84dcf0884f2629a9667f28a6d78667",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "4c1a51a40430e94eb837e3ac6825e86a9146651ce1108a25e455937ffbb87f90",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "d2b41c694203c9541a4c5924fe7add63d255b263d5aff32117cc1d771520c045",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "35761f12cdefd25df04bc8435854efa663bb1e727bc01fa47a0ddb4c0708f5e9",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "91db3a5915aa0f83c83918559a7556c5ab89da5ffaf25a6b53a3b5a15cbe26a7",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "c6da7fd063fe8be2b25cb0774e2db68b9fea325ca23a49b937d732f3d313d195"
+    },
+    "binders": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": 8,
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": 2,
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": 8,
+      "TreewidthEdgeColoring.sufficient_excess_explicit": 2,
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": 14,
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": 11,
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": 28,
+      "TreewidthEdgeColoring.cubic_threshold_strict": 5
+    },
+    "witness_coverage": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "required",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "inapplicable",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "required",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "inapplicable",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "required",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "required",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "required",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "required"
+    },
+    "nonvacuity": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3), True",
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": "∃ (D : ℕ) (k : ℕ), True",
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k), True",
+      "TreewidthEdgeColoring.sufficient_excess_explicit": "∃ (D : ℕ) (k : ℕ), True",
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none), True",
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y), True",
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": "∃ (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (H : SimpleGraph V) (inst_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (y : V) (x : V) (z : V) (t : V) (_ : y ≠ x) (_ : y ≠ z) (_ : y ≠ t) (_ : x ≠ z) (_ : x ≠ t) (_ : z ≠ t) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none) (γ : Fin D) (τ : Fin D) (_ : c.val s(x, z) = some γ) (_ : γ ∈ c.missing y) (_ : c.val s(z, t) = some τ) (_ : τ ∈ c.missing x ∪ c.missing y), True",
+      "TreewidthEdgeColoring.cubic_threshold_strict": "∃ (h : ℝ) (b : ℝ) (_ : 3 < h) (_ : 0 ≤ b) (_ : b ≤ 1), True"
+    },
+    "witnesses": {
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow": [
+        "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat"
+      ],
+      "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le": [
+        "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat"
+      ],
+      "TreewidthEdgeColoring.cubic_threshold_strict": [
+        "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat"
+      ],
+      "TreewidthEdgeColoring.degree_condition_iff_rpow": [],
+      "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one": [
+        "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat"
+      ],
+      "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint": [
+        "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat"
+      ],
+      "TreewidthEdgeColoring.sufficient_excess_explicit": [],
+      "TreewidthEdgeColoring.vizing_adjacency_lemma": [
+        "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat"
+      ]
+    },
+    "surface": [
+      "TreewidthEdgeColoring.chromaticIndex",
+      "TreewidthEdgeColoring.IsEdgeColorable",
+      "TreewidthEdgeColoring.IsProperEdgeColoring",
+      "TreewidthEdgeColoring.maxDegree",
+      "TreewidthEdgeColoring.HasTreewidthLe",
+      "TreewidthEdgeColoring.TreeDecomposition",
+      "TreewidthEdgeColoring.TreeDecomposition.mk",
+      "TreewidthEdgeColoring.PartialColoring.missing",
+      "TreewidthEdgeColoring.PartialColoring",
+      "TreewidthEdgeColoring.PartialColoring.mk",
+      "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+      "TreewidthEdgeColoring.IsMinimalNonColorable"
+    ],
+    "domain_model_surface": [
+      "TreewidthEdgeColoring.chromaticIndex",
+      "TreewidthEdgeColoring.IsEdgeColorable",
+      "TreewidthEdgeColoring.IsProperEdgeColoring",
+      "TreewidthEdgeColoring.maxDegree",
+      "TreewidthEdgeColoring.HasTreewidthLe",
+      "TreewidthEdgeColoring.TreeDecomposition",
+      "TreewidthEdgeColoring.PartialColoring.missing",
+      "TreewidthEdgeColoring.PartialColoring",
+      "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+      "TreewidthEdgeColoring.IsMinimalNonColorable"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "TreewidthEdgeColoring.chromaticIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "TreewidthEdgeColoring.maxDegree",
+        "details": [
+          "Finset.sup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "shadows_library_name",
+        "declaration": "TreewidthEdgeColoring.maxDegree",
+        "details": [
+          "SimpleGraph.maxDegree"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring",
+          "TreewidthEdgeColoring.PartialColoring.val"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_triangle2_total_neg",
+        "statement": "¬∃ (c : TreewidthEdgeColoring.PartialColoring ⊤ 2), ∀ e ∈ ⊤.edgeSet, c.val e ≠ none"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+          "TreewidthEdgeColoring.Sanity.cycle5",
+          "TreewidthEdgeColoring.Sanity.cycle5Coloring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_cycle5_aff",
+        "statement": "TreewidthEdgeColoring.Sanity.cycle5Coloring.isTotalOn s(0, 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.HasTreewidthLe",
+          "TreewidthEdgeColoring.maxDegree"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat",
+        "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.maxDegree_empty_aff",
+        "statement": "TreewidthEdgeColoring.maxDegree ⊥ = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.IsMinimalNonColorable",
+          "TreewidthEdgeColoring.Sanity.cycle5"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_cycle5_aff",
+        "statement": "TreewidthEdgeColoring.IsMinimalNonColorable TreewidthEdgeColoring.Sanity.cycle5 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.chromaticIndex"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_aff",
+        "statement": "TreewidthEdgeColoring.chromaticIndex ⊤ = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.maxDegree_triangle_neg",
+        "statement": "TreewidthEdgeColoring.maxDegree ⊤ ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.HasTreewidthLe",
+          "TreewidthEdgeColoring.chromaticIndex"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.empty_graph_treewidth_chromaticIndex_aff",
+        "statement": "TreewidthEdgeColoring.HasTreewidthLe ⊥ 0 ∧ TreewidthEdgeColoring.chromaticIndex ⊥ = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree",
+          "TreewidthEdgeColoring.IsMinimalNonColorable"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat",
+        "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (H : SimpleGraph V) (x_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree",
+          "TreewidthEdgeColoring.IsMinimalNonColorable",
+          "TreewidthEdgeColoring.PartialColoring",
+          "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+          "TreewidthEdgeColoring.PartialColoring.val",
+          "TreewidthEdgeColoring.PartialColoring.missing"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat",
+        "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (H : SimpleGraph V) (x_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (y : V) (x : V) (z : V) (t : V) (_ : y ≠ x) (_ : y ≠ z) (_ : y ≠ t) (_ : x ≠ z) (_ : x ≠ t) (_ : z ≠ t) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none) (γ : Fin D) (τ : Fin D) (_ : c.val s(x, z) = some γ) (_ : γ ∈ c.missing y) (_ : c.val s(z, t) = some τ) (_ : τ ∈ c.missing x ∪ c.missing y), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.HasTreewidthLe"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle1_neg",
+        "statement": "¬TreewidthEdgeColoring.HasTreewidthLe ⊤ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring.missing",
+          "TreewidthEdgeColoring.Sanity.cycle5",
+          "TreewidthEdgeColoring.Sanity.cycle5Coloring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_aff",
+        "statement": "1 ∈ TreewidthEdgeColoring.Sanity.cycle5Coloring.missing 1 ∧ 0 ∈ TreewidthEdgeColoring.Sanity.cycle5Coloring.missing 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.IsProperEdgeColoring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_triangle3_aff",
+        "statement": "TreewidthEdgeColoring.IsProperEdgeColoring ⊤ 3 fun (e : ↑⊤.edgeSet) => if ↑e = s(0, 1) then 0 else if ↑e = s(0, 2) then 1 else 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.IsEdgeColorable"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle2_neg",
+        "statement": "¬TreewidthEdgeColoring.IsEdgeColorable ⊤ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring.missing",
+          "TreewidthEdgeColoring.Sanity.cycle5",
+          "TreewidthEdgeColoring.Sanity.cycle5Coloring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_neg",
+        "statement": "0 ∉ TreewidthEdgeColoring.Sanity.cycle5Coloring.missing 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.IsEdgeColorable"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle3_aff",
+        "statement": "TreewidthEdgeColoring.IsEdgeColorable ⊤ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat",
+        "statement": "∃ (h : ℝ) (b : ℝ) (_ : 3 < h) (_ : 0 ≤ b) (_ : b ≤ 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.maxDegree_triangle_aff",
+        "statement": "TreewidthEdgeColoring.maxDegree ⊤ = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.TreeDecomposition",
+          "TreewidthEdgeColoring.TreeDecomposition.bag"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_bag_le2_neg",
+        "statement": "¬∃ (td : TreewidthEdgeColoring.TreeDecomposition ⊤ (Fin 1)), (td.bag 0).card ≤ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.TreeDecomposition",
+          "TreewidthEdgeColoring.TreeDecomposition.bag"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_aff",
+        "statement": "∃ (td : TreewidthEdgeColoring.TreeDecomposition ⊤ (Fin 1)), (td.bag 0).card = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.IsMinimalNonColorable"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle2_aff",
+        "statement": "TreewidthEdgeColoring.IsMinimalNonColorable ⊤ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.chromaticIndex"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_neg",
+        "statement": "TreewidthEdgeColoring.chromaticIndex ⊤ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree",
+          "TreewidthEdgeColoring.IsMinimalNonColorable",
+          "TreewidthEdgeColoring.PartialColoring",
+          "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+          "TreewidthEdgeColoring.PartialColoring.val"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat",
+        "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (H : SimpleGraph V) (x_2 : DecidableRel H.Adj) (D : ℕ) (_ : TreewidthEdgeColoring.maxDegree H ≤ D) (_ : TreewidthEdgeColoring.IsMinimalNonColorable H D) (x : V) (y : V) (_ : H.Adj x y) (c : TreewidthEdgeColoring.PartialColoring H D) (_ : c.isTotalOn s(x, y)) (_ : c.val s(x, y) = none), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.HasTreewidthLe"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle2_aff",
+        "statement": "TreewidthEdgeColoring.HasTreewidthLe ⊤ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.IsMinimalNonColorable"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle3_neg",
+        "statement": "¬TreewidthEdgeColoring.IsMinimalNonColorable ⊤ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring",
+          "TreewidthEdgeColoring.Sanity.cycle5",
+          "TreewidthEdgeColoring.PartialColoring.val"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_cycle5_aff",
+        "statement": "∃ (c : TreewidthEdgeColoring.PartialColoring TreewidthEdgeColoring.Sanity.cycle5 2), c.val s(0, 1) = none"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.PartialColoring.isTotalOn",
+          "TreewidthEdgeColoring.Sanity.emptyPartialColoring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_empty_neg",
+        "statement": "¬(TreewidthEdgeColoring.Sanity.emptyPartialColoring ⊤ 2).isTotalOn s(0, 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "TreewidthEdgeColoring.IsProperEdgeColoring"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_const_neg",
+        "statement": "¬TreewidthEdgeColoring.IsProperEdgeColoring ⊤ 2 fun (x : ↑⊤.edgeSet) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.maxDegree",
+          "TreewidthEdgeColoring.Sanity.star10",
+          "TreewidthEdgeColoring.Sanity.instDecidableRelFinOfNatNatAdjStar10",
+          "TreewidthEdgeColoring.HasTreewidthLe",
+          "TreewidthEdgeColoring.chromaticIndex"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.star10_treewidth_chromaticIndex_aff",
+        "statement": "TreewidthEdgeColoring.maxDegree TreewidthEdgeColoring.Sanity.star10 = 10 ∧ TreewidthEdgeColoring.HasTreewidthLe TreewidthEdgeColoring.Sanity.star10 1 ∧ TreewidthEdgeColoring.chromaticIndex TreewidthEdgeColoring.Sanity.star10 = 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "TreewidthEdgeColoring.HasTreewidthLe",
+          "TreewidthEdgeColoring.maxDegree"
+        ],
+        "name": "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat",
+        "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (k : ℕ) (_ : TreewidthEdgeColoring.HasTreewidthLe G k) (_ : 3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k), True"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_aff",
+        "TreewidthEdgeColoring.Sanity.empty_graph_treewidth_chromaticIndex_aff",
+        "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle2_aff",
+        "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle3_aff",
+        "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_cycle5_aff",
+        "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle2_aff",
+        "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_triangle3_aff",
+        "TreewidthEdgeColoring.Sanity.maxDegree_empty_aff",
+        "TreewidthEdgeColoring.Sanity.maxDegree_triangle_aff",
+        "TreewidthEdgeColoring.Sanity.partialColoring_cycle5_aff",
+        "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_cycle5_aff",
+        "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_aff",
+        "TreewidthEdgeColoring.Sanity.star10_treewidth_chromaticIndex_aff",
+        "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_aff"
+      ],
+      "negative": [
+        "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_neg",
+        "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle1_neg",
+        "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle2_neg",
+        "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle3_neg",
+        "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_const_neg",
+        "TreewidthEdgeColoring.Sanity.maxDegree_triangle_neg",
+        "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_empty_neg",
+        "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_neg",
+        "TreewidthEdgeColoring.Sanity.partialColoring_triangle2_total_neg",
+        "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_bag_le2_neg"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "d1e0cac800e4ed74df11b41eb4e9df8bb982450688e605574da15827bdada645",
+      "reader_sha256": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

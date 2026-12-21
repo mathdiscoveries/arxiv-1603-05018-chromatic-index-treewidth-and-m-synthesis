@@ -1,0 +1,744 @@
+@TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ),
+  TreewidthEdgeColoring.HasTreewidthLe G k →
+    27 * ↑(TreewidthEdgeColoring.maxDegree G) ^ 2 ≤ 4 * (↑(TreewidthEdgeColoring.maxDegree G) - ↑k) ^ 3 →
+      TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G
+'TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TreewidthEdgeColoring.degree_condition_iff_rpow : ∀ (D k : ℕ),
+  27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 ↔ 3 * (↑D / 2) ^ (2 / 3) ≤ ↑D - ↑k
+'TreewidthEdgeColoring.degree_condition_iff_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (k : ℕ),
+  TreewidthEdgeColoring.HasTreewidthLe G k →
+    3 * (↑(TreewidthEdgeColoring.maxDegree G) / 2) ^ (2 / 3) ≤ ↑(TreewidthEdgeColoring.maxDegree G) - ↑k →
+      TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G
+'TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreewidthEdgeColoring.sufficient_excess_explicit : ∀ (D k : ℕ),
+  (↑k + 3 * (↑k / 2) ^ (2 / 3) + 3 * (↑k / 2) ^ (1 / 3) + 7 ≤ ↑D → 27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3) ∧
+    (27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 → ↑k + 3 * (↑k / 2) ^ (2 / 3) ≤ ↑D)
+'TreewidthEdgeColoring.sufficient_excess_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.multifan_missing_pairwise_disjoint : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y : V},
+        H.Adj x y →
+          ∀ (c : TreewidthEdgeColoring.PartialColoring H D),
+            c.isTotalOn s(x, y) →
+              c.val s(x, y) = none →
+                Disjoint (c.missing x) (c.missing y) ∧
+                  (∀ (z : V) (γ : Fin D),
+                      c.val s(x, z) = some γ →
+                        γ ∈ c.missing y → Disjoint (c.missing x) (c.missing z) ∧ Disjoint (c.missing y) (c.missing z)) ∧
+                    ∀ (z₁ z₂ : V) (γ₁ γ₂ : Fin D),
+                      z₁ ≠ z₂ →
+                        c.val s(x, z₁) = some γ₁ →
+                          γ₁ ∈ c.missing y →
+                            c.val s(x, z₂) = some γ₂ → γ₂ ∈ c.missing y → Disjoint (c.missing z₁) (c.missing z₂)
+'TreewidthEdgeColoring.multifan_missing_pairwise_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.vizing_adjacency_lemma : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y : V}, H.Adj x y → D - H.degree y + 1 ≤ {z ∈ H.neighborFinset x | z ≠ y ∧ H.degree z = D}.card
+'TreewidthEdgeColoring.vizing_adjacency_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {y x z t : V},
+        y ≠ x →
+          y ≠ z →
+            y ≠ t →
+              x ≠ z →
+                x ≠ t →
+                  z ≠ t →
+                    H.Adj x y →
+                      ∀ (c : TreewidthEdgeColoring.PartialColoring H D),
+                        c.isTotalOn s(x, y) →
+                          c.val s(x, y) = none →
+                            ∀ {γ τ : Fin D},
+                              c.val s(x, z) = some γ →
+                                γ ∈ c.missing y →
+                                  c.val s(z, t) = some τ →
+                                    τ ∈ c.missing x ∪ c.missing y → (c.missing t ∩ (c.missing x ∪ c.missing y)).card ≤ 1
+'TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreewidthEdgeColoring.cubic_threshold_strict : ∀ (h b : ℝ),
+  3 < h →
+    0 ≤ b →
+      b ≤ 1 →
+        (2 * h ^ 3 - 2 * h ^ 2 + h) * (2 * h ^ 3 - 2 * h ^ 2 - 1) <
+          (h ^ 2 + b - 1) * (2 * h ^ 2 - b + 1 - h) * (2 * h ^ 2 - b - 2 * h)
+'TreewidthEdgeColoring.cubic_threshold_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.IsMinimalNonColorable.exists_partialColoring : ∀ {V : Type u_1} [DecidableEq V]
+  {H : SimpleGraph V} {D : ℕ},
+  TreewidthEdgeColoring.IsMinimalNonColorable H D →
+    ∀ {x y : V}, H.Adj x y → ∃ c, c.isTotalOn s(x, y) ∧ c.val s(x, y) = none
+'TreewidthEdgeColoring.IsMinimalNonColorable.exists_partialColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.card_missing_of_other : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y t : V},
+  c.isTotalOn s(x, y) → t ≠ x → t ≠ y → (c.missing t).card + H.degree t = D
+'TreewidthEdgeColoring.PartialColoring.card_missing_of_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.card_missing_of_uncolored : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},
+  H.Adj x y → c.isTotalOn s(x, y) → c.val s(x, y) = none → (c.missing x).card + H.degree x = D + 1
+'TreewidthEdgeColoring.PartialColoring.card_missing_of_uncolored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.disjoint_missing_endpoints : ∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},
+      H.Adj x y → c.isTotalOn s(x, y) → Disjoint (c.missing x) (c.missing y)
+'TreewidthEdgeColoring.PartialColoring.disjoint_missing_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.mem_missing_iff : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (v : V) (α : Fin D),
+  α ∈ c.missing v ↔ ∀ (u : V), c.val s(v, u) ≠ some α
+'TreewidthEdgeColoring.PartialColoring.mem_missing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {u v : V} {α : Fin D}, c.val s(u, v) = some α → α ∉ c.missing u
+'TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val_right : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {u v : V} {α : Fin D}, c.val s(u, v) = some α → α ∉ c.missing v
+'TreewidthEdgeColoring.PartialColoring.not_mem_missing_of_val_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.of_isEdgeColorable_deleteEdge : ∀ {V : Type u_1} [DecidableEq V]
+  {H : SimpleGraph V} {D : ℕ} {x y : V},
+  TreewidthEdgeColoring.IsEdgeColorable (H.deleteEdges {s(x, y)}) D → ∃ c, c.isTotalOn s(x, y) ∧ c.val s(x, y) = none
+'TreewidthEdgeColoring.PartialColoring.of_isEdgeColorable_deleteEdge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.val_eq_none_of_not_colorable : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {e : Sym2 V}, c.isTotalOn e → c.val e = none
+'TreewidthEdgeColoring.PartialColoring.val_eq_none_of_not_colorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_isEdgeColorable : ∀ {V : Type u_1} [inst : Fintype V]
+  (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+  TreewidthEdgeColoring.IsEdgeColorable G (TreewidthEdgeColoring.maxDegree G) →
+    TreewidthEdgeColoring.chromaticIndex G = TreewidthEdgeColoring.maxDegree G
+'TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_isEdgeColorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.degree_le_maxDegree : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] (v : V), G.degree v ≤ TreewidthEdgeColoring.maxDegree G
+'TreewidthEdgeColoring.degree_le_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.exists_minimalNonColorable_le : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  {D : ℕ}, ¬TreewidthEdgeColoring.IsEdgeColorable G D → ∃ H ≤ G, TreewidthEdgeColoring.IsMinimalNonColorable H D
+'TreewidthEdgeColoring.exists_minimalNonColorable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.exists_vertex_degree_eq_maxDegree : ∀ {V : Type u_1} [inst : Fintype V] [Nonempty V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], ∃ v, G.degree v = TreewidthEdgeColoring.maxDegree G
+'TreewidthEdgeColoring.exists_vertex_degree_eq_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.hasTreewidthLe_mono : ∀ {V : Type u_1} {G H : SimpleGraph V} {k : ℕ},
+  H ≤ G → TreewidthEdgeColoring.HasTreewidthLe G k → TreewidthEdgeColoring.HasTreewidthLe H k
+'TreewidthEdgeColoring.hasTreewidthLe_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isEdgeColorable_card_edgeSet : ∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V),
+  ∃ r, TreewidthEdgeColoring.IsEdgeColorable G r
+'TreewidthEdgeColoring.isEdgeColorable_card_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isEdgeColorable_of_edgeless : ∀ {V : Type u_1} {G : SimpleGraph V} {r : ℕ},
+  (∀ (u v : V), ¬G.Adj u v) → TreewidthEdgeColoring.IsEdgeColorable G r
+'TreewidthEdgeColoring.isEdgeColorable_of_edgeless' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isEdgeColorable_of_le : ∀ {V : Type u_1} {G H : SimpleGraph V} {r : ℕ},
+  H ≤ G → TreewidthEdgeColoring.IsEdgeColorable G r → TreewidthEdgeColoring.IsEdgeColorable H r
+'TreewidthEdgeColoring.isEdgeColorable_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.maxDegree_le_iff : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] {D : ℕ}, TreewidthEdgeColoring.maxDegree G ≤ D ↔ ∀ (v : V), G.degree v ≤ D
+'TreewidthEdgeColoring.maxDegree_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.maxDegree_le_of_isEdgeColorable : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] {r : ℕ},
+  TreewidthEdgeColoring.IsEdgeColorable G r → TreewidthEdgeColoring.maxDegree G ≤ r
+'TreewidthEdgeColoring.maxDegree_le_of_isEdgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.averaging_cubic_contradiction : ∀ {D k u c_size : ℕ},
+  k < D →
+    D < 2 * k →
+      27 * ↑D ^ 2 ≤ 4 * (↑D - ↑k) ^ 3 →
+        D - k - (D - k + 2) / 3 + 2 ≤ u →
+          u + c_size = D →
+            (∀ (J : ℝ),
+                0 ≤ J →
+                  2 * J ≤ ↑D →
+                    J ≤ ↑(D - k - (D - k + 2) / 3) + 1 - ↑c_size / ↑(D - k - (D - k + 2) / 3) →
+                      ↑((D - k + 2) / 3 - 1) * J * (↑u * ↑(D - k - (D - k + 2) / 3) - 2 * ↑D) ≤
+                        (↑D - J) * ↑u * ↑c_size) →
+              False
+'TreewidthEdgeColoring.averaging_cubic_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_ne : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root v : V) {γ : Fin D},
+  γ ≠ α → γ ≠ β → (γ ∈ (c.swapComp α β root).missing v ↔ γ ∈ c.missing v)
+'TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_reachable : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) {root v : V},
+  (TreewidthEdgeColoring.kempeGraph c α β).Reachable root v →
+    ∀ (γ : Fin D), γ ∈ (c.swapComp α β root).missing v ↔ (Equiv.swap α β) γ ∈ c.missing v
+'TreewidthEdgeColoring.PartialColoring.mem_missing_swapComp_of_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_both_present : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root v : V),
+  α ∉ c.missing v → β ∉ c.missing v → (c.swapComp α β root).missing v = c.missing v
+'TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_both_present' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_not_reachable : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root v : V),
+  ¬(TreewidthEdgeColoring.kempeGraph c α β).Reachable root v → (c.swapComp α β root).missing v = c.missing v
+'TreewidthEdgeColoring.PartialColoring.missing_swapComp_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_involutive : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V), (c.swapComp α β root).swapComp α β root = c
+'TreewidthEdgeColoring.PartialColoring.swapComp_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_isTotalOn : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V) {e : Sym2 V},
+  c.isTotalOn e → (c.swapComp α β root).isTotalOn e
+'TreewidthEdgeColoring.PartialColoring.swapComp_isTotalOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_kempeGraph_eq : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V),
+  TreewidthEdgeColoring.kempeGraph (c.swapComp α β root) α β = TreewidthEdgeColoring.kempeGraph c α β
+'TreewidthEdgeColoring.PartialColoring.swapComp_kempeGraph_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_val_eq : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root u v : V)
+  [inst : Decidable ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)],
+  (c.swapComp α β root).val s(u, v) =
+    if (TreewidthEdgeColoring.kempeGraph c α β).Reachable root u then TreewidthEdgeColoring.swapOpt α β (c.val s(u, v))
+    else c.val s(u, v)
+'TreewidthEdgeColoring.PartialColoring.swapComp_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_val_none : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V) {u v : V},
+  c.val s(u, v) = none → (c.swapComp α β root).val s(u, v) = none
+'TreewidthEdgeColoring.PartialColoring.swapComp_val_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_val_of_ne : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V) {u v : V} {γ : Fin D},
+  c.val s(u, v) = some γ → γ ≠ α → γ ≠ β → (c.swapComp α β root).val s(u, v) = some γ
+'TreewidthEdgeColoring.PartialColoring.swapComp_val_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_val_of_not_reachable : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) {root u : V} (v : V),
+  ¬(TreewidthEdgeColoring.kempeGraph c α β).Reachable root u → (c.swapComp α β root).val s(u, v) = c.val s(u, v)
+'TreewidthEdgeColoring.PartialColoring.swapComp_val_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.swapComp_val_of_reachable : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) {root u : V} (v : V),
+  (TreewidthEdgeColoring.kempeGraph c α β).Reachable root u →
+    (c.swapComp α β root).val s(u, v) = TreewidthEdgeColoring.swapOpt α β (c.val s(u, v))
+'TreewidthEdgeColoring.PartialColoring.swapComp_val_of_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.at_most_two_deg_one_in_component : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],
+  (∀ (v : V), K.degree v ≤ 2) →
+    ∀ {u v w : V},
+      K.degree u = 1 → K.degree v = 1 → K.degree w = 1 → K.Reachable u v → K.Reachable u w → u = v ∨ u = w ∨ v = w
+'TreewidthEdgeColoring.at_most_two_deg_one_in_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.even_sum_degrees_component : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj] (u : V), Even (∑ x with K.Reachable u x, K.degree x)
+'TreewidthEdgeColoring.even_sum_degrees_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.existsUnique_deg_one_partner : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],
+  (∀ (v : V), K.degree v ≤ 2) → ∀ {u : V}, K.degree u = 1 → ∃! v, v ≠ u ∧ K.Reachable u v ∧ K.degree v = 1
+'TreewidthEdgeColoring.existsUnique_deg_one_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempeGraph_degree_eq : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} [inst : Fintype V]
+  [DecidableEq V] (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D},
+  α ≠ β →
+    ∀ [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (v : V),
+      (TreewidthEdgeColoring.kempeGraph c α β).degree v =
+        (if α ∈ c.missing v then 0 else 1) + if β ∈ c.missing v then 0 else 1
+'TreewidthEdgeColoring.kempeGraph_degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempeGraph_degree_eq_one_of_xor : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} [inst : Fintype V]
+  [DecidableEq V] (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D},
+  α ≠ β →
+    ∀ [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (u : V),
+      α ∈ c.missing u ∧ β ∉ c.missing u ∨ α ∉ c.missing u ∧ β ∈ c.missing u →
+        (TreewidthEdgeColoring.kempeGraph c α β).degree u = 1
+'TreewidthEdgeColoring.kempeGraph_degree_eq_one_of_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempeGraph_degree_le_two : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} [inst : Fintype V]
+  [DecidableEq V] (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D}
+  [inst_2 : DecidableRel (TreewidthEdgeColoring.kempeGraph c α β).Adj] (v : V),
+  (TreewidthEdgeColoring.kempeGraph c α β).degree v ≤ 2
+'TreewidthEdgeColoring.kempeGraph_degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempePartner_spec : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (c : TreewidthEdgeColoring.PartialColoring H D) {α β : Fin D} (hαβ : α ≠ β) (u : V)
+  (hu : α ∈ c.missing u ∧ β ∉ c.missing u ∨ α ∉ c.missing u ∧ β ∈ c.missing u),
+  have v := TreewidthEdgeColoring.kempePartner c hαβ u hu;
+  v ≠ u ∧
+    (TreewidthEdgeColoring.kempeGraph c α β).Reachable u v ∧
+      (α ∈ c.missing v ∧ β ∉ c.missing v ∨ α ∉ c.missing v ∧ β ∈ c.missing v) ∧
+        ∀ (w : V),
+          w ≠ u →
+            (TreewidthEdgeColoring.kempeGraph c α β).Reachable u w →
+              α ∈ c.missing w ∧ β ∉ c.missing w ∨ α ∉ c.missing w ∧ β ∈ c.missing w → w = v
+'TreewidthEdgeColoring.kempePartner_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.support_closed_of_path_deg_one : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (K : SimpleGraph V) [inst_2 : DecidableRel K.Adj],
+  (∀ (v : V), K.degree v ≤ 2) →
+    ∀ {u v : V},
+      K.degree u = 1 →
+        K.degree v = 1 → u ≠ v → ∀ (p : K.Walk u v), p.IsPath → ∀ x ∈ p.support, ∀ (y : V), K.Adj x y → y ∈ p.support
+'TreewidthEdgeColoring.support_closed_of_path_deg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapCompVal_eq : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root u v : V)
+  [inst : Decidable ((TreewidthEdgeColoring.kempeGraph c α β).Reachable root u)],
+  TreewidthEdgeColoring.swapCompVal c α β root s(u, v) =
+    if (TreewidthEdgeColoring.kempeGraph c α β).Reachable root u then TreewidthEdgeColoring.swapOpt α β (c.val s(u, v))
+    else c.val s(u, v)
+'TreewidthEdgeColoring.swapCompVal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapCompVal_only_edges : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V) {u v : V},
+  TreewidthEdgeColoring.swapCompVal c α β root s(u, v) ≠ none → H.Adj u v
+'TreewidthEdgeColoring.swapCompVal_only_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapCompVal_proper : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) (α β : Fin D) (root : V) {u v w : V} {γ : Fin D},
+  TreewidthEdgeColoring.swapCompVal c α β root s(u, v) = some γ →
+    TreewidthEdgeColoring.swapCompVal c α β root s(u, w) = some γ → v = w
+'TreewidthEdgeColoring.swapCompVal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapOpt_eq_none_iff : ∀ {D : ℕ} [inst : DecidableEq (Fin D)] (α β : Fin D) (x : Option (Fin D)),
+  TreewidthEdgeColoring.swapOpt α β x = none ↔ x = none
+'TreewidthEdgeColoring.swapOpt_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapOpt_eq_some_iff : ∀ {D : ℕ} [inst : DecidableEq (Fin D)] (α β γ : Fin D)
+  (x : Option (Fin D)), TreewidthEdgeColoring.swapOpt α β x = some γ ↔ x = some ((Equiv.swap α β) γ)
+'TreewidthEdgeColoring.swapOpt_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapOpt_involutive : ∀ {D : ℕ} [inst : DecidableEq (Fin D)] (α β : Fin D) (x : Option (Fin D)),
+  TreewidthEdgeColoring.swapOpt α β (TreewidthEdgeColoring.swapOpt α β x) = x
+'TreewidthEdgeColoring.swapOpt_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.swapOpt_of_ne : ∀ {D : ℕ} [inst : DecidableEq (Fin D)] {α β γ : Fin D},
+  γ ≠ α → γ ≠ β → TreewidthEdgeColoring.swapOpt α β (some γ) = some γ
+'TreewidthEdgeColoring.swapOpt_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.IsMultifan.take : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ}
+  {c : TreewidthEdgeColoring.PartialColoring H D} {x y : V} {F : List V},
+  TreewidthEdgeColoring.IsMultifan c x y F → ∀ {n : ℕ}, 0 < n → TreewidthEdgeColoring.IsMultifan c x y (List.take n F)
+'TreewidthEdgeColoring.IsMultifan.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_isTotalOn : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  c.isTotalOn s(x, y) → (c.shiftEdge hxy hnone hxz hγy).isTotalOn s(x, z)
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_isTotalOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_other : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : SimpleGraph V} {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z w : V} {γ : Fin D}
+  (hxy : H.Adj x y) (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  w ≠ x → w ≠ y → w ≠ z → (c.shiftEdge hxy hnone hxz hγy).missing w = c.missing w
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_x : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  (c.shiftEdge hxy hnone hxz hγy).missing x = c.missing x
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_y : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  (c.shiftEdge hxy hnone hxz hγy).missing y = (c.missing y).erase γ
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_z : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  (c.shiftEdge hxy hnone hxz hγy).missing z = insert γ (c.missing z)
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_missing_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_val_other : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V}
+  {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y) {e : Sym2 V},
+  e ≠ s(x, y) → e ≠ s(x, z) → (c.shiftEdge hxy hnone hxz hγy).val e = c.val e
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_val_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.PartialColoring.shiftEdge_val_uncolored : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : SimpleGraph V} {D : ℕ} (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D} (hxy : H.Adj x y)
+  (hnone : c.val s(x, y) = none) (hxz : c.val s(x, z) = some γ) (hγy : γ ∈ c.missing y),
+  (c.shiftEdge hxy hnone hxz hγy).val s(x, z) = none
+'TreewidthEdgeColoring.PartialColoring.shiftEdge_val_uncolored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TreewidthEdgeColoring.chain_disjoint_x : ∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (x : V) (rest : List V) (v₀ : V) (c : TreewidthEdgeColoring.PartialColoring H D),
+      (v₀ :: rest).Nodup →
+        (∀ w ∈ v₀ :: rest, H.Adj x w) →
+          c.isTotalOn s(x, v₀) →
+            c.val s(x, v₀) = none →
+              (∀ (i : ℕ) (hi : i + 1 < (v₀ :: rest).length),
+                  ∃ γ, c.val s(x, (v₀ :: rest)[i + 1]) = some γ ∧ γ ∈ c.missing (v₀ :: rest)[i]) →
+                Disjoint (c.missing x) (c.missing ((v₀ :: rest).getLast ⋯))
+'TreewidthEdgeColoring.chain_disjoint_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.doubleShiftVal_only_edges : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {x y z t : V},
+  H.Adj x y →
+    ∀ {γ α' : Fin D},
+      c.val s(z, t) = some α' → ∀ {u v : V}, TreewidthEdgeColoring.doubleShiftVal c x y z t γ s(u, v) ≠ none → H.Adj u v
+'TreewidthEdgeColoring.doubleShiftVal_only_edges' depends on axioms: [propext, Quot.sound]
+@TreewidthEdgeColoring.doubleShiftVal_proper : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+  y ≠ t →
+    x ≠ t →
+      z ≠ t →
+        H.Adj x y →
+          c.val s(x, y) = none →
+            ∀ {γ : Fin D},
+              c.val s(x, z) = some γ →
+                γ ∈ c.missing y →
+                  γ ∈ c.missing t →
+                    ∀ {u v w : V} {δ : Fin D},
+                      TreewidthEdgeColoring.doubleShiftVal c x y z t γ s(u, v) = some δ →
+                        TreewidthEdgeColoring.doubleShiftVal c x y z t γ s(u, w) = some δ → v = w
+'TreewidthEdgeColoring.doubleShiftVal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.full_multifan_pairwise_disjoint : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+      ∀ {x y : V},
+        H.Adj x y →
+          ∀ (n : ℕ) (F : List V) (c : TreewidthEdgeColoring.PartialColoring H D),
+            F.length = n →
+              c.isTotalOn s(x, y) →
+                c.val s(x, y) = none →
+                  TreewidthEdgeColoring.IsMultifan c x y F →
+                    List.Pairwise (fun u v => Disjoint (c.missing u) (c.missing v)) F
+'TreewidthEdgeColoring.full_multifan_pairwise_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempe_reachable_endpoints : ∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {x y : V},
+      H.Adj x y →
+        c.isTotalOn s(x, y) →
+          ∀ {α β : Fin D}, α ∈ c.missing x → β ∈ c.missing y → (TreewidthEdgeColoring.kempeGraph c α β).Reachable x y
+'TreewidthEdgeColoring.kempe_reachable_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_K0 : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+      y ≠ x →
+        y ≠ z →
+          y ≠ t →
+            x ≠ z →
+              x ≠ t →
+                z ≠ t →
+                  H.Adj x z →
+                    c.isTotalOn s(x, z) →
+                      c.val s(x, z) = none →
+                        ∀ {γ τ α β : Fin D},
+                          α ≠ β →
+                            c.val s(x, y) = some γ →
+                              c.val s(z, t) = some γ →
+                                τ ∈ c.missing x →
+                                  α ∈ c.missing z →
+                                    α ∈ c.missing y →
+                                      β ∈ c.missing y →
+                                        α ∈ c.missing t → β ∈ c.missing t → β ∉ c.missing x → β ∉ c.missing z → False
+'TreewidthEdgeColoring.kierstead_K0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_K0b : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+      y ≠ x →
+        y ≠ z →
+          y ≠ t →
+            x ≠ z →
+              x ≠ t →
+                z ≠ t →
+                  H.Adj x z →
+                    c.isTotalOn s(x, z) →
+                      c.val s(x, z) = none →
+                        ∀ {γ τ α : Fin D},
+                          c.val s(x, y) = some γ →
+                            c.val s(z, t) = some γ →
+                              τ ∈ c.missing x →
+                                α ∈ c.missing z → α ∈ c.missing y → α ∈ c.missing t → τ ∈ c.missing t → False
+'TreewidthEdgeColoring.kierstead_K0b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_K1 : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+        y ≠ x →
+          y ≠ z →
+            y ≠ t →
+              x ≠ z →
+                x ≠ t →
+                  z ≠ t →
+                    H.Adj x y →
+                      c.isTotalOn s(x, y) →
+                        c.val s(x, y) = none →
+                          ∀ {γ α' β : Fin D},
+                            c.val s(x, z) = some γ →
+                              γ ∈ c.missing y →
+                                c.val s(z, t) = some α' →
+                                  α' ∈ c.missing y → γ ∈ c.missing t → β ∈ c.missing t → β ∈ c.missing y → β ≠ γ → False
+'TreewidthEdgeColoring.kierstead_K1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_K2 : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+        y ≠ x →
+          y ≠ z →
+            y ≠ t →
+              x ≠ z →
+                x ≠ t →
+                  z ≠ t →
+                    H.Adj x y →
+                      c.isTotalOn s(x, y) →
+                        c.val s(x, y) = none →
+                          ∀ {γ α' τ β : Fin D},
+                            c.val s(x, z) = some γ →
+                              γ ∈ c.missing y →
+                                c.val s(z, t) = some α' →
+                                  α' ∈ c.missing y →
+                                    τ ∈ c.missing t → τ ∈ c.missing x → β ∈ c.missing t → β ∈ c.missing y → False
+'TreewidthEdgeColoring.kierstead_K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kierstead_shift_disjoint_of_mem_mx : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+        y ≠ x →
+          y ≠ z →
+            y ≠ t →
+              x ≠ z →
+                x ≠ t →
+                  z ≠ t →
+                    H.Adj x y →
+                      c.isTotalOn s(x, y) →
+                        c.val s(x, y) = none →
+                          ∀ {γ τ : Fin D},
+                            c.val s(x, z) = some γ →
+                              γ ∈ c.missing y →
+                                c.val s(z, t) = some τ →
+                                  τ ∈ c.missing x → Disjoint (c.missing x) (c.missing t) ∧ γ ∉ c.missing t
+'TreewidthEdgeColoring.kierstead_shift_disjoint_of_mem_mx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.multifan_disjoint_x : ∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ {c : TreewidthEdgeColoring.PartialColoring H D} {x y : V},
+      c.isTotalOn s(x, y) →
+        c.val s(x, y) = none →
+          ∀ {F : List V},
+            TreewidthEdgeColoring.IsMultifan c x y F →
+              ∀ (k : ℕ) (hk : k < F.length), Disjoint (c.missing x) (c.missing F[k])
+'TreewidthEdgeColoring.multifan_disjoint_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.recolor_three_edges_contradiction : ∀ {V : Type u_1} [DecidableEq V] {H : SimpleGraph V} {D : ℕ},
+  ¬TreewidthEdgeColoring.IsEdgeColorable H D →
+    ∀ (c : TreewidthEdgeColoring.PartialColoring H D) {y x z t : V},
+      y ≠ x →
+        y ≠ z →
+          y ≠ t →
+            x ≠ z →
+              x ≠ t →
+                z ≠ t →
+                  H.Adj x z →
+                    c.isTotalOn s(x, z) →
+                      c.val s(x, z) = none →
+                        ∀ {γ τ α : Fin D},
+                          c.val s(x, y) = some γ →
+                            c.val s(z, t) = some γ →
+                              τ ∈ c.missing x → τ ∈ c.missing y → α ∈ c.missing z → α ∈ c.missing t → False
+'TreewidthEdgeColoring.recolor_three_edges_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.shiftEdgeVal_only_edges : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D},
+  H.Adj x y → ∀ {u v : V}, TreewidthEdgeColoring.shiftEdgeVal c x y z γ s(u, v) ≠ none → H.Adj u v
+'TreewidthEdgeColoring.shiftEdgeVal_only_edges' depends on axioms: [propext, Quot.sound]
+@TreewidthEdgeColoring.shiftEdgeVal_proper : ∀ {V : Type u_1} [inst : DecidableEq V] {H : SimpleGraph V} {D : ℕ}
+  (c : TreewidthEdgeColoring.PartialColoring H D) {x y z : V} {γ : Fin D},
+  H.Adj x y →
+    c.val s(x, y) = none →
+      c.val s(x, z) = some γ →
+        γ ∈ c.missing y →
+          ∀ {u v w : V} {δ : Fin D},
+            TreewidthEdgeColoring.shiftEdgeVal c x y z γ s(u, v) = some δ →
+              TreewidthEdgeColoring.shiftEdgeVal c x y z γ s(u, w) = some δ → v = w
+'TreewidthEdgeColoring.shiftEdgeVal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.ColSpace.isTotalOn : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} {x y : V}
+  (c : TreewidthEdgeColoring.ColSpace H D x y), c.toPartial.isTotalOn s(x, y)
+'TreewidthEdgeColoring.ColSpace.isTotalOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.ColSpace.toPartial_injective : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} {x y : V},
+  Function.Injective TreewidthEdgeColoring.ColSpace.toPartial
+'TreewidthEdgeColoring.ColSpace.toPartial_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.ColSpace.val_none : ∀ {V : Type u_1} {H : SimpleGraph V} {D : ℕ} {x y : V}
+  (c : TreewidthEdgeColoring.ColSpace H D x y), c.toPartial.val s(x, y) = none
+'TreewidthEdgeColoring.ColSpace.val_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.averaging_inequality : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y : V},
+        H.Adj x y →
+          ∀ (W : Finset V),
+            x ∉ W →
+              y ∉ W →
+                ∀ {s : ℕ},
+                  (∀ t ∈ W, s ≤ D - H.degree t) →
+                    ∀ {J : ℝ},
+                      0 ≤ J →
+                        2 * J ≤ ↑D →
+                          (∀ t ∈ W,
+                              ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),
+                                J ≤ ↑(TreewidthEdgeColoring.reachedNeighbors c t).card) →
+                            have u := D + 1 - H.degree x + (D + 1 - H.degree y);
+                            have c_size := D - u;
+                            ↑W.card * J * (↑u * ↑s - 2 * ↑D) ≤ (↑D - J) * ↑u * ↑c_size
+'TreewidthEdgeColoring.averaging_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.card_colC : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y : V},
+        H.Adj x y →
+          ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),
+            (TreewidthEdgeColoring.colC c).card = D - (D + 1 - H.degree x + (D + 1 - H.degree y))
+'TreewidthEdgeColoring.card_colC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.card_colU : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y : V},
+        H.Adj x y →
+          ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),
+            (TreewidthEdgeColoring.colU c).card = D + 1 - H.degree x + (D + 1 - H.degree y)
+'TreewidthEdgeColoring.card_colU' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.kempe_balance_identity : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y t : V},
+        H.Adj x y →
+          t ≠ x →
+            t ≠ y →
+              ∀ [inst_3 : Fintype (TreewidthEdgeColoring.ColSpace H D x y)],
+                have u := D + 1 - H.degree x + (D + 1 - H.degree y);
+                have a_t := D - H.degree t;
+                ↑D * ∑ c, ↑(TreewidthEdgeColoring.overlapT c t) =
+                  ↑u * ↑a_t * ↑(Fintype.card (TreewidthEdgeColoring.ColSpace H D x y)) -
+                      ∑ c, ↑(TreewidthEdgeColoring.plusMarkSet c t).card +
+                    ∑ c, ↑(TreewidthEdgeColoring.minusMarkSet c t).card
+'TreewidthEdgeColoring.kempe_balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.mark_budget_identity : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {H : SimpleGraph V} [DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.IsMinimalNonColorable H D →
+    ∀ {x y : V},
+      H.Adj x y →
+        ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),
+          ∑ t with t ≠ x ∧ t ≠ y,
+              ((TreewidthEdgeColoring.plusMarkSet c t).card + (TreewidthEdgeColoring.minusMarkSet c t).card) =
+            (TreewidthEdgeColoring.colU c).card * (TreewidthEdgeColoring.colC c).card
+'TreewidthEdgeColoring.mark_budget_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.pointwise_minus_mark_bound : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D : ℕ},
+  TreewidthEdgeColoring.maxDegree H ≤ D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      ∀ {x y t : V},
+        H.Adj x y →
+          t ≠ x →
+            t ≠ y →
+              ∀ (c : TreewidthEdgeColoring.ColSpace H D x y) {J : ℝ},
+                0 ≤ J →
+                  J ≤ ↑(TreewidthEdgeColoring.reachedNeighbors c t).card →
+                    J * (↑(TreewidthEdgeColoring.overlapT c t) - 2) ≤ ↑(TreewidthEdgeColoring.minusMarkSet c t).card
+'TreewidthEdgeColoring.pointwise_minus_mark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.bagTopSet_nonempty : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]
+  (td : TreewidthEdgeColoring.TreeDecomposition H I) (v : V), (TreewidthEdgeColoring.bagTopSet td v).Nonempty
+'TreewidthEdgeColoring.bagTopSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.bagTop_depth_min : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]
+  (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {v : V} {i : I},
+  v ∈ td.bag i →
+    TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r v) ≤ TreewidthEdgeColoring.treeDepth ⋯ r i
+'TreewidthEdgeColoring.bagTop_depth_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.bagTop_isTreeAnc : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]
+  [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {v : V} {u : I},
+  v ∈ td.bag u → TreewidthEdgeColoring.IsTreeAnc ⋯ r (TreewidthEdgeColoring.bagTop td r v) u
+'TreewidthEdgeColoring.bagTop_isTreeAnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.depth_le_of_isTreeAnc : ∀ {I : Type u_1} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree)
+  {r a b : I},
+  TreewidthEdgeColoring.IsTreeAnc hT r a b →
+    TreewidthEdgeColoring.treeDepth hT r a ≤ TreewidthEdgeColoring.treeDepth hT r b
+'TreewidthEdgeColoring.depth_le_of_isTreeAnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.eq_of_isTreeAnc_of_depth_eq : ∀ {I : Type u_1} [DecidableEq I] {T : SimpleGraph I}
+  (hT : T.IsTree) {r a b : I},
+  TreewidthEdgeColoring.IsTreeAnc hT r a b →
+    TreewidthEdgeColoring.treeDepth hT r a = TreewidthEdgeColoring.treeDepth hT r b → a = b
+'TreewidthEdgeColoring.eq_of_isTreeAnc_of_depth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.exists_depth_order : ∀ {V : Type u_1} {H : SimpleGraph V} [inst : Fintype V] [DecidableEq V]
+  {I : Type u_2} [inst_2 : Fintype I] [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I),
+  ∃ ord,
+    ∀ (i j : Fin (Fintype.card V)),
+      i ≤ j →
+        TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r (ord j)) ≤
+          TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r (ord i))
+'TreewidthEdgeColoring.exists_depth_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.exists_treewidth_edge_and_set : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D k m : ℕ},
+  TreewidthEdgeColoring.maxDegree H = D →
+    TreewidthEdgeColoring.IsMinimalNonColorable H D →
+      TreewidthEdgeColoring.HasTreewidthLe H k →
+        k < D →
+          2 ≤ m →
+            m < D - k →
+              ∃ x y,
+                ∃ (_ : H.Adj x y),
+                  ∃ W,
+                    x ∉ W ∧
+                      y ∉ W ∧
+                        W.card = m - 1 ∧
+                          have s := D - k - m;
+                          have u := D + 1 - H.degree x + (D + 1 - H.degree y);
+                          have c_size := D - u;
+                          s + 2 ≤ u ∧
+                            (∀ t ∈ W, s ≤ D - H.degree t) ∧
+                              ∀ t ∈ W,
+                                ∀ (c : TreewidthEdgeColoring.ColSpace H D x y),
+                                  ↑s + 1 - ↑c_size / ↑s ≤ ↑(TreewidthEdgeColoring.reachedNeighbors c t).card
+'TreewidthEdgeColoring.exists_treewidth_edge_and_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isTreeAnc_iff_depth_le_of_common_desc : ∀ {I : Type u_1} [DecidableEq I] {T : SimpleGraph I}
+  (hT : T.IsTree) {r a b z : I},
+  TreewidthEdgeColoring.IsTreeAnc hT r a z →
+    TreewidthEdgeColoring.IsTreeAnc hT r b z →
+      (TreewidthEdgeColoring.IsTreeAnc hT r a b ↔
+        TreewidthEdgeColoring.treeDepth hT r a ≤ TreewidthEdgeColoring.treeDepth hT r b)
+'TreewidthEdgeColoring.isTreeAnc_iff_depth_le_of_common_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isTreeAnc_refl : ∀ {I : Type u_1} {T : SimpleGraph I} (hT : T.IsTree) (r a : I),
+  TreewidthEdgeColoring.IsTreeAnc hT r a a
+'TreewidthEdgeColoring.isTreeAnc_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isTreeAnc_root : ∀ {I : Type u_1} {T : SimpleGraph I} (hT : T.IsTree) (r b : I),
+  TreewidthEdgeColoring.IsTreeAnc hT r r b
+'TreewidthEdgeColoring.isTreeAnc_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.isTreeAnc_trans : ∀ {I : Type u_1} [DecidableEq I] {T : SimpleGraph I} (hT : T.IsTree)
+  {r a b c : I},
+  TreewidthEdgeColoring.IsTreeAnc hT r a b →
+    TreewidthEdgeColoring.IsTreeAnc hT r b c → TreewidthEdgeColoring.IsTreeAnc hT r a c
+'TreewidthEdgeColoring.isTreeAnc_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.maxDegree_lt_two_mul_treewidth : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {H : SimpleGraph V} [inst_2 : DecidableRel H.Adj] {D k : ℕ},
+  TreewidthEdgeColoring.maxDegree H = D →
+    0 < D → TreewidthEdgeColoring.IsMinimalNonColorable H D → TreewidthEdgeColoring.HasTreewidthLe H k → D < 2 * k
+'TreewidthEdgeColoring.maxDegree_lt_two_mul_treewidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.mem_bagTopSet_iff : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]
+  (td : TreewidthEdgeColoring.TreeDecomposition H I) (v : V) (i : I),
+  i ∈ TreewidthEdgeColoring.bagTopSet td v ↔ v ∈ td.bag i
+'TreewidthEdgeColoring.mem_bagTopSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.mem_bagTop_of_adj_of_depth_le : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2}
+  [inst : Fintype I] [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {u w : V},
+  H.Adj u w →
+    TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r w) ≤
+        TreewidthEdgeColoring.treeDepth ⋯ r (TreewidthEdgeColoring.bagTop td r u) →
+      w ∈ td.bag (TreewidthEdgeColoring.bagTop td r u)
+'TreewidthEdgeColoring.mem_bagTop_of_adj_of_depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.mem_bag_bagTop : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2} [inst : Fintype I]
+  (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) (v : V), v ∈ td.bag (TreewidthEdgeColoring.bagTop td r v)
+'TreewidthEdgeColoring.mem_bag_bagTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.mem_bag_of_isTreeAnc_between : ∀ {V : Type u_1} {H : SimpleGraph V} {I : Type u_2}
+  [DecidableEq I] (td : TreewidthEdgeColoring.TreeDecomposition H I) (r : I) {a b c : I} {v : V},
+  TreewidthEdgeColoring.IsTreeAnc ⋯ r a b →
+    TreewidthEdgeColoring.IsTreeAnc ⋯ r b c → v ∈ td.bag a → v ∈ td.bag c → v ∈ td.bag b
+'TreewidthEdgeColoring.mem_bag_of_isTreeAnc_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.takeUntil_treePath_eq : ∀ {I : Type u_1} [inst : DecidableEq I] {T : SimpleGraph I}
+  (hT : T.IsTree) {r a b : I} (hab : TreewidthEdgeColoring.IsTreeAnc hT r a b),
+  (↑(TreewidthEdgeColoring.treePath hT r b)).takeUntil a hab = ↑(TreewidthEdgeColoring.treePath hT r a)
+'TreewidthEdgeColoring.takeUntil_treePath_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TreewidthEdgeColoring.treePath_unique : ∀ {I : Type u_1} {T : SimpleGraph I} (hT : T.IsTree) {r i : I}
+  (p : T.Path r i), p = TreewidthEdgeColoring.treePath hT r i
+'TreewidthEdgeColoring.treePath_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

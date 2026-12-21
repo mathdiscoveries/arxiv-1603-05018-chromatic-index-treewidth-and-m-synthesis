@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "target": "TreewidthEdgeColoring",
+  "spec_module": "Challenge",
+  "sources_sha256": "51fa60e477b1679bc34dd562cdb66c1030405ac63d7e61dadc89bc3646cb2485",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": "C1–C4 cover the signed cubic and real degree criteria, their equivalence and explicit natural-parameter bounds. A1–A4 cover direct multifan disjointness, Vizing adjacency, four-vertex overlap and the strict real inequality. Finite simple undirected graphs allow empty vertex sets with maximum degree zero, finite nonempty decomposition trees, and proper unordered-edge colorings with a possibly empty palette. Minimality uses edge deletion. All eight types have zero external hypotheses. No human mathematician has yet refereed the proof.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every integer `k ≥ 0` and every finite simple undirected graph `G` of treewidth at most `k`, writing `D = Δ(G)` (taken as `0` for an empty graph), `4(D - k)³ ≥ 27 D²` implies `χ'(G) = D`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
+      "lean_statement_sha256": "4c8478de4c59c1878cc789b07e4d83113618b2f742b71f309a285496f47c2f49",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For all natural numbers `D, k`, `4(D - k)³ ≥ 27 D² ↔ D - k ≥ 3 (D / 2)^{2/3}`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "lean_statement_sha256": "d21faa544296681060728fdda55878539c2a97961c419eb60cced21d38e8c1bd",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every integer `k ≥ 0` and finite simple undirected graph `G` of treewidth at most `k`, `Δ(G) - k ≥ 3 (Δ(G) / 2)^{2/3}` implies `χ'(G) = Δ(G)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "lean_statement_sha256": "50b4ebfd7617c68e37de8ce6f7cdd31edb84dcf0884f2629a9667f28a6d78667",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For all `D, k : ℕ`, `D ≥ k + 3(k/2)^{2/3} + 3(k/2)^{1/3} + 7` implies `4(D - k)³ ≥ 27 D²`, and `4(D - k)³ ≥ 27 D²` implies `D ≥ k + 3(k/2)^{2/3}`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "lean_statement_sha256": "4c1a51a40430e94eb837e3ac6825e86a9146651ce1108a25e455937ffbb87f90",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "A1",
+      "informal_statement": "In any minimal non-`D`-edge-colorable graph `H` with `Δ(H) ≤ D`, for any edge `xy` and any proper `D`-edge-coloring `c` of `H - xy`, the missing color sets of `x`, `y`, and all reached neighbors `z` (`c(xz) ∈ M(y)`) are pairwise disjoint.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "TreewidthEdgeColoring.multifan_missing_pairwise_disjoint",
+      "lean_statement_sha256": "d2b41c694203c9541a4c5924fe7add63d255b263d5aff32117cc1d771520c045",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat"
+    },
+    {
+      "claim_id": "A2",
+      "informal_statement": "In any minimal non-`D`-edge-colorable graph `H` with `Δ(H) ≤ D` and edge `xy`, vertex `x` has at least `D - d(y) + 1` neighbors other than `y` of degree `D`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+      "lean_statement_sha256": "35761f12cdefd25df04bc8435854efa663bb1e727bc01fa47a0ddb4c0708f5e9",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat"
+    },
+    {
+      "claim_id": "A3",
+      "informal_statement": "In any minimal non-`D`-edge-colorable graph `H` with `Δ(H) ≤ D`, for pairwise distinct vertices `y, x, z, t` with edge `xy`, coloring `c` of `H - xy`, `c(xz) ∈ M(y)`, and `c(zt) ∈ M(x) ∪ M(y)`, we have `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1` (including `d(x) = d(z) = D`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one",
+      "lean_statement_sha256": "91db3a5915aa0f83c83918559a7556c5ab89da5ffaf25a6b53a3b5a15cbe26a7",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat"
+    },
+    {
+      "claim_id": "A4",
+      "informal_statement": "For every real `h > 3` and `b ∈ [0, 1]`, `(2h³ - 2h² + h)(2h³ - 2h² - 1) < (h² + b - 1)(2h² - b + 1 - h)(2h² - b - 2h)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "TreewidthEdgeColoring.cubic_threshold_strict",
+      "lean_statement_sha256": "c6da7fd063fe8be2b25cb0774e2db68b9fea325ca23a49b937d732f3d313d195",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat"
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "footgun_signoffs": [
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex",
+      "kind": "junk_value_api",
+      "justification": "Every finite graph has a finite edge set. Assigning distinct labels in Fin |E| to its edges makes the feasible set nonempty, so Nat.sInf selects its least member. With no edges the empty function into Fin 0 makes 0 genuinely feasible."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "kind": "division_operator",
+      "justification": "Both Δ/2 and the exponent 2/3 in the graph premise use real division by fixed nonzero constants. The base is nonnegative, and at Δ = 0 the positive real power is zero."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_rpow",
+      "kind": "nat_truncating_sub",
+      "justification": "The typed graph premise casts Δ and k individually to ℝ. For Δ < k the right side stays negative, so even Δ = 0 < k fails the test."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.chromaticIndex_eq_maxDegree_of_treewidth_le",
+      "kind": "nat_truncating_sub",
+      "justification": "The degree and k enter ℤ before subtraction. A negative excess stays negative after cubing, as required by the signed cubic in target.md."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "kind": "division_operator",
+      "justification": "D/2 and 2/3 are real quotients with nonzero denominators. Thus cubing the real threshold gives 27D²/4 even at D = 0, with no rounding of odd D."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.degree_condition_iff_rpow",
+      "kind": "nat_truncating_sub",
+      "justification": "The equivalence uses separate casts of D and k on each side, first in ℤ and then in ℝ. At D < k both comparisons fail, preserving the signed boundary in both directions."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "kind": "junk_value_api",
+      "justification": "Finset.univ.sup takes the largest neighbor count when a vertex exists. On the empty vertex type the bottom of ℕ is 0, precisely the convention in target.md."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.maxDegree",
+      "kind": "shadows_library_name",
+      "justification": "Every compared occurrence resolves to TreewidthEdgeColoring.maxDegree. Its extracted body takes the supremum of G.degree over all vertices. Opening SimpleGraph does not change the constant selected in the packet."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "kind": "division_operator",
+      "justification": "In both bounds k/2 is real, and the exponents 2/3 and 1/3 are real with positive denominators. The powers are the square of the cube root and the cube root respectively, including at k = 0."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.sufficient_excess_explicit",
+      "kind": "nat_truncating_sub",
+      "justification": "Both copies of the cubic cast D and k separately to ℤ before subtracting. In particular D = 0 < k does not trigger the necessary bound via a spurious zero cube."
+    },
+    {
+      "declaration": "TreewidthEdgeColoring.vizing_adjacency_lemma",
+      "kind": "nat_truncating_sub",
+      "justification": "The only actual Nat subtraction is D − H.degree y. Since y belongs to the vertex set, its degree is at most maxDegree H, which is at most D by hmax. Adding 1 after this exact difference still requires one other full-degree neighbor at equality."
+    }
+  ],
+  "shipped_source_files": 10
+}
