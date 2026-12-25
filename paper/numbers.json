@@ -1,0 +1,628 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "bgl_strictly_larger_4_to_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bgl_exact_ties_29_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bgl_first_strict_win_31",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bgl_strict_win_31_to_10000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "vizing_exact_ties_27_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "vizing_first_strict_win_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exact_equality_27_54",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "boundary_k31_d60_passes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_control_k31_d59_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_control_k28_exceeds_bgl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_crossover_bgl_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_crossover_vizing_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "real_root_sharpness_rational_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "worked_example_k31_d60_violates_averaging",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "explicit_lean_bounds_0_to_5000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_diff_b0_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_diff_b1_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chord_concavity_identity_rational_grid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_control_cubic_small_h_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sufficient_excess_poly_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "unsimplified_averaging_sweep_100k",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prefix_decompositions_560_trials",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kempe_space_k5_minus_2e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_control_petersen_minus_v_critical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kempe_space_petersen_minus_v",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kempe_space_twostar_high_overlap",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "benchmark_table_rows": "$4$ & $7$ & $16$ & $12$ & $8.7$ & $20$ & $6$ & $-9$ \\\\\n$27$ & $53$ & $54$ & $27$ & $44.0$ & $59$ & $33$ & $-1$ \\\\\n$28$ & $55$ & $56$ & $28$ & $45.4$ & $60$ & $34$ & $-1$ \\\\\n$29$ & $57$ & $57$ & $28$ & $46.8$ & $62$ & $35$ & $0$ \\\\\n$30$ & $59$ & $59$ & $29$ & $48.2$ & $63$ & $36$ & $0$ \\\\\n$31$ & $61$ & $60$ & $29$ & $49.6$ & $65$ & $37$ & $+1$ \\\\\n$50$ & $99$ & $88$ & $38$ & $75.6$ & $92$ & $58$ & $+11$ \\\\\n$100$ & $199$ & $155$ & $55$ & $140.7$ & $159$ & $110$ & $+44$ \\\\\n$500$ & $999$ & $641$ & $141$ & $619.0$ & $645$ & $523$ & $+358$ \\\\\n$1,000$ & $1,999$ & $1,216$ & $216$ & $1,188.9$ & $1,220$ & $1,032$ & $+783$ \\\\\n$10,000$ & $19,999$ & $10,931$ & $931$ & $10,877.2$ & $10,936$ & $10,100$ & $+9,068$ \\\\",
+    "exchange_diag_table_rows": "$K_5 - 34 - 01$ ($D=4$, crit.) & 48 & 192 & 0 & $0$ & $0$ \\\\\nPetersen $- v_9 - 01$ ($D=3$, crit.) & 42 & 84 & 96 & $1$ & $0$ \\\\\nTwo stars $+ K_2$ (fixed pal., $D=5$) & 180 & 720 & 2,016 & $4$ & $0$ \\\\"
+  },
+  "values": {
+    "bgl_at_31": {
+      "auxiliary": false,
+      "key": "bgl_at_31",
+      "note": "Bruhn-Gellert-Lang bound 2*31 - 1 = 61",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    },
+    "bgl_k100": {
+      "auxiliary": false,
+      "key": "bgl_k100",
+      "note": "Bruhn-Gellert-Lang bound 2k - 1 at k = 100",
+      "ratio": null,
+      "raw": "199",
+      "tex": "199",
+      "word": "one hundred ninety-nine"
+    },
+    "bgl_k1000": {
+      "auxiliary": false,
+      "key": "bgl_k1000",
+      "note": "Bruhn-Gellert-Lang bound 2k - 1 at k = 1000",
+      "ratio": null,
+      "raw": "1999",
+      "tex": "1999",
+      "word": "one thousand nine hundred ninety-nine"
+    },
+    "bgl_k10000": {
+      "auxiliary": false,
+      "key": "bgl_k10000",
+      "note": "Bruhn-Gellert-Lang bound 2k - 1 at k = 10000",
+      "ratio": null,
+      "raw": "19999",
+      "tex": "19{,}999",
+      "word": "nineteen thousand nine hundred ninety-nine"
+    },
+    "crossover_check_max_k": {
+      "auxiliary": false,
+      "key": "crossover_check_max_k",
+      "note": "Maximum k verified for D_min(k) < 2k - 1",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "d_first_beat_bgl": {
+      "auxiliary": false,
+      "key": "d_first_beat_bgl",
+      "note": "D_min(31) = 60",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "d_tie_bgl_1": {
+      "auxiliary": false,
+      "key": "d_tie_bgl_1",
+      "note": "D_min(29) = 57 = 2*29 - 1",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "d_tie_bgl_2": {
+      "auxiliary": false,
+      "key": "d_tie_bgl_2",
+      "note": "D_min(30) = 59 = 2*30 - 1",
+      "ratio": null,
+      "raw": "59",
+      "tex": "59",
+      "word": "fifty-nine"
+    },
+    "d_tie_vizing_1": {
+      "auxiliary": false,
+      "key": "d_tie_vizing_1",
+      "note": "D_min(27) = 54 = 2*27",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "d_tie_vizing_2": {
+      "auxiliary": false,
+      "key": "d_tie_vizing_2",
+      "note": "D_min(28) = 56 = 2*28",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "decomp_trials": {
+      "auxiliary": false,
+      "key": "decomp_trials",
+      "note": "Generated tree decompositions tested for prefix center properties",
+      "ratio": null,
+      "raw": "560",
+      "tex": "560",
+      "word": "five hundred sixty"
+    },
+    "dmin_k100": {
+      "auxiliary": false,
+      "key": "dmin_k100",
+      "note": "Exact D_min(100)",
+      "ratio": null,
+      "raw": "155",
+      "tex": "155",
+      "word": "one hundred fifty-five"
+    },
+    "dmin_k1000": {
+      "auxiliary": false,
+      "key": "dmin_k1000",
+      "note": "Exact D_min(1000)",
+      "ratio": null,
+      "raw": "1216",
+      "tex": "1216",
+      "word": "one thousand two hundred sixteen"
+    },
+    "dmin_k10000": {
+      "auxiliary": false,
+      "key": "dmin_k10000",
+      "note": "Exact D_min(10000)",
+      "ratio": null,
+      "raw": "10931",
+      "tex": "10{,}931",
+      "word": "ten thousand nine hundred thirty-one"
+    },
+    "eq_27_54": {
+      "auxiliary": false,
+      "key": "eq_27_54",
+      "note": "Exact equality 4*27^3 = 27*54^2 = 78732",
+      "ratio": null,
+      "raw": "78732",
+      "tex": "78{,}732",
+      "word": "seventy-eight thousand seven hundred thirty-two"
+    },
+    "explicit_check_max_k": {
+      "auxiliary": false,
+      "key": "explicit_check_max_k",
+      "note": "Maximum k verified for explicit Lean bounds",
+      "ratio": null,
+      "raw": "5000",
+      "tex": "5000",
+      "word": "five thousand"
+    },
+    "k5_colorings": {
+      "auxiliary": false,
+      "key": "k5_colorings",
+      "note": "Proper 4-edge-colorings of K_5 - e1 - e2",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "k5_marks": {
+      "auxiliary": true,
+      "key": "k5_marks",
+      "note": "Total Kempe marks in K_5 - e1 - e2",
+      "ratio": null,
+      "raw": "192",
+      "tex": "192",
+      "word": "one hundred ninety-two"
+    },
+    "k5_switches": {
+      "auxiliary": true,
+      "key": "k5_switches",
+      "note": "Unmarked Kempe switches in K_5 - e1 - e2",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "k_first_beat_bgl": {
+      "auxiliary": false,
+      "key": "k_first_beat_bgl",
+      "note": "Smallest k where D_min(k) < 2k - 1",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "k_last_larger_bgl": {
+      "auxiliary": false,
+      "key": "k_last_larger_bgl",
+      "note": "Largest k where D_min(k) > 2k - 1",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "k_tie_bgl_1": {
+      "auxiliary": false,
+      "key": "k_tie_bgl_1",
+      "note": "First k where D_min(k) = 2k - 1",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "k_tie_bgl_2": {
+      "auxiliary": false,
+      "key": "k_tie_bgl_2",
+      "note": "Second k where D_min(k) = 2k - 1",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "k_tie_vizing_1": {
+      "auxiliary": false,
+      "key": "k_tie_vizing_1",
+      "note": "First k where D_min(k) ties Vizing 2k",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "k_tie_vizing_2": {
+      "auxiliary": false,
+      "key": "k_tie_vizing_2",
+      "note": "Second k where D_min(k) ties Vizing 2k",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "lhs_31_59": {
+      "auxiliary": false,
+      "key": "lhs_31_59",
+      "note": "4*(59 - 31)^3 at k = 31, D = 59",
+      "ratio": null,
+      "raw": "87808",
+      "tex": "87{,}808",
+      "word": "eighty-seven thousand eight hundred eight"
+    },
+    "lhs_31_60": {
+      "auxiliary": false,
+      "key": "lhs_31_60",
+      "note": "4*(60 - 31)^3 at k = 31, D = 60",
+      "ratio": null,
+      "raw": "97556",
+      "tex": "97{,}556",
+      "word": "ninety-seven thousand five hundred fifty-six"
+    },
+    "max_explicit_slack": {
+      "auxiliary": false,
+      "key": "max_explicit_slack",
+      "note": "Certified upward-rounded upper bound on (3u^2 + 3u + 7) - q_*(k) over 1 <= k <= 5000",
+      "ratio": null,
+      "raw": "4.66",
+      "tex": "4.66",
+      "word": null
+    },
+    "neg_controls_count": {
+      "auxiliary": false,
+      "key": "neg_controls_count",
+      "note": "Independent negative controls verified",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "pet_colorings": {
+      "auxiliary": false,
+      "key": "pet_colorings",
+      "note": "Proper 3-edge-colorings of Petersen - v - e",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "pet_marks": {
+      "auxiliary": true,
+      "key": "pet_marks",
+      "note": "Total Kempe marks in Petersen - v - e",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "pet_switches": {
+      "auxiliary": true,
+      "key": "pet_switches",
+      "note": "Unmarked Kempe switches in Petersen - v - e",
+      "ratio": null,
+      "raw": "96",
+      "tex": "96",
+      "word": "ninety-six"
+    },
+    "prefix_centers_checked": {
+      "auxiliary": false,
+      "key": "prefix_centers_checked",
+      "note": "Total prefix center instances checked across 560 decompositions",
+      "ratio": null,
+      "raw": "6328",
+      "tex": "6328",
+      "word": "six thousand three hundred twenty-eight"
+    },
+    "q_sweep_max": {
+      "auxiliary": false,
+      "key": "q_sweep_max",
+      "note": "Maximum q in unsimplified averaging inequality sweep",
+      "ratio": null,
+      "raw": "100000",
+      "tex": "100{,}000",
+      "word": "one hundred thousand"
+    },
+    "q_sweep_nontrivial": {
+      "auxiliary": false,
+      "key": "q_sweep_nontrivial",
+      "note": "Nontrivial upper endpoints with D > 2q checked for q <= 100000",
+      "ratio": null,
+      "raw": "99973",
+      "tex": "99{,}973",
+      "word": "ninety-nine thousand nine hundred seventy-three"
+    },
+    "recorded_checks_total": {
+      "auxiliary": false,
+      "key": "recorded_checks_total",
+      "note": "Total emit.check verification invariants passed",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "rhs_31_59": {
+      "auxiliary": false,
+      "key": "rhs_31_59",
+      "note": "27*59^2 at k = 31, D = 59",
+      "ratio": null,
+      "raw": "93987",
+      "tex": "93{,}987",
+      "word": "ninety-three thousand nine hundred eighty-seven"
+    },
+    "rhs_31_60": {
+      "auxiliary": false,
+      "key": "rhs_31_60",
+      "note": "27*60^2 at k = 31, D = 60",
+      "ratio": null,
+      "raw": "97200",
+      "tex": "97{,}200",
+      "word": "ninety-seven thousand two hundred"
+    },
+    "saving_k100": {
+      "auxiliary": false,
+      "key": "saving_k100",
+      "note": "Degree saving (2k - 1) - D_min(k) at k = 100",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "saving_k1000": {
+      "auxiliary": false,
+      "key": "saving_k1000",
+      "note": "Degree saving (2k - 1) - D_min(k) at k = 1000",
+      "ratio": null,
+      "raw": "783",
+      "tex": "783",
+      "word": "seven hundred eighty-three"
+    },
+    "saving_k10000": {
+      "auxiliary": false,
+      "key": "saving_k10000",
+      "note": "Degree saving (2k - 1) - D_min(k) at k = 10000",
+      "ratio": null,
+      "raw": "9068",
+      "tex": "9068",
+      "word": "nine thousand sixty-eight"
+    },
+    "twostar_colorings": {
+      "auxiliary": false,
+      "key": "twostar_colorings",
+      "note": "Colorings in two-star high-overlap control",
+      "ratio": null,
+      "raw": "180",
+      "tex": "180",
+      "word": "one hundred eighty"
+    },
+    "twostar_marks": {
+      "auxiliary": true,
+      "key": "twostar_marks",
+      "note": "Total Kempe marks in two-star control",
+      "ratio": null,
+      "raw": "720",
+      "tex": "720",
+      "word": "seven hundred twenty"
+    },
+    "twostar_max_overlap": {
+      "auxiliary": false,
+      "key": "twostar_max_overlap",
+      "note": "Maximum overlap T_t in two-star control",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "twostar_switches": {
+      "auxiliary": true,
+      "key": "twostar_switches",
+      "note": "Unmarked Kempe switches in two-star control",
+      "ratio": null,
+      "raw": "2016",
+      "tex": "2016",
+      "word": "two thousand sixteen"
+    },
+    "walk_c0_max": {
+      "auxiliary": false,
+      "key": "walk_c0_max",
+      "note": "Maximum |C| = D - u_min at k = 31, D = 60",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "walk_j": {
+      "auxiliary": false,
+      "key": "walk_j",
+      "note": "Integral reached-neighbor lower bound J at k = 31, D = 60",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "walk_lhs_scaled": {
+      "auxiliary": false,
+      "key": "walk_lhs_scaled",
+      "note": "Fixed-factor u_min=21 scaled LHS lower bound of (4) at k = 31, D = 60",
+      "ratio": null,
+      "raw": "42687",
+      "tex": "42{,}687",
+      "word": "forty-two thousand six hundred eighty-seven"
+    },
+    "walk_m": {
+      "auxiliary": false,
+      "key": "walk_m",
+      "note": "Prefix parameter m = ceil(q/3) at k = 31, D = 60",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "walk_q": {
+      "auxiliary": false,
+      "key": "walk_q",
+      "note": "Excess q = D - k at worked example k = 31, D = 60",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "walk_rhs_scaled": {
+      "auxiliary": false,
+      "key": "walk_rhs_scaled",
+      "note": "Fixed-factor u_min=21 scaled RHS upper bound of (4) at k = 31, D = 60",
+      "ratio": null,
+      "raw": "35217",
+      "tex": "35{,}217",
+      "word": "thirty-five thousand two hundred seventeen"
+    },
+    "walk_s": {
+      "auxiliary": false,
+      "key": "walk_s",
+      "note": "Deficit s = q - m at k = 31, D = 60",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "walk_u_min": {
+      "auxiliary": false,
+      "key": "walk_u_min",
+      "note": "Minimum |U| = s + 2 at k = 31, D = 60",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "walk_w": {
+      "auxiliary": false,
+      "key": "walk_w",
+      "note": "Fixed set size |W| = m - 1 at k = 31, D = 60",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    }
+  }
+}
