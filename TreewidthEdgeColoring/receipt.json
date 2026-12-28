@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "TreewidthEdgeColoring/Verify.lean",
-  "print_axioms_statements": 104,
+  "declarations_verified": 104,
+  "axioms_stdout_sha256": "cf915d220558a87ac91a1d3fedf97908f9b0e1f610d3c13ca4bad1c08f15cf34",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -167,739 +168,6 @@
     },
     "errors": []
   },
-  "target": "TreewidthEdgeColoring",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "TreewidthEdgeColoring/Sanity.lean",
-  "source_files": 10,
-  "sources_sha256": "6d59d1f63ecba1c35cef9419bc2e36251ed554af6344a16b72fc0a289d78c558",
-  "per_file_sha256": {
-    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
-    "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
-    "TreewidthEdgeColoring/CriticalLemmas.lean": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
-    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
-    "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
-    "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
-    "TreewidthEdgeColoring/Main.lean": "18dc2f5dba64fca57381b815d502cf4a1d51e01fe470b448bb71670a5c4f16ed",
-    "TreewidthEdgeColoring/Sanity.lean": "6963a98bd402cf7ffbda25d7e74b5b03004f1334cbe859a0fce4e7bdf0b0ff50",
-    "TreewidthEdgeColoring/Treewidth.lean": "9d0beaf26b6ad57ab4cb8273fb4040b6d7ce2fb987264344144f6ad9759aae11",
-    "TreewidthEdgeColoring/Verify.lean": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974"
-  },
-  "inputs_sha256": {
-    "TreewidthEdgeColoring/Verify.lean": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974",
-    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
-    "TreewidthEdgeColoring/Averaging.lean": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
-    "TreewidthEdgeColoring/CriticalLemmas.lean": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
-    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
-    "TreewidthEdgeColoring/Defs.lean": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
-    "TreewidthEdgeColoring/Kempe.lean": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
-    "TreewidthEdgeColoring/Main.lean": "18dc2f5dba64fca57381b815d502cf4a1d51e01fe470b448bb71670a5c4f16ed",
-    "TreewidthEdgeColoring/Treewidth.lean": "9d0beaf26b6ad57ab4cb8273fb4040b6d7ce2fb987264344144f6ad9759aae11",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f"
-  },
-  "per_file_code_signatures": {
-    "TreewidthEdgeColoring.lean": {
-      "code_sha256": "5a095ed9a17857b1464a2eae01a2512ab1b2d833830e6546425642a85ddea98d",
-      "code_lines": 8,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Averaging.lean": {
-      "code_sha256": "b7d3402097deddce61e73537ab433d0ff553ea3e010a303961e1cafddcbb04fd",
-      "code_lines": 725,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/CriticalLemmas.lean": {
-      "code_sha256": "542f8ad70b3756ab0b59d62d8cd8389fad312911fd82e2742732d31775609de6",
-      "code_lines": 1653,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          406,
-          false,
-          "decl_doc"
-        ],
-        [
-          471,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          545,
-          false,
-          "decl_doc"
-        ],
-        [
-          633,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          818,
-          false,
-          "decl_doc"
-        ],
-        [
-          864,
-          false,
-          "decl_doc"
-        ],
-        [
-          1029,
-          false,
-          "decl_doc"
-        ],
-        [
-          1085,
-          false,
-          "decl_doc"
-        ],
-        [
-          1148,
-          false,
-          "decl_doc"
-        ],
-        [
-          1294,
-          false,
-          "decl_doc"
-        ],
-        [
-          1439,
-          false,
-          "decl_doc"
-        ],
-        [
-          1477,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/CubicThreshold.lean": {
-      "code_sha256": "469e1c6a10cef78af592e1b72b1dd056f90603e73df81d1694edcddf24295e46",
-      "code_lines": 297,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Defs.lean": {
-      "code_sha256": "38f761eed2bc1e473a3f723f5d2f29f42db93ea596d0c0c49b08489e8fec249a",
-      "code_lines": 396,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          350,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Kempe.lean": {
-      "code_sha256": "d75daafec40bbea37d0a1b592d4ca7f2d37b6448760dfdca665623d8270e688e",
-      "code_lines": 568,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ],
-        [
-          356,
-          false,
-          "decl_doc"
-        ],
-        [
-          413,
-          false,
-          "decl_doc"
-        ],
-        [
-          540,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Main.lean": {
-      "code_sha256": "ec7fc0647ddca0ddf9075c92e83600feb15670434d0d28d5b6eaa56670de824f",
-      "code_lines": 101,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Sanity.lean": {
-      "code_sha256": "9fb6ce69a842901c80be2cef423405525ca7c45cfb718b24c502feac37637b6f",
-      "code_lines": 475,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "mod_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "decl_doc"
-        ],
-        [
-          289,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          372,
-          false,
-          "decl_doc"
-        ],
-        [
-          391,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          411,
-          false,
-          "mod_doc"
-        ],
-        [
-          411,
-          false,
-          "decl_doc"
-        ],
-        [
-          420,
-          false,
-          "decl_doc"
-        ],
-        [
-          430,
-          false,
-          "decl_doc"
-        ],
-        [
-          433,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Treewidth.lean": {
-      "code_sha256": "58ba544713144cab357462b2e336ff2c304022642cff973bc9f105c44b0ddcf3",
-      "code_lines": 746,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          242,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TreewidthEdgeColoring/Verify.lean": {
-      "code_sha256": "a5c743ff9fd7bd9429ef09c29c76e1960e084a0c6791a6fc039cc5d084ad78cb",
-      "code_lines": 210,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
-    "lakefile.toml": "a94e5a90528e3b87af3450b930e1864c68b4c2e6df6729b8bd0f71206372eae2"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "TreewidthEdgeColoring.Sanity.partialColoring_triangle2_total_neg",
-      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_cycle5_aff",
-      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat",
-      "TreewidthEdgeColoring.Sanity.maxDegree_empty_aff",
-      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_cycle5_aff",
-      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_aff",
-      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_neg",
-      "TreewidthEdgeColoring.Sanity.empty_graph_treewidth_chromaticIndex_aff",
-      "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat",
-      "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat",
-      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle1_neg",
-      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_aff",
-      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_triangle3_aff",
-      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle2_neg",
-      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_neg",
-      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle3_aff",
-      "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat",
-      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_aff",
-      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_bag_le2_neg",
-      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_aff",
-      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle2_aff",
-      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_neg",
-      "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat",
-      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle2_aff",
-      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle3_neg",
-      "TreewidthEdgeColoring.Sanity.partialColoring_cycle5_aff",
-      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_empty_neg",
-      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_const_neg",
-      "TreewidthEdgeColoring.Sanity.star10_treewidth_chromaticIndex_aff",
-      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat"
-    ],
-    "nonvacuous_witnesses": 6,
-    "positive_tests": 14,
-    "negative_tests": 10,
-    "errors": []
-  },
-  "declarations_verified": 104,
-  "axioms_stdout_sha256": "cf915d220558a87ac91a1d3fedf97908f9b0e1f610d3c13ca4bad1c08f15cf34",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1064,6 +332,7 @@
     "spec_comparator_checked": 22,
     "spec_comparator_theorems_checked": 8,
     "spec_comparator_definitions_checked": 14,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1725,11 +994,735 @@
       ]
     }
   },
-  "reader_copy_rewrites": {
-    "lake-manifest.json": {
-      "source_sha256": "d1e0cac800e4ed74df11b41eb4e9df8bb982450688e605574da15827bdada645",
-      "reader_sha256": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
-      "reason": "manifest-name-sync"
+  "target": "TreewidthEdgeColoring",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "TreewidthEdgeColoring/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "c63d9965d9e1971ee81eae9f141f5706bdee1480fdcfe95c7a99dfc8d0cfa009",
+  "per_file_sha256": {
+    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
+    "TreewidthEdgeColoring/Averaging.lean": "f02c9ee3fccdddb958d93b96fb36f3ab2dfe2d485e5d4779c0cce54a630807d8",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "ed2cf6aacd3ede5768b6c0860a3ef312ca9c6a7508446335831764fcd76f0166",
+    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
+    "TreewidthEdgeColoring/Defs.lean": "07fcf8d82dfafc7f38c156ad67adacb40f8f04086b124c377cda905b5c0a889b",
+    "TreewidthEdgeColoring/Kempe.lean": "92ca3a875b8ef92045b8891f0249aca90459214ec33dee0513708fc15be89699",
+    "TreewidthEdgeColoring/Main.lean": "2996ffd7938d337841aa06129ec90440957193b70494381c5a6e899e277182a0",
+    "TreewidthEdgeColoring/Sanity.lean": "8e668d3ab4d0b231806f8744b4b414151814c585bc57eb5f0a300701109f9daa",
+    "TreewidthEdgeColoring/Treewidth.lean": "db393e5762a1759a785646a01eed0f3a9f783eda36d5e010c9b16792edf4a7ba",
+    "TreewidthEdgeColoring/Verify.lean": "cdc72bc4ca1c5558924bed5628608810ab93b7d9645fffbe322b6d0d6427d8ba"
+  },
+  "inputs_sha256": {
+    "TreewidthEdgeColoring/Verify.lean": "cdc72bc4ca1c5558924bed5628608810ab93b7d9645fffbe322b6d0d6427d8ba",
+    "TreewidthEdgeColoring.lean": "f237b2127617a44ccf2b9c066f7a2ce64bc7977c2e247b582f6f1af403e3dd82",
+    "TreewidthEdgeColoring/Averaging.lean": "f02c9ee3fccdddb958d93b96fb36f3ab2dfe2d485e5d4779c0cce54a630807d8",
+    "TreewidthEdgeColoring/CriticalLemmas.lean": "ed2cf6aacd3ede5768b6c0860a3ef312ca9c6a7508446335831764fcd76f0166",
+    "TreewidthEdgeColoring/CubicThreshold.lean": "13e18112e0a60bd197d3fc3496cb69fa69e6f5bab0a44b7c501490ed0447eb3a",
+    "TreewidthEdgeColoring/Defs.lean": "07fcf8d82dfafc7f38c156ad67adacb40f8f04086b124c377cda905b5c0a889b",
+    "TreewidthEdgeColoring/Kempe.lean": "92ca3a875b8ef92045b8891f0249aca90459214ec33dee0513708fc15be89699",
+    "TreewidthEdgeColoring/Main.lean": "2996ffd7938d337841aa06129ec90440957193b70494381c5a6e899e277182a0",
+    "TreewidthEdgeColoring/Treewidth.lean": "db393e5762a1759a785646a01eed0f3a9f783eda36d5e010c9b16792edf4a7ba",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "8e91e05cca8fe601495ec3a50df24a6472f1b7c4a446f856c4ae37a4e51adcee"
+  },
+  "per_file_code_signatures": {
+    "TreewidthEdgeColoring.lean": {
+      "code_sha256": "5a095ed9a17857b1464a2eae01a2512ab1b2d833830e6546425642a85ddea98d",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Averaging.lean": {
+      "code_sha256": "b7d3402097deddce61e73537ab433d0ff553ea3e010a303961e1cafddcbb04fd",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/CriticalLemmas.lean": {
+      "code_sha256": "542f8ad70b3756ab0b59d62d8cd8389fad312911fd82e2742732d31775609de6",
+      "code_lines": 1653,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "decl_doc"
+        ],
+        [
+          633,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          864,
+          false,
+          "decl_doc"
+        ],
+        [
+          1029,
+          false,
+          "decl_doc"
+        ],
+        [
+          1085,
+          false,
+          "decl_doc"
+        ],
+        [
+          1148,
+          false,
+          "decl_doc"
+        ],
+        [
+          1294,
+          false,
+          "decl_doc"
+        ],
+        [
+          1439,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/CubicThreshold.lean": {
+      "code_sha256": "469e1c6a10cef78af592e1b72b1dd056f90603e73df81d1694edcddf24295e46",
+      "code_lines": 297,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Defs.lean": {
+      "code_sha256": "38f761eed2bc1e473a3f723f5d2f29f42db93ea596d0c0c49b08489e8fec249a",
+      "code_lines": 396,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Kempe.lean": {
+      "code_sha256": "d75daafec40bbea37d0a1b592d4ca7f2d37b6448760dfdca665623d8270e688e",
+      "code_lines": 568,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Main.lean": {
+      "code_sha256": "ec7fc0647ddca0ddf9075c92e83600feb15670434d0d28d5b6eaa56670de824f",
+      "code_lines": 101,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Sanity.lean": {
+      "code_sha256": "9fb6ce69a842901c80be2cef423405525ca7c45cfb718b24c502feac37637b6f",
+      "code_lines": 475,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "mod_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Treewidth.lean": {
+      "code_sha256": "58ba544713144cab357462b2e336ff2c304022642cff973bc9f105c44b0ddcf3",
+      "code_lines": 746,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TreewidthEdgeColoring/Verify.lean": {
+      "code_sha256": "a5c743ff9fd7bd9429ef09c29c76e1960e084a0c6791a6fc039cc5d084ad78cb",
+      "code_lines": 210,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
     }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "8e91e05cca8fe601495ec3a50df24a6472f1b7c4a446f856c4ae37a4e51adcee",
+    "lakefile.toml": "08bd0f2427c542c4459f7ce5dd8334785fda5d0841159a7980c888f914c73b12"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "TreewidthEdgeColoring.Sanity.partialColoring_triangle2_total_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.maxDegree_empty_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_neg",
+      "TreewidthEdgeColoring.Sanity.empty_graph_treewidth_chromaticIndex_aff",
+      "TreewidthEdgeColoring.Sanity.vizing_adjacency_lemma_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.kierstead_four_vertex_overlap_le_one_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle1_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_triangle3_aff",
+      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle2_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_missing_cycle5_neg",
+      "TreewidthEdgeColoring.Sanity.isEdgeColorable_triangle3_aff",
+      "TreewidthEdgeColoring.Sanity.cubic_threshold_strict_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.maxDegree_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_bag_le2_neg",
+      "TreewidthEdgeColoring.Sanity.treeDecomposition_triangle_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle2_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_triangle_neg",
+      "TreewidthEdgeColoring.Sanity.multifan_missing_pairwise_disjoint_hyp_sat",
+      "TreewidthEdgeColoring.Sanity.hasTreewidthLe_triangle2_aff",
+      "TreewidthEdgeColoring.Sanity.isMinimalNonColorable_triangle3_neg",
+      "TreewidthEdgeColoring.Sanity.partialColoring_cycle5_aff",
+      "TreewidthEdgeColoring.Sanity.partialColoring_isTotalOn_empty_neg",
+      "TreewidthEdgeColoring.Sanity.isProperEdgeColoring_const_neg",
+      "TreewidthEdgeColoring.Sanity.star10_treewidth_chromaticIndex_aff",
+      "TreewidthEdgeColoring.Sanity.chromaticIndex_eq_maxDegree_of_rpow_hyp_sat"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 14,
+    "negative_tests": 10,
+    "errors": []
   }
 }

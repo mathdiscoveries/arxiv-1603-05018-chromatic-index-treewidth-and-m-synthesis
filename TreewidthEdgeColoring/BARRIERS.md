@@ -59,5 +59,5 @@ proved from first principles in `CriticalLemmas.lean` belongs to:
 Note on mathematical scope (not a formalization barrier): the Bruhn–Gellert–Lang conjecture
 (`Δ(G) ≥ k + √k → χ'(G) = Δ(G)`, `arXiv:1603.05018v3`, Conjecture 2) remains open; this
 package formalizes the proved sublinear-excess sufficient condition `4(D - k)³ ≥ 27 D²`
-(`D = k + 3(k/2)^{2/3} + O(k^{1/3})`). The elementary polynomial crossover against `2k - 1`
+(the least admissible degree satisfies `D_min(k) = k + 3(k/2)^{2/3} + O(k^{1/3})`). The elementary polynomial crossover against `2k - 1`
 in the companion manuscript is an arithmetic observation outside the 8 Lean declarations.

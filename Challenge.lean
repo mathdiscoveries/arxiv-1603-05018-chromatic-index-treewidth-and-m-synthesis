@@ -191,7 +191,7 @@ theorem kierstead_four_vertex_overlap_le_one
     (c.missing t ∩ (c.missing x ∪ c.missing y)).card ≤ 1 := by
   sorry
 
-/-- Auxiliary (Cubic threshold strict inequality `(7)`): for `h > 3` and `b ∈ [0, 1]`,
+/-- Auxiliary (Cubic threshold strict inequality, Lemma 8): for `h > 3` and `b ∈ [0, 1]`,
     `(2h³ - 2h² + h)(2h³ - 2h² - 1) < (h² + b - 1)(2h² - b + 1 - h)(2h² - b - 2h)`. -/
 theorem cubic_threshold_strict (h b : ℝ) (hh : 3 < h) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     (2 * h ^ 3 - 2 * h ^ 2 + h) * (2 * h ^ 3 - 2 * h ^ 2 - 1) <

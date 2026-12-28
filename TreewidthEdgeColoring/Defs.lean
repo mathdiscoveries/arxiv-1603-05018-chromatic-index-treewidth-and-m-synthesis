@@ -413,7 +413,8 @@ theorem PartialColoring.card_missing_of_other [Fintype V] [DecidableEq V]
   rw [hbij] at hcompl
   exact hcompl
 
-/-- Missing colors at `x` and `y` are disjoint whenever `H` has no full `D`-edge-coloring. -/
+/-- For an edge `xy` and a partial coloring total outside it, the missing color sets at `x` and `y`
+    are disjoint if `H` has no full `D`-edge-coloring. -/
 theorem PartialColoring.disjoint_missing_endpoints [DecidableEq V]
     {H : SimpleGraph V} {D : ℕ} (hnc : ¬ IsEdgeColorable H D)
     (c : PartialColoring H D) {x y : V} (hxy : H.Adj x y)

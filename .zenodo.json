@@ -40,6 +40,11 @@
       "scheme": "url"
     },
     {
+      "identifier": "10.1016/j.jctb.2020.04.004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
       "identifier": "10.18725/oparu-4547",
       "relation": "references",
       "scheme": "doi"
@@ -113,11 +118,6 @@
       "identifier": "https://arxiv.org/abs/1110.4077",
       "relation": "references",
       "scheme": "url"
-    },
-    {
-      "identifier": "https://doi.org/10.1016/j.jctb.2020.04.004",
-      "relation": "references",
-      "resource_type": "publication-article"
     }
   ]
 }

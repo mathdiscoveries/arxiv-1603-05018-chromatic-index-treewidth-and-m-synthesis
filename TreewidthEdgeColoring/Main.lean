@@ -16,7 +16,7 @@ import Mathlib.Tactic.Push
 # Main Theorem: Integral Edge Coloring with Sublinear Excess Over Treewidth
 
 Combines minimal critical reduction, Vizing's Adjacency Lemma (`D < 2k`), treewidth prefix
-center selection, Kempe-exchange averaging `(4)`, and the cubic threshold contradiction `(7)`
+center selection, Kempe-exchange averaging `(4)`, and the cubic threshold contradiction using Lemma 8
 to prove:
 
   `4 * (D - k)³ ≥ 27 * D² → χ'(G) = D`

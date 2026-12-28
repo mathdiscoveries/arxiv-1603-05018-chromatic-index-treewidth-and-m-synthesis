@@ -15,10 +15,11 @@ import Mathlib.Tactic.Push
 # Rooted Tree Decompositions, Prefix Center Selection, and Bag Intersection Bounds
 
 Given a finite simple graph `H` with `HasTreewidthLe H k`:
-1. Roots the tree decomposition at node `0`, defines `depth`, ancestor relation `IsAnc`, and the
-   unique minimum-depth node `top v` containing each vertex `v`.
+1. Roots the tree decomposition at node `0`, defines `treeDepth`, ancestor relation `IsTreeAnc`, and the
+   unique minimum-depth node `bagTop td r v` (written `top v` below) containing each vertex `v`.
 2. Proves the later-neighbor property (every neighbor of `v` whose `top` has depth `≤ depth (top v)`
-   lies in `bag (top v)`, giving `≤ k` later neighbors) and the component boundary property.
+   lies in `bag (top v)`, giving `≤ k` later neighbors) and the local propagation and boundary facts
+   needed for the selected neighbors.
 3. Proves `D < 2k` for any minimal non-`D`-edge-colorable graph `H` of treewidth `≤ k` and
    maximum degree `D ≥ 1`.
 4. For `2 ≤ m < q = D - k` (`s = q - m`), selects the first prefix whose induced maximum degree
@@ -537,7 +538,7 @@ theorem exists_treewidth_edge_and_set {H : SimpleGraph V} [DecidableRel H.Adj] {
     have hless : hasDegM (i₁ - 1) := ⟨u, hu, by change m ≤ (H.neighborFinset u ∩ A).card; omega⟩
     exact Nat.find_min ⟨Fintype.card V, hex_full⟩ (by omega : i₁ - 1 < i₁) hless
   -- Boundary property for vertices reachable from v inside A:
-  -- Prove by induction on walk length inside A that any vertex a ∈ A reachable from v via
+  -- Prove the base and propagation steps needed here. By iteration any vertex a ∈ A reachable from v via
   -- a step v ~ a₀ and walk in A has IsTreeAnc (top v) (top a), hence all neighbors outside A lie in B!
   have hstep_anc : ∀ a ∈ A, H.Adj v a → IsTreeAnc td.isTree r (bagTop td r v) (bagTop td r a) := by
     intro a ha hva

@@ -1,15 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
   "files": [
-    {
-      "path": ".zenodo.json",
-      "source_sha256": "e7cec8c9d63a600821796d234568810e307e1aac31bc752323e79128f4174cb9",
-      "source_lines": 113,
-      "reader_sha256": "8d3d08a24460e6fc78110d9842dd03ea1f38cf480ff61bc132af2db0d4957051",
-      "reader_lines": 123,
-      "summary": "standalone reader metadata export"
-    },
     {
       "path": "CITATION.cff",
       "source_sha256": "0c17a976dddc0e2b9d67aa58ee32c070f17aa9f92242270b522487cde04130b5",
@@ -20,12 +12,12 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
+      "source_sha256": "3a6abec59cdb6b65a79e70e00bd77008094bd47901efcbe3706dcc293bc3d6b0",
       "source_lines": 201,
-      "reader_sha256": "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
+      "reader_sha256": "3a6abec59cdb6b65a79e70e00bd77008094bd47901efcbe3706dcc293bc3d6b0",
       "reader_lines": 201,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "3fe12741e961c307651013702ec76778e8962eb84dcba95eaaedb5719e7ea0c1",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
       "dossier_code_sha256": "41198290aa645d1612f0ecc491a1f935f98f604000ead527756c11414e08e0fd",
       "dossier_doc_slots": [
         [
@@ -128,24 +120,110 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "123c3a790bfe2e00975c7a1fe3148a7d870141ce0bfab5582d57cc30a5c938aa",
+        "3fe12741e961c307651013702ec76778e8962eb84dcba95eaaedb5719e7ea0c1"
       ]
     },
     {
       "path": "README.md",
-      "source_sha256": "44e26ee1db6d383860bc7eacf5d5c26f41cad96b549a1ec563796860ad219783",
+      "source_sha256": "7337b4ee11a1116052c4730583a9ad149f7fad56eb2adb40016ef84c2e95d9c5",
       "source_lines": 99,
-      "reader_sha256": "935a1b907795e6b1899f8bc53edebbde470bb6937e83337b5b97d776ed13f946",
+      "reader_sha256": "cbae5272de1cace8d6347b04e57b76f7c0b090af932292c489f7ded702c44e61",
       "reader_lines": 101,
       "summary": "reader checksum note added"
     },
     {
+      "path": "TreewidthEdgeColoring/Averaging.lean",
+      "source_sha256": "f02c9ee3fccdddb958d93b96fb36f3ab2dfe2d485e5d4779c0cce54a630807d8",
+      "source_lines": 816,
+      "reader_sha256": "f02c9ee3fccdddb958d93b96fb36f3ab2dfe2d485e5d4779c0cce54a630807d8",
+      "reader_lines": 816,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5c376c39c07612dfa7cb9adbbbbb2ee9cad8aff94effe76ff5b2e5fb10a5c29a",
+      "dossier_code_sha256": "b7d3402097deddce61e73537ab433d0ff553ea3e010a303961e1cafddcbb04fd",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "TreewidthEdgeColoring/CriticalLemmas.lean",
-      "source_sha256": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
-      "source_lines": 1779,
-      "reader_sha256": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
-      "reader_lines": 1779,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3",
+      "source_sha256": "ed2cf6aacd3ede5768b6c0860a3ef312ca9c6a7508446335831764fcd76f0166",
+      "source_lines": 1783,
+      "reader_sha256": "ed2cf6aacd3ede5768b6c0860a3ef312ca9c6a7508446335831764fcd76f0166",
+      "reader_lines": 1783,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
       "dossier_code_sha256": "542f8ad70b3756ab0b59d62d8cd8389fad312911fd82e2742732d31775609de6",
       "dossier_doc_slots": [
         [
@@ -238,46 +316,489 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "7d7d8d3c1143230acc669484c0a7bc7dad10df689bb0cc153101f2498097cb26",
+        "e689a1fd52f66689973894f4e05ec93d3abdddd945fa9758fc3d87aedbf36bd3"
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Defs.lean",
+      "source_sha256": "07fcf8d82dfafc7f38c156ad67adacb40f8f04086b124c377cda905b5c0a889b",
+      "source_lines": 465,
+      "reader_sha256": "07fcf8d82dfafc7f38c156ad67adacb40f8f04086b124c377cda905b5c0a889b",
+      "reader_lines": 465,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "fc12fa37666910903069c48edd3239fe6117ff66a15de13840949c8e619e13f3",
+      "dossier_code_sha256": "38f761eed2bc1e473a3f723f5d2f29f42db93ea596d0c0c49b08489e8fec249a",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Kempe.lean",
+      "source_sha256": "92ca3a875b8ef92045b8891f0249aca90459214ec33dee0513708fc15be89699",
+      "source_lines": 656,
+      "reader_sha256": "92ca3a875b8ef92045b8891f0249aca90459214ec33dee0513708fc15be89699",
+      "reader_lines": 656,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "eca6ec71a8f2ae0bc3285199786e3d0b8290e7f026110e32bfd24baa4d499e93",
+      "dossier_code_sha256": "d75daafec40bbea37d0a1b592d4ca7f2d37b6448760dfdca665623d8270e688e",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Main.lean",
+      "source_sha256": "2996ffd7938d337841aa06129ec90440957193b70494381c5a6e899e277182a0",
+      "source_lines": 137,
+      "reader_sha256": "2996ffd7938d337841aa06129ec90440957193b70494381c5a6e899e277182a0",
+      "reader_lines": 137,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "18dc2f5dba64fca57381b815d502cf4a1d51e01fe470b448bb71670a5c4f16ed",
+      "dossier_code_sha256": "ec7fc0647ddca0ddf9075c92e83600feb15670434d0d28d5b6eaa56670de824f",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Sanity.lean",
+      "source_sha256": "8e668d3ab4d0b231806f8744b4b414151814c585bc57eb5f0a300701109f9daa",
+      "source_lines": 590,
+      "reader_sha256": "8e668d3ab4d0b231806f8744b4b414151814c585bc57eb5f0a300701109f9daa",
+      "reader_lines": 590,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6963a98bd402cf7ffbda25d7e74b5b03004f1334cbe859a0fce4e7bdf0b0ff50",
+      "dossier_code_sha256": "9fb6ce69a842901c80be2cef423405525ca7c45cfb718b24c502feac37637b6f",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "mod_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Treewidth.lean",
+      "source_sha256": "db393e5762a1759a785646a01eed0f3a9f783eda36d5e010c9b16792edf4a7ba",
+      "source_lines": 853,
+      "reader_sha256": "db393e5762a1759a785646a01eed0f3a9f783eda36d5e010c9b16792edf4a7ba",
+      "reader_lines": 853,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9d0beaf26b6ad57ab4cb8273fb4040b6d7ce2fb987264344144f6ad9759aae11",
+      "dossier_code_sha256": "58ba544713144cab357462b2e336ff2c304022642cff973bc9f105c44b0ddcf3",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TreewidthEdgeColoring/Verify.lean",
+      "source_sha256": "cdc72bc4ca1c5558924bed5628608810ab93b7d9645fffbe322b6d0d6427d8ba",
+      "source_lines": 337,
+      "reader_sha256": "cdc72bc4ca1c5558924bed5628608810ab93b7d9645fffbe322b6d0d6427d8ba",
+      "reader_lines": 337,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f20cdb7844642d4d61bff98c12bbe339013d54df934c9636182da5b137cdf974",
+      "dossier_code_sha256": "a5c743ff9fd7bd9429ef09c29c76e1960e084a0c6791a6fc039cc5d084ad78cb",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
       ]
     },
     {
       "path": "TreewidthEdgeColoring/fidelity-packet-record.json",
-      "source_sha256": "ef789af2af5b1c77870aacfa29e834e627da7ab3da60fae21bd59a1678a0a3ab",
+      "source_sha256": "e589adbfa6b70db2a93c9de5e0e9009717b3c0f81c4e14b6beb1700448abe023",
       "source_lines": 97,
-      "reader_sha256": "6be33f7f02489da6c1c7ca863857107c6165f96da764063ec9f64348575fd4bf",
+      "reader_sha256": "079e5054f9764f9cf5921962649d1f4f15d6dd4a4a9cef512ef72fddee309072",
       "reader_lines": 92,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
-    },
-    {
-      "path": "TreewidthEdgeColoring/fidelity.json",
-      "source_sha256": "1cfeded9beb20e256d2a50011dceac8523956a6ba652e735395d8fba2bce0c96",
-      "source_lines": 188,
-      "reader_sha256": "e820befdd0220025cd8bd44245e740e2f4ca23cc312c28d659c7dea576bad4fb",
-      "reader_lines": 160,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
-    },
-    {
-      "path": "TreewidthEdgeColoring/receipt.json",
-      "source_sha256": "02dee854c25a7d277876e68bc42c152c973dadaa758b4d81a679c7eca8dba286",
-      "source_lines": 1930,
-      "reader_sha256": "2c6b4375d9630c1d87202e74d59a978c2134887d778573ed9fba2d7681b7a5e3",
-      "reader_lines": 1735,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
-    },
-    {
-      "path": "formalization.yaml",
-      "source_sha256": "5d05aa574d93a74d1be9e1a9ac2173693bb14490aa382f35188101e3678673c3",
-      "source_lines": 274,
-      "reader_sha256": "54b1dec24ba16d1697bcde7654057677fcf13f4cccdb54b634643889ec1ac2bc",
-      "reader_lines": 274,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "lake-manifest.json",
-      "source_sha256": "d1e0cac800e4ed74df11b41eb4e9df8bb982450688e605574da15827bdada645",
-      "source_lines": 117,
-      "reader_sha256": "6919bf81f4bbeb15d6a4c7327c14f2298238738edd468f046930f95fbc2f981f",
-      "reader_lines": 117,
+      "path": "TreewidthEdgeColoring/fidelity.json",
+      "source_sha256": "b902bb8bdc9583213c1305e39f4897f3b0ca287e436761cd90e0863f158b9d47",
+      "source_lines": 193,
+      "reader_sha256": "44301f884649e54fa3e7f6478bdc19378574b368766680215c5ec7ac8e60b05c",
+      "reader_lines": 175,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "TreewidthEdgeColoring/receipt.json",
+      "source_sha256": "de8a4c8d027af10c46afe879640e558e6d4810e8a85b53cc04ba1783f3d1c841",
+      "source_lines": 1952,
+      "reader_sha256": "3f0d377c47e4ae0149416d7f4ee30ccab170e83fca320628bb0c94105879a2ee",
+      "reader_lines": 1728,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "4bc667e1d2cd64a0ee6d94247ef26e0b57b81513ca475657098e5b3b1ed9695b",
+      "source_lines": 274,
+      "reader_sha256": "0886d074c1e275d625c1cad53844a09613b35797f09d8a9c3daea4f5d36eae6f",
+      "reader_lines": 274,
       "summary": "standalone reader metadata export"
     }
   ]

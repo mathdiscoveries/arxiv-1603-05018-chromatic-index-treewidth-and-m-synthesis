@@ -288,7 +288,7 @@ lemma PartialColoring.shiftEdge_missing_other (c : PartialColoring H D) {x y z w
       · exact hwz rfl
   simp [hval]
 
-/-- If `c` is total on `s(x, y)` in a non-`D`-colorable graph `H`, and `α ∈ M(x)`, `β ∈ M(y)`
+/-- If `c` is total outside the edge `s(x, y)` in a non-`D`-colorable graph `H`, and `α ∈ M(x)`, `β ∈ M(y)`
     (`α ≠ β`), then `x` and `y` MUST lie in the same `(α, β)`-Kempe component. -/
 lemma kempe_reachable_endpoints {H : SimpleGraph V} {D : ℕ}
     (hnc : ¬ IsEdgeColorable H D) (c : PartialColoring H D) {x y : V}
@@ -307,7 +307,7 @@ lemma kempe_reachable_endpoints {H : SimpleGraph V} {D : ℕ}
   exact Finset.disjoint_left.mp (c'.disjoint_missing_endpoints hnc hxy htot') hαx' hαy'
 
 /-- Three-edge simultaneous recoloring contradiction (helper K0a):
-    given `c` total on `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, `τ ∈ M(x) ∩ M(y)`, `α ∈ M(z) ∩ M(t)`,
+    given `c` total outside the uncolored edge `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, `τ ∈ M(x) ∩ M(y)`, `α ∈ M(z) ∩ M(t)`,
     `τ ≠ α`, and pairwise distinct `y, x, z, t`, setting `xy ← τ`, `xz ← γ`, `zt ← α` gives a
     full proper `D`-edge-coloring of `H`, contradicting `¬ IsEdgeColorable H D`. -/
 lemma recolor_three_edges_contradiction {H : SimpleGraph V} {D : ℕ}
@@ -453,8 +453,9 @@ lemma recolor_three_edges_contradiction {H : SimpleGraph V} {D : ℕ}
   have hnone' := c'.val_eq_none_of_not_colorable hnc htot'
   simp [c', hne_xy_xz.symm] at hnone'
 
-/-- Double-shift helper for K1/K2: given `c` total on `s(x, y)`, `c(xz) = γ ∈ M(y) ∩ M(t)`,
-    `c(zt) = α'`, produces `c'''` total on `s(x, z)` with `c'''(xy) = γ`, `c'''(xz) = none`,
+/-- Double-shift helper for K1/K2: for pairwise distinct `y, x, z, t`,
+    given `c` total outside the uncolored edge `s(x, y)`, `c(xz) = γ ∈ M(y) ∩ M(t)`,
+    `c(zt) = α'`, produces `c'''` total outside `s(x, z)` with `c'''(xy) = γ`, `c'''(xz) = none`,
     `c'''(zt) = γ`. -/
 def doubleShiftVal (c : PartialColoring H D) (x y z t : V) (γ : Fin D) (e : Sym2 V) :
     Option (Fin D) :=
@@ -528,7 +529,8 @@ section MultifanAndVizing
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A multifan around `x` starting from uncolored edge `xy`: a duplicate-free list `F` of
+/-- A multifan around `x` starting from edge `xy` (the hypothesis that it is uncolored
+    is supplied separately): a duplicate-free list `F` of
     neighbors of `x` beginning with `y` such that each subsequent `F[i]` (`i ≥ 1`) has
     `c(x, F[i]) ∈ M(F[j])` for some earlier `j < i`. -/
 structure IsMultifan {H : SimpleGraph V} {D : ℕ} (c : PartialColoring H D)
@@ -752,7 +754,7 @@ theorem full_multifan_pairwise_disjoint {H : SimpleGraph V} [DecidableRel H.Adj]
         rw [hFeq]
         simp
       | succ p =>
-        -- Write F = F_init ++ [v_p] where F_init = F.take (p + 1)
+        -- Write F = F_init ++ [vp] where F_init = F.take (p + 1) and vp = F[p + 1]
         let F_init := F.take (p + 1)
         have hFinit_len : F_init.length = p + 1 := by simp [F_init, hlen]
         have hFinit_mf : IsMultifan c x y F_init := hF.take (Nat.succ_pos p)
@@ -789,7 +791,7 @@ theorem full_multifan_pairwise_disjoint {H : SimpleGraph V} [DecidableRel H.Adj]
           have hdeg := maxDegree_le_iff H |>.mp hmax x
           omega
         obtain ⟨δ, hδx⟩ := Finset.card_pos.mp hmx_pos
-        -- δ is missing at x, absent from every F[j]; α is absent from x
+        -- δ is missing at x and used at every F[j]. The color α is used at x.
         have hdisj_x := multifan_disjoint_x hnc htot hnone hF
         have hαx : α ∉ c.missing x := fun h => Finset.disjoint_left.mp (hdisj_x a ha_lt_F) h (hFa_eq ▸ hαa)
         have hδa : δ ∉ c.missing va := fun h => Finset.disjoint_left.mp (hdisj_x a ha_lt_F) hδx (hFa_eq ▸ h)
@@ -1130,7 +1132,8 @@ section Kierstead
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- Helper K0b: under `c` total on `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, `τ ∈ M(x) ∩ M(t)`,
+/-- Helper K0b: for pairwise distinct `y, x, z, t` in a non-`D`-colorable graph,
+    with `c` total outside the uncolored edge `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, `τ ∈ M(x) ∩ M(t)`,
     `α ∈ M(z) ∩ M(y) ∩ M(t)`, `τ ≠ α`, we derive `False`. -/
 lemma kierstead_K0b {H : SimpleGraph V} {D : ℕ}
     (hnc : ¬ IsEdgeColorable H D) (c : PartialColoring H D)
@@ -1190,7 +1193,8 @@ lemma kierstead_K0b {H : SimpleGraph V} {D : ℕ}
       (by rw [c.missing_swapComp_of_not_reachable τ α y z hnot_yz]; exact hαz)
       (by rw [c.missing_swapComp_of_not_reachable τ α y t hnot_yt]; exact hαt)
 
-/-- Helper K0: under `c` total on `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, distinct `τ, α, β`,
+/-- Helper K0: for pairwise distinct `y, x, z, t` in a non-`D`-colorable graph,
+    with `c` total outside the uncolored edge `s(x, z)`, `c(xy) = γ`, `c(zt) = γ`, distinct `τ, α, β`,
     `τ ∈ M(x)`, `α ∈ M(z)`, `α, β ∈ M(y) ∩ M(t)`, `β ∉ M(x)`, `β ∉ M(z)`, we derive `False`. -/
 lemma kierstead_K0 {H : SimpleGraph V} {D : ℕ}
     (hnc : ¬ IsEdgeColorable H D) (c : PartialColoring H D)

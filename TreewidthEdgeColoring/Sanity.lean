@@ -15,7 +15,7 @@ import Mathlib.Tactic.Tauto
 /-!
 # Definitional Sanity, Negative Boundary, and Hypothesis-Satisfiability Witnesses
 
-Kernel-checked sanity suite for all 10 definitions/structures and all binder-bearing compared
+Kernel-checked sanity suite for all 10 definitions/structures and all hypothesis-bearing compared
 theorems in `Challenge.lean`:
 1. Affirmative and negative named theorems covering every Spec definition:
    `maxDegree`, `IsProperEdgeColoring`, `IsEdgeColorable`, `chromaticIndex`,
@@ -510,7 +510,7 @@ theorem partialColoring_missing_cycle5_neg :
   push Not
   exact ⟨2, rfl⟩
 
-/-! ## Part 2: Kernel-Bound Hypothesis-Satisfiability Witnesses (All 6 Binder-Bearing Theorems) -/
+/-! ## Part 2: Kernel-Bound Hypothesis-Satisfiability Witnesses (All 6 Compared Theorems with Hypothesis Binders) -/
 
 /-- Hypothesis-satisfiability witness for `chromaticIndex_eq_maxDegree_of_treewidth_le`. -/
 theorem chromaticIndex_eq_maxDegree_of_treewidth_le_hyp_sat :

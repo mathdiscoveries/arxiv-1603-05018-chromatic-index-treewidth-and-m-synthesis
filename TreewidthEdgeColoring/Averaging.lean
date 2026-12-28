@@ -17,13 +17,13 @@ import Mathlib.Tactic.Tauto
 /-!
 # Kempe-Exchange Averaging Over Colorings of `H - xy`
 
-Proves the averaging framework of Section 2 of the proof for a fixed edge `xy` in a minimal
+Proves the averaging framework of Subsection 3.1 of the paper for a fixed edge `xy` in a minimal
 non-`D`-edge-colorable graph `H` with `maxDegree H ≤ D`:
 1. Mark budget identity `(1)`: `∑_{t ≠ x, y} (B⁺ c t + B⁻ c t) = u * c_size`.
-2. Kempe-path involution balance identity `(2)`:
+2. Kempe-path involution balance identity `(2)` for `t ∉ {x, y}`:
    `D * ∑_c T c t = u * a_t * |ColSpace| - ∑_c B⁺ c t + ∑_c B⁻ c t`.
-3. Pointwise minus-mark bound `(3)`: if `t` has at least `J` reached neighbors in coloring `c`,
-   then `B⁻ c t ≥ J * (T c t - 2)`.
+3. Pointwise minus-mark bound `(3)`: if `t ∉ {x, y}` has at least `J ≥ 0` reached neighbors
+   in coloring `c`, then `B⁻ c t ≥ J * (T c t - 2)`.
 4. Averaging inequality `(4)`: if every `t ∈ W` (`W ⊆ univ \ {x, y}`) has `D - d(t) ≥ s` and
    at least `J` reached neighbors in every coloring (`0 ≤ J ≤ D / 2`), then
    `|W| * J * (u * s - 2 * D) ≤ (D - J) * u * c_size`.
@@ -88,7 +88,8 @@ noncomputable def colC {H : SimpleGraph V} {D : ℕ} {x y : V}
     (c : ColSpace H D x y) : Finset (Fin D) :=
   Finset.univ \ colU c
 
-/-- For `α ∈ U(c)`, the unique endpoint among `{x, y}` missing `α`. -/
+/-- For `α ∈ U(c)`, choose `x` if it misses `α`, and `y` otherwise.
+    The choice is unique when the two missing sets are disjoint. -/
 noncomputable def markRoot {H : SimpleGraph V} {D : ℕ} {x y : V}
     (c : ColSpace H D x y) (α : Fin D) : V := by
   classical

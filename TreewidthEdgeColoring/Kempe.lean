@@ -22,7 +22,7 @@ For a partial proper `D`-edge-coloring `c` of `H` and distinct colors `α ≠ β
   exactly one of `α, β`.
 - Every connected component of a finite simple graph with maximum degree `≤ 2` contains
   either `0` or `2` vertices of degree `1`; hence every degree-`1` vertex `u` has a unique
-  other degree-`1` vertex (`kempePartner c α β u`) in its component.
+  other degree-`1` vertex (`kempePartner c hαβ u hu`) in its component.
 - Switching `α ↔ β` on any connected component `K` of `kempeGraph c α β` yields a valid
   partial proper `D`-edge-coloring preserving uncolored edges, preserving `kempeGraph`,
   acting as an involution, and swapping `α ↔ β` in `missing` exclusively on `K`.

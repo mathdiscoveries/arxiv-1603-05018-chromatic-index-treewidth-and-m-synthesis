@@ -26,10 +26,10 @@ simple graphs of treewidth at most `k`.
    - 4-vertex Kierstead path overlap bound (`kierstead_four_vertex_overlap_le_one`, Lemma 3),
      including the case `d(x) = d(z) = D`.
 5. **`Averaging.lean`**: Finite coloring-space averaging over `H - xy`, proving the mark
-   budget identity `(1)`, the Kempe-path involution balance identity `(2)`, the pointwise
+   budget identity `(1)`, the Kempe-path involution balance identity `(2)` for `t ∉ {x, y}`, the pointwise
    minus-mark bound `(3)`, and the averaging inequality `(4)`.
 6. **`Treewidth.lean`**: Rooted tree decomposition ancestry, unique minimum-depth `bagTop`,
-   later-neighbor and component boundary properties, `D < 2k` (`maxDegree_lt_two_mul_treewidth`),
+   the later-neighbor property and local steps for the component boundary argument, `D < 2k` (`maxDegree_lt_two_mul_treewidth`),
    first-prefix center selection `(5)`, and reached-neighbor bag intersection bound `(6)`.
 7. **`Main.lean`**: Combines all modules to prove `chromaticIndex_eq_maxDegree_of_treewidth_le`
    and `chromaticIndex_eq_maxDegree_of_rpow`.

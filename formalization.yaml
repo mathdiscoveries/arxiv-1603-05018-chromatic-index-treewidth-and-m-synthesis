@@ -42,9 +42,9 @@ sources:
     id: "https://doi.org/10.1016/j.jctb.2020.04.004"
     type: paper
     location: "Journal of Combinatorial Theory, Series B 147 (2021), 299-338, doi:10.1016/j.jctb.2020.04.004"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Published journal edition (Crossref metadata checked; published JCTB 2021 PDF unread). Actually consulted source: 2018 author preprint (https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf, selected pages pp. 1-7 and 28-30 read verbatim; Lemmas 1(a), 2, and 3 on pp. 3-4) cited in the written proof for the multifan elementary property, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound; in this Lean 4 package all three lemmas are proved from first principles with zero external hypotheses."
+    note: "Crossref metadata was checked for the 2021 journal edition, whose PDF was not read. Pages 1–7 and 28–30 of the 2018 author preprint (https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf) were read verbatim. The written proof cites Lemmas 1(a), 2, and 3 on pp. 3–4. Lean proves the multifan elementary property of Lemma 1(a) from first principles in full_multifan_pairwise_disjoint and multifan_disjoint_x. A1 (multifan_missing_pairwise_disjoint) is the direct-reach corollary. A2 (vizing_adjacency_lemma) and A3 (kierstead_four_vertex_overlap_le_one) reprove Vizing's Adjacency Lemma from Lemma 2 and the four-vertex Kierstead path overlap bound from Lemma 3, respectively."
   - title: "On problems related to graph colouring"
     authors:
       - "Laura Gellert"
@@ -62,9 +62,9 @@ sources:
     id: "https://arxiv.org/abs/1311.2969"
     type: paper
     location: "arXiv:1311.2969v1 (2013/2016)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (arXiv:1311.2969v1 full text checked): proves list chromatic index equals Delta under a quadratic threshold Delta >= (k+3)^2/2 and total coloring for k >= 3, Delta >= 3k - 3; Lemma 3 (attributed there to Meeks and Scott) is a rooted tree-decomposition structural precursor to Treewidth.lean. Not a dependency of the Lean proofs."
+    note: "The full text of arXiv:1311.2969v1 was checked. In Treewidth.lean, the first-prefix separator argument (bagTop and exists_treewidth_edge_and_set) adapts the choice of a deepest top bag in a rooted tree decomposition from the proof of Lemma 3, attributed there to Meeks and Scott. Lean proves the separator bounds directly."
   - title: "On the list chromatic index of graphs of tree-width 3 and maximum degree at least 7"
     authors:
       - "Richard Lang"
@@ -111,9 +111,9 @@ sources:
     id: "https://zbmath.org/0171.44902"
     type: paper
     location: "Diskret. Analiz, Novosibirsk 5 (1965), 9-17 (Russian), Zbl 0171.44902"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (zbMATH metadata and secondary attribution via Bruhn-Gellert-Lang 2018 and Cao-Chen 2018): primary attribution for edge-critical graphs and Vizing's adjacency lemma (proved self-containedly in CriticalLemmas.lean). Not a dependency of the Lean proofs."
+    note: "A2 (vizing_adjacency_lemma) reproves Vizing's Adjacency Lemma as quoted in Cao and Chen (2018), Lemma 2. The original Russian paper was not read. The attribution also appears in Bruhn, Gellert, and Lang (2018)."
   - title: "The parameterised complexity of list problems on graphs of bounded treewidth"
     authors:
       - "Kitty Meeks"
@@ -121,9 +121,9 @@ sources:
     id: "https://arxiv.org/abs/1110.4077"
     type: paper
     location: "arXiv:1110.4077 (2011)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (arXiv metadata and secondary attribution via Bruhn-Lang-Stein 2016 Lemma 3): original attribution for the rooted deepest-top-bag tree-decomposition substructure, a structural precursor to Treewidth.lean. Not a dependency of the Lean proofs."
+    note: "The first-prefix separator argument in Treewidth.lean (bagTop and exists_treewidth_edge_and_set) adapts the rooted tree-decomposition construction of Meeks and Scott as quoted in Bruhn, Lang, and Stein (2016), Lemma 3. It uses the choice of a deepest top bag. The original paper was not read."
   - title: "Finding Delta(Sigma) for a surface Sigma of characteristic chi(Sigma) = -5"
     authors:
       - "Rong Luo"
@@ -131,9 +131,9 @@ sources:
     id: "https://doi.org/10.1002/jgt.20548"
     type: paper
     location: "Journal of Graph Theory 68(2) (2011), 148-168, doi:10.1002/jgt.20548"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (metadata/secondary citation): historical attribution (alongside Kostochka and Stiebitz via Stiebitz-Scheide-Toft-Favrholdt 2012 and Cao-Luo-Miao-Zhao arXiv:2301.02140v1 Lemma 5.3) for the 4-vertex Kierstead path elementary/overlap property; A3 (kierstead_four_vertex_overlap_le_one) proves the unrestricted |M(t) cap U| <= 1 overlap bound self-containedly without a low-degree interior hypothesis. Not a dependency of the Lean proofs."
+    note: "The four-vertex Kierstead path result, as quoted in Cao, Luo, Miao, and Zhao (2023), Lemma 5.3, is credited to Luo and Zhao and to Kostochka and Stiebitz. A3 (kierstead_four_vertex_overlap_le_one) proves the overlap bound |M(t) ∩ (M(x) ∪ M(y))| ≤ 1 as quoted in Cao and Chen (2018), Lemma 3, without a low-degree interior hypothesis. The original paper by Luo and Zhao was not read."
   - title: "Graph Edge Coloring: Vizing's Theorem and Goldberg's Conjecture"
     authors:
       - "Michael Stiebitz"
@@ -142,10 +142,10 @@ sources:
       - "Lene M. Favrholdt"
     id: "ISBN:978-1-118-09137-1"
     type: book
-    location: "(2012)"
-    relationship: background
+    location: "https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/graph-theory-16mad/graph-edge-coloring-978-1-118-09137-1"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "John Wiley & Sons, Hoboken, NJ (2012), Wiley Series in Discrete Mathematics and Optimization, ISBN 978-1-118-09137-1 (secondary attribution via Cao-Chen-Jing-Shan arXiv:2004.00734v1 Section 3.1 / Lemma 3.1(a) citing Theorem 2.1, and Cao-Luo-Miao-Zhao arXiv:2301.02140v1 Lemmas 5.1(a) and 5.3; monograph text unread): primary source for the full multifan elementary property (proved self-containedly in CriticalLemmas.lean via full_multifan_pairwise_disjoint and multifan_disjoint_x, used for A1 and A2) and Kostochka-Stiebitz's 4-vertex Kierstead path elementary result (distinguished from the unrestricted |M(t) cap U| <= 1 overlap bound in A3). Not a dependency of the Lean proofs."
+    note: "John Wiley & Sons, Hoboken, NJ (2012), Wiley Series in Discrete Mathematics and Optimization, ISBN 978-1-118-09137-1. The original monograph was not read. Lean reproves the multifan elementary property of Theorem 2.1 as quoted in Cao, Chen, Jing, and Shan (2020), Lemma 3.1(a), and Cao, Luo, Miao, and Zhao (2023), Lemma 5.1(a). Both A1 and A2 use full_multifan_pairwise_disjoint and multifan_disjoint_x. A3 (kierstead_four_vertex_overlap_le_one) treats the four-vertex Kierstead paths of Kostochka and Stiebitz as quoted in Cao, Luo, Miao, and Zhao (2023), Lemma 5.3. It proves the overlap bound without a low-degree interior hypothesis."
   - title: "Proof of the Core Conjecture of Hilton and Zhao"
     authors:
       - "Yan Cao"
@@ -155,9 +155,9 @@ sources:
     id: "https://arxiv.org/abs/2004.00734"
     type: paper
     location: "arXiv:2004.00734v1 (2020)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (Section 3.1, Lemma 3.1(a), and bibliography of arXiv:2004.00734v1 read verbatim): open-access secondary verification route locating the full multifan elementary property in Stiebitz-Scheide-Toft-Favrholdt (2012), Theorem 2.1. Not a dependency of the Lean proofs."
+    note: "Section 3.1, including Lemma 3.1(a), and the bibliography of arXiv:2004.00734v1 were read verbatim. Lemma 3.1(a) cites Stiebitz, Scheide, Toft, and Favrholdt (2012), Theorem 2.1, for the multifan elementary property. Lean reproves it in full_multifan_pairwise_disjoint and multifan_disjoint_x and derives the direct-reach corollary A1 (multifan_missing_pairwise_disjoint)."
   - title: "The average degree of edge chromatic critical graphs with maximum degree seven"
     authors:
       - "Yan Cao"
@@ -167,9 +167,9 @@ sources:
     id: "https://arxiv.org/abs/2301.02140"
     type: paper
     location: "arXiv:2301.02140v1 (2023)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (Section 5, Lemmas 5.1-5.3, and bibliography of arXiv:2301.02140v1 read verbatim): open-access secondary verification route crediting Stiebitz-Scheide-Toft-Favrholdt (2012) for the full multifan elementary property (Lemma 5.1(a)) and jointly crediting Kostochka-Stiebitz (via Stiebitz et al. 2012) and Luo-Zhao (2011) for the 4-vertex Kierstead path elementary/overlap property (Lemma 5.3). Not a dependency of the Lean proofs."
+    note: "Section 5, including Lemmas 5.1–5.3, and the bibliography of arXiv:2301.02140v1 were read verbatim. Lemma 5.1(a) credits Stiebitz, Scheide, Toft, and Favrholdt (2012) for the multifan elementary property. Lean reproves it in full_multifan_pairwise_disjoint and multifan_disjoint_x, which yield the direct-reach corollary A1 (multifan_missing_pairwise_disjoint). Lemma 5.3 credits Kostochka and Stiebitz (via Stiebitz et al. 2012) and Luo and Zhao (2011) for the four-vertex Kierstead path result. A3 (kierstead_four_vertex_overlap_le_one) proves the overlap bound without a low-degree interior hypothesis."
   - title: "Star multigraphs with three vertices of maximum degree"
     authors:
       - "A. G. Chetwynd"

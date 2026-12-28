@@ -10,9 +10,9 @@ public import TreewidthEdgeColoring
 /-!
 # Axiom and Type Verification (`TreewidthEdgeColoring`)
 
-Explicitly checks the types and axiom footprints of all 104 public theorems and lemmas in
+Explicitly checks the types and axiom footprints of the 104 explicitly listed public theorems and lemmas in
 `TreewidthEdgeColoring` (all 8 compared theorems in `Challenge.lean` / `Solution.lean`
-together with all 96 public supporting lemmas across `Defs`, `CubicThreshold`, `Kempe`,
+together with 96 explicitly listed public supporting lemmas across `Defs`, `CubicThreshold`, `Kempe`,
 `CriticalLemmas`, `Averaging`, `Treewidth`, and `Main`; `Sanity.lean` is checked separately).
 -/
 
