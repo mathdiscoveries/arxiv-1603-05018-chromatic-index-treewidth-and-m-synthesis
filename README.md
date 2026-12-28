@@ -28,10 +28,10 @@ Two equivalent-form conversions (`comparator-roles.json` role `aux`):
 
 Four supporting lemmas (`comparator-roles.json` role `aux`):
 
-- `TreewidthEdgeColoring.multifan_missing_pairwise_disjoint` (**A1**): self-contained proof of the direct-reach multifan disjointness corollary (missing color sets of `x`, `y`, and all neighbors `z` reached directly via `c(xz) ∈ M(y)` are pairwise disjoint); the full arbitrary-fan elementary property is established in the supporting library (`TreewidthEdgeColoring/CriticalLemmas.lean`) by `full_multifan_pairwise_disjoint` (arbitrary-fan pairwise disjointness) and `multifan_disjoint_x` (disjointness from the center's missing colors `M(x)`).
-- `TreewidthEdgeColoring.vizing_adjacency_lemma` (**A2**): self-contained proof of Vizing's Adjacency Lemma (`x` has at least `D - d(y) + 1` neighbors other than `y` of degree `D`).
-- `TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one` (**A3**): self-contained proof of the 4-vertex Kierstead path overlap bound `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1` (including `d(x) = d(z) = D`).
-- `TreewidthEdgeColoring.cubic_threshold_strict` (**A4**): pure-algebraic proof of the strict cubic threshold inequality (Lemma 8 of the companion manuscript) for all real `h > 3` and `b ∈ [0, 1]`.
+- `TreewidthEdgeColoring.multifan_missing_pairwise_disjoint` (**A1**): the direct-reach multifan disjointness corollary (in a finite simple graph `H` with `Δ(H) ≤ D` that is not `D`-edge-colorable although every proper spanning subgraph is, for any edge `xy` and any proper `D`-edge-coloring `c` of `H - xy`, the missing color sets of `x`, `y`, and all neighbors `z` reached directly via `c(xz) ∈ M(y)` are pairwise disjoint); the full arbitrary-fan elementary property is established in the supporting library (`TreewidthEdgeColoring/CriticalLemmas.lean`) by `full_multifan_pairwise_disjoint` (arbitrary-fan pairwise disjointness) and `multifan_disjoint_x` (disjointness from the center's missing colors `M(x)`).
+- `TreewidthEdgeColoring.vizing_adjacency_lemma` (**A2**): Vizing's Adjacency Lemma (in a finite simple graph `H` with `Δ(H) ≤ D` that is not `D`-edge-colorable although every proper spanning subgraph is, for any edge `xy`, `x` has at least `D - d(y) + 1` neighbors other than `y` of degree `D`).
+- `TreewidthEdgeColoring.kierstead_four_vertex_overlap_le_one` (**A3**): the 4-vertex Kierstead path overlap bound: in a finite simple graph `H` with `Δ(H) ≤ D` that is not `D`-edge-colorable although every proper spanning subgraph is, for pairwise distinct vertices `y, x, z, t`, an edge `xy`, and a proper `D`-edge-coloring `c` of `H - xy` with `c(xz) ∈ M(y)` and `c(zt) ∈ M(x) ∪ M(y)`, `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1` (including `d(x) = d(z) = D`).
+- `TreewidthEdgeColoring.cubic_threshold_strict` (**A4**): the strict cubic threshold inequality (Lemma 8 of the companion manuscript) for all real `h > 3` and `b ∈ [0, 1]`.
 
 ## Scope and Caveats
 

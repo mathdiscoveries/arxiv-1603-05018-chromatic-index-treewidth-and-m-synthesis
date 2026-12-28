@@ -37,12 +37,18 @@ let `D = Δ(G)` be its maximum degree (taken as `0` for an empty graph). This sp
   `4 * (D - k)³ ≥ 27 * D² ↔ D - k ≥ 3 * (D / 2)^{2/3}` and its direct consequence
   `D - k ≥ 3 * (D / 2)^{2/3} → χ'(G) = D`.
 - Supporting Lemmas (`multifan_missing_pairwise_disjoint`, `vizing_adjacency_lemma`,
-  `kierstead_four_vertex_overlap_le_one`, `cubic_threshold_strict`): self-contained pure-kernel
-  proofs of the direct-reach multifan disjointness corollary (derived from the full arbitrary-fan
+  `kierstead_four_vertex_overlap_le_one`, `cubic_threshold_strict`): the statements
+  of the direct-reach multifan disjointness corollary (derived from the full arbitrary-fan
   elementary property proved in `CriticalLemmas.lean` via `full_multifan_pairwise_disjoint` for
   arbitrary-fan pairwise disjointness and `multifan_disjoint_x` for disjointness from `M(x)`),
   Vizing's Adjacency Lemma, the 4-vertex Kierstead path overlap bound, and the strict cubic
   threshold inequality.
+
+Every compared theorem in this file is a statement ending in `sorry`; the proofs are in the
+`TreewidthEdgeColoring` library (`chromaticIndex_eq_maxDegree_of_treewidth_le` and
+`chromaticIndex_eq_maxDegree_of_rpow` in `Main.lean`, `degree_condition_iff_rpow` and
+`sufficient_excess_explicit` in `CubicThreshold.lean`, and the four supporting lemmas in
+`CriticalLemmas.lean` and `CubicThreshold.lean`) and are re-exported by `Solution.lean`.
 -/
 
 /-- Maximum vertex degree of a finite simple graph, taken as `0` when the vertex set is empty. -/
@@ -176,8 +182,10 @@ theorem vizing_adjacency_lemma
       ((H.neighborFinset x).filter (fun z : V => z ≠ y ∧ H.degree z = D)).card := by
   sorry
 
-/-- Auxiliary (4-vertex Kierstead path overlap bound): for distinct `y, x, z, t` with `z` reached
-    and `c(zt) ∈ M(x) ∪ M(y)`, `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1`. -/
+/-- Auxiliary (4-vertex Kierstead path overlap bound): in any minimal non-`D`-edge-colorable
+    graph `H` with `maxDegree H ≤ D`, for an edge `xy`, a proper `D`-edge-coloring `c` of `H - xy`,
+    and pairwise distinct vertices `y, x, z, t` with `c(xz) ∈ M(y)` (`z` reached) and
+    `c(zt) ∈ M(x) ∪ M(y)`, we have `|M(t) ∩ (M(x) ∪ M(y))| ≤ 1`. -/
 theorem kierstead_four_vertex_overlap_le_one
     {V : Type*} [Fintype V] [DecidableEq V]
     {H : SimpleGraph V} [DecidableRel H.Adj] {D : ℕ}

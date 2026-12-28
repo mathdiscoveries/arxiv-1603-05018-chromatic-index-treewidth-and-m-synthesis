@@ -32,9 +32,9 @@ sources:
     id: "https://arxiv.org/abs/1603.05018"
     type: paper
     location: "arXiv:1603.05018v3; Electronic Journal of Combinatorics 25(2), #P2.23 (2018), doi:10.37236/6042"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Originating source posing Conjecture 2 (Delta >= k + sqrt(k) implies chi'(G) = Delta), proving the fractional relaxation, and proving the integral bound Delta >= 2k - 1 for k >= 4. Not a dependency of the self-contained Lean proofs."
+    note: "C1 (chromaticIndex_eq_maxDegree_of_treewidth_le) extends the integral bound of Proposition 1 (Delta >= 2k - 1 implies chi'(G) = Delta for treewidth k >= 4) for k >= 31, by a different argument. By the companion manuscript's arithmetic, which is outside the Lean declarations, the least degree passing the cubic condition of C1 equals 2k - 1 at k = 29 and 30 and is smaller for k >= 31. It is larger for 4 <= k <= 28, so C1 does not give all of Proposition 1 there. The paper also poses Conjecture 2 (Delta >= k + sqrt(k) implies chi'(G) = Delta) and proves its fractional relaxation. The Lean proofs assume no result of the paper."
   - title: "On the average degree of edge chromatic critical graphs"
     authors:
       - "Yan Cao"
@@ -93,9 +93,9 @@ sources:
     id: "https://doi.org/10.1006/jagm.1996.0061"
     type: paper
     location: "Journal of Algorithms 21(3) (1996), 598-617, doi:10.1006/jagm.1996.0061"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (metadata/secondary citation): linear-time edge-coloring and Delta >= 2k threshold for partial k-trees. Not a dependency of the Lean proofs."
+    note: "The threshold Delta >= 2k, which gives chi'(G) = Delta for graphs of treewidth k, as quoted in Bruhn, Gellert, and Lang (2018), Section 4, is credited there to Vizing, with a pointer to this paper. The proof of C1 uses maxDegree_lt_two_mul_treewidth in Treewidth.lean, which proves the critical-graph form of that threshold from Vizing's Adjacency Lemma (A2): a minimal non-D-edge-colorable graph of treewidth at most k with maximum degree D > 0 has D < 2k. The original paper by Zhou, Nakano, and Nishizeki was not read. Its linear-time edge-coloring algorithm is not formalized."
   - title: "The chromatic class of a multigraph"
     authors:
       - "V. G. Vizing"
@@ -113,7 +113,7 @@ sources:
     location: "Diskret. Analiz, Novosibirsk 5 (1965), 9-17 (Russian), Zbl 0171.44902"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "A2 (vizing_adjacency_lemma) reproves Vizing's Adjacency Lemma as quoted in Cao and Chen (2018), Lemma 2. The original Russian paper was not read. The attribution also appears in Bruhn, Gellert, and Lang (2018)."
+    note: "A2 (vizing_adjacency_lemma) reproves Vizing's Adjacency Lemma as quoted in Cao and Chen (2018), Lemma 2. The original Russian paper was not read. The attribution also appears in Bruhn, Gellert, and Lang (2018). Section 4 of that paper also credits Vizing with the threshold Delta >= 2k for graphs of treewidth k. Its critical-graph form is proved in maxDegree_lt_two_mul_treewidth, which the proof of C1 uses."
   - title: "The parameterised complexity of list problems on graphs of bounded treewidth"
     authors:
       - "Kitty Meeks"
