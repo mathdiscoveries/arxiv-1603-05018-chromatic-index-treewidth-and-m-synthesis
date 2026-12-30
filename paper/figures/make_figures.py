@@ -137,7 +137,7 @@ def make_hero() -> None:
              ha="center", va="center", fontsize=7.6, color=NAVY)
     ax1.set_title(r"(a) Prefix center & bag separator", fontsize=9.3, fontweight="bold", color=NAVY, pad=4)
 
-    # Panel (b): Valid proper coloring of 4-vertex Kierstead path & (alpha, beta)-Kempe path
+    # Panel (b): Partial coloring before the proposed exchange, with the (alpha, beta)-Kempe path y-a-z-t and beta in C.
     # Path y --(beta)--> a --(alpha)--> z --(beta)--> t uses unique beta-edge zt at t;
     # xz carries gamma in M(y) with gamma != alpha; xy is uncolored (partial view).
     ax2.set_xlim(0, 10)
