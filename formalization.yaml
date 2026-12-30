@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Integral Edge Coloring with a Sublinear Excess Over Treewidth"
+  name: "Edge coloring at treewidth plus O(k^{2/3})"
   description: "For every integer k >= 0 and every finite simple undirected graph G of treewidth at most k with maximum degree D = Delta(G) (zero for an empty graph), we prove unconditionally in pure-kernel Lean 4 that 4(D - k)^3 >= 27 D^2 — equivalently D - k >= 3(D / 2)^(2/3) — implies chromatic index chi'(G) = D. This improves the integral Class 1 degree threshold of Bruhn, Gellert, and Lang (arXiv:1603.05018v3) from 2k - 1 (linear excess k - 1) to the sublinear-excess threshold k + 3(k/2)^(2/3) + O(k^(1/3)) (strictly better starting at k = 31, D = 60 vs. 61; the conjectured k + sqrt(k) threshold remains open). The proof averages Kempe-path switches over proper D-edge-colorings of a critical graph minus one edge along a rooted tree-decomposition prefix; all three classical critical-graph lemmas used (multifan disjointness, Vizing's Adjacency Lemma, and the 4-vertex Kierstead path overlap bound) are proved from first principles with zero external hypotheses. Companion page: https://mathdiscoveries.org/results/arxiv-1603-05018-chromatic-index-treewidth-and-m-synthesis"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C15", "05C05"]
 
 sources:
-  - title: "Integral Edge Coloring with a Sublinear Excess Over Treewidth"
+  - title: "Edge coloring at treewidth plus O(k^{2/3})"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25484433"

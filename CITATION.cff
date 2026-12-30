@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Integral Edge Coloring with a Sublinear Excess Over Treewidth (Lean 4 Formalization)"
+title: "Edge coloring at treewidth plus O(k^{2/3})"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

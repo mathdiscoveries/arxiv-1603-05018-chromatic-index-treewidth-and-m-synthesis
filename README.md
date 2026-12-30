@@ -1,4 +1,4 @@
-# Integral Edge Coloring with a Sublinear Excess Over Treewidth
+# Edge coloring at treewidth plus O(k^{2/3})
 
 Unconditional pure-kernel Lean 4 (`v4.35.0`, targeted Mathlib imports) formalization
 packaged for the Palomar Registry. For every integer `k ≥ 0` and every finite simple
